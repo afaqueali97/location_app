@@ -1,6 +1,6 @@
 
 
-import 'package:rsu_mobile/local_db/paidar_database.dart';
+import 'package:rsu_mobile/local_db/rsu_database.dart';
 
 class AppDBClient {
 
@@ -10,12 +10,12 @@ class AppDBClient {
 
   factory AppDBClient()=>_instance;
 
-  PaidarDatabase? _database;
+  RSUDatabase? _database;
 
-  final String _databaseName = "PaidarOfflineDB";
+  final String _databaseName = "RSUOfflineDB";
 
-  Future<PaidarDatabase> initializeDB() async {
-    _database ??= await $FloorPaidarDatabase.databaseBuilder(_databaseName).build();
+  Future<RSUDatabase> initializeDB() async {
+    _database ??= await $FloorRSUDatabase.databaseBuilder(_databaseName).build();
     return _database!;
   }
 }

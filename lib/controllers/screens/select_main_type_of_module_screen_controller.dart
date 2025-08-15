@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-class SelectMainTypeOfSurveyScreenController extends GetxController{
+class SelectMainTypeOfModuleScreenController extends GetxController{
 
   GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
 

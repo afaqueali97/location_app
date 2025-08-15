@@ -88,15 +88,15 @@ class UserModel extends BaseModel{
   bool get isEnumerator => role == "Enumerator" || role == "Supervisor" ;
 
 
-  //========================( Household Permissions )=====================//
-  bool get hasPlanningPermission => hasCreateHouseholdPermission || hasCreateWashPermission;
-  bool get hasImplementationPermission => permissions.contains('Implementation');
-  bool get hasMonitoringPermission => permissions.contains('Monitoring');
+  //========================( Module Permissions )=====================//
+  bool get hasASCModulePermission => hasCreateASCPermission;
+  bool get hasFloodModulePermission => permissions.contains('Flood');
+  bool get hasGSPModulePermission => permissions.contains('GSP');
 
-  //========================( Household Permissions )=====================//
-  bool get hasCreateHouseholdPermission => permissions.contains('household-information-create');
-  bool get hasViewHouseholdPermission => permissions.contains('household-information-view');
-  bool get hasHouseholdListPermission => permissions.contains('household-listing-fetch');
+  //========================( ASC Permissions )=====================//
+  bool get hasCreateASCPermission => permissions.contains('asc-information-create');
+  bool get hasViewASCPermission => permissions.contains('asc-information-view');
+  bool get hasASCListPermission => permissions.contains('asc-listing-fetch');
 
   //========================( Wash Permissions )=====================//
   bool get hasCreateWashPermission => hasCreateWashSanitationPermission || hasCreateWashWaterPermission;

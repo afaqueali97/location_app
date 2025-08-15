@@ -1,0 +1,649 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
+part of 'rsu_database.dart';
+
+// **************************************************************************
+// FloorGenerator
+// **************************************************************************
+
+abstract class $RSUDatabaseBuilderContract {
+  /// Adds migrations to the builder.
+  $RSUDatabaseBuilderContract addMigrations(List<Migration> migrations);
+
+  /// Adds a database [Callback] to the builder.
+  $RSUDatabaseBuilderContract addCallback(Callback callback);
+
+  /// Creates the database and initializes it.
+  Future<RSUDatabase> build();
+}
+
+// ignore: avoid_classes_with_only_static_members
+class $FloorRSUDatabase {
+  /// Creates a database builder for a persistent database.
+  /// Once a database is built, you should keep a reference to it and re-use it.
+  static $RSUDatabaseBuilderContract databaseBuilder(String name) =>
+      _$RSUDatabaseBuilder(name);
+
+  /// Creates a database builder for an in memory database.
+  /// Information stored in an in memory database disappears when the process is killed.
+  /// Once a database is built, you should keep a reference to it and re-use it.
+  static $RSUDatabaseBuilderContract inMemoryDatabaseBuilder() =>
+      _$RSUDatabaseBuilder(null);
+}
+
+class _$RSUDatabaseBuilder implements $RSUDatabaseBuilderContract {
+  _$RSUDatabaseBuilder(this.name);
+
+  final String? name;
+
+  final List<Migration> _migrations = [];
+
+  Callback? _callback;
+
+  @override
+  $RSUDatabaseBuilderContract addMigrations(List<Migration> migrations) {
+    _migrations.addAll(migrations);
+    return this;
+  }
+
+  @override
+  $RSUDatabaseBuilderContract addCallback(Callback callback) {
+    _callback = callback;
+    return this;
+  }
+
+  @override
+  Future<RSUDatabase> build() async {
+    final path = name != null
+        ? await sqfliteDatabaseFactory.getDatabasePath(name!)
+        : ':memory:';
+    final database = _$RSUDatabase();
+    database.database = await database.open(
+      path,
+      _migrations,
+      _callback,
+    );
+    return database;
+  }
+}
+
+class _$RSUDatabase extends RSUDatabase {
+  _$RSUDatabase([StreamController<String>? listener]) {
+    changeListener = listener ?? StreamController<String>.broadcast();
+  }
+
+  PersonDao? _personDaoInstance;
+
+  ASCDao? _ascDaoInstance;
+
+  GIDao? _giDaoInstance;
+
+  MetadataDao? _metadataDaoInstance;
+
+  Future<sqflite.Database> open(
+    String path,
+    List<Migration> migrations, [
+    Callback? callback,
+  ]) async {
+    final databaseOptions = sqflite.OpenDatabaseOptions(
+      version: 1,
+      onConfigure: (database) async {
+        await database.execute('PRAGMA foreign_keys = ON');
+        await callback?.onConfigure?.call(database);
+      },
+      onOpen: (database) async {
+        await callback?.onOpen?.call(database);
+      },
+      onUpgrade: (database, startVersion, endVersion) async {
+        await MigrationAdapter.runMigrations(
+            database, startVersion, endVersion, migrations);
+
+        await callback?.onUpgrade?.call(database, startVersion, endVersion);
+      },
+      onCreate: (database, version) async {
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `PersonEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `name` TEXT NOT NULL)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `ASCEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `currentSectionId` INTEGER NOT NULL)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `GIEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `visitDate` TEXT NOT NULL, `year` TEXT NOT NULL, `coordinates` TEXT NOT NULL, `semisCode` TEXT NOT NULL, `clusterCode` TEXT NOT NULL, `schoolNamePrefix` TEXT NOT NULL, `yearOfEstablishment` TEXT NOT NULL, `phone` TEXT NOT NULL, `presentAddress` TEXT NOT NULL, `district` TEXT NOT NULL, `taluka` TEXT NOT NULL, `uc` TEXT NOT NULL, `region` TEXT NOT NULL, `village` TEXT NOT NULL, `deh` TEXT NOT NULL, `tappa` TEXT NOT NULL, `nationalAssembly` TEXT NOT NULL, `provincialAssembly` TEXT NOT NULL, `visibleLocation` TEXT NOT NULL, `location` TEXT NOT NULL, `schoolLocation` TEXT NOT NULL, `level` TEXT NOT NULL, `gender` TEXT NOT NULL, `shift` TEXT NOT NULL, `schoolAdministration` TEXT NOT NULL, `schoolDetail` TEXT NOT NULL, `isBranchSchool` TEXT NOT NULL, `isCampusSchool` TEXT NOT NULL, `isAdoptedSchool` TEXT NOT NULL, `isClusterHubSchool` TEXT NOT NULL, `adjacentSchools` TEXT NOT NULL, `noOfSEFSchool` TEXT NOT NULL, `noOfPrivateSchool` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_GIEntity_asc_id` ON `GIEntity` (`asc_id`)');
+
+        await callback?.onCreate?.call(database, version);
+      },
+    );
+    return sqfliteDatabaseFactory.openDatabase(path, options: databaseOptions);
+  }
+
+  @override
+  PersonDao get personDao {
+    return _personDaoInstance ??= _$PersonDao(database, changeListener);
+  }
+
+  @override
+  ASCDao get ascDao {
+    return _ascDaoInstance ??= _$ASCDao(database, changeListener);
+  }
+
+  @override
+  GIDao get giDao {
+    return _giDaoInstance ??= _$GIDao(database, changeListener);
+  }
+
+  @override
+  MetadataDao get metadataDao {
+    return _metadataDaoInstance ??= _$MetadataDao(database, changeListener);
+  }
+}
+
+class _$PersonDao extends PersonDao {
+  _$PersonDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _personEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'PersonEntity',
+            (PersonEntity item) =>
+                <String, Object?>{'id': item.id, 'name': item.name});
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<PersonEntity> _personEntityInsertionAdapter;
+
+  @override
+  Future<List<PersonEntity>> findAllPerson() async {
+    return _queryAdapter.queryList('SELECT * FROM PersonEntity',
+        mapper: (Map<String, Object?> row) =>
+            PersonEntity(row['id'] as int?, row['name'] as String));
+  }
+
+  @override
+  Future<PersonEntity?> findPersonById(int id) async {
+    return _queryAdapter.query('SELECT * FROM PersonEntity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) =>
+            PersonEntity(row['id'] as int?, row['name'] as String),
+        arguments: [id]);
+  }
+
+  @override
+  Future<void> insertPerson(PersonEntity person) async {
+    await _personEntityInsertionAdapter.insert(
+        person, OnConflictStrategy.abort);
+  }
+}
+
+class _$ASCDao extends ASCDao {
+  _$ASCDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _aSCEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'ASCEntity',
+            (ASCEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'currentSectionId': item.currentSectionId
+                }),
+        _aSCEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'ASCEntity',
+            ['id'],
+            (ASCEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'currentSectionId': item.currentSectionId
+                }),
+        _aSCEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'ASCEntity',
+            ['id'],
+            (ASCEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'currentSectionId': item.currentSectionId
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<ASCEntity> _aSCEntityInsertionAdapter;
+
+  final UpdateAdapter<ASCEntity> _aSCEntityUpdateAdapter;
+
+  final DeletionAdapter<ASCEntity> _aSCEntityDeletionAdapter;
+
+  @override
+  Future<List<ASCEntity>> findAllASCList() async {
+    return _queryAdapter.queryList('SELECT * FROM ASCEntity',
+        mapper: (Map<String, Object?> row) =>
+            ASCEntity(row['id'] as int?, row['currentSectionId'] as int));
+  }
+
+  @override
+  Future<ASCEntity?> findASCById(int id) async {
+    return _queryAdapter.query('SELECT * FROM ASCEntity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) =>
+            ASCEntity(row['id'] as int?, row['currentSectionId'] as int),
+        arguments: [id]);
+  }
+
+  @override
+  Future<void> deleteASCById(int id) async {
+    await _queryAdapter
+        .queryNoReturn('DELETE FROM ASCEntity WHERE id = ?1', arguments: [id]);
+  }
+
+  @override
+  Future<void> clearAllData() async {
+    await _queryAdapter.queryNoReturn('DELETE FROM ASCEntity');
+  }
+
+  @override
+  Future<int> insertASC(ASCEntity survey) {
+    return _aSCEntityInsertionAdapter.insertAndReturnId(
+        survey, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateASC(ASCEntity survey) async {
+    await _aSCEntityUpdateAdapter.update(survey, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteASC(ASCEntity survey) async {
+    await _aSCEntityDeletionAdapter.delete(survey);
+  }
+}
+
+class _$GIDao extends GIDao {
+  _$GIDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _gIEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'GIEntity',
+            (GIEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'visitDate': item.visitDate,
+                  'year': item.year,
+                  'coordinates': item.coordinates,
+                  'semisCode': item.semisCode,
+                  'clusterCode': item.clusterCode,
+                  'schoolNamePrefix': item.schoolNamePrefix,
+                  'yearOfEstablishment': item.yearOfEstablishment,
+                  'phone': item.phone,
+                  'presentAddress': item.presentAddress,
+                  'district': item.district,
+                  'taluka': item.taluka,
+                  'uc': item.uc,
+                  'region': item.region,
+                  'village': item.village,
+                  'deh': item.deh,
+                  'tappa': item.tappa,
+                  'nationalAssembly': item.nationalAssembly,
+                  'provincialAssembly': item.provincialAssembly,
+                  'visibleLocation': item.visibleLocation,
+                  'location': item.location,
+                  'schoolLocation': item.schoolLocation,
+                  'level': item.level,
+                  'gender': item.gender,
+                  'shift': item.shift,
+                  'schoolAdministration': item.schoolAdministration,
+                  'schoolDetail': item.schoolDetail,
+                  'isBranchSchool': item.isBranchSchool,
+                  'isCampusSchool': item.isCampusSchool,
+                  'isAdoptedSchool': item.isAdoptedSchool,
+                  'isClusterHubSchool': item.isClusterHubSchool,
+                  'adjacentSchools': item.adjacentSchools,
+                  'noOfSEFSchool': item.noOfSEFSchool,
+                  'noOfPrivateSchool': item.noOfPrivateSchool
+                }),
+        _gIEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'GIEntity',
+            ['id'],
+            (GIEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'visitDate': item.visitDate,
+                  'year': item.year,
+                  'coordinates': item.coordinates,
+                  'semisCode': item.semisCode,
+                  'clusterCode': item.clusterCode,
+                  'schoolNamePrefix': item.schoolNamePrefix,
+                  'yearOfEstablishment': item.yearOfEstablishment,
+                  'phone': item.phone,
+                  'presentAddress': item.presentAddress,
+                  'district': item.district,
+                  'taluka': item.taluka,
+                  'uc': item.uc,
+                  'region': item.region,
+                  'village': item.village,
+                  'deh': item.deh,
+                  'tappa': item.tappa,
+                  'nationalAssembly': item.nationalAssembly,
+                  'provincialAssembly': item.provincialAssembly,
+                  'visibleLocation': item.visibleLocation,
+                  'location': item.location,
+                  'schoolLocation': item.schoolLocation,
+                  'level': item.level,
+                  'gender': item.gender,
+                  'shift': item.shift,
+                  'schoolAdministration': item.schoolAdministration,
+                  'schoolDetail': item.schoolDetail,
+                  'isBranchSchool': item.isBranchSchool,
+                  'isCampusSchool': item.isCampusSchool,
+                  'isAdoptedSchool': item.isAdoptedSchool,
+                  'isClusterHubSchool': item.isClusterHubSchool,
+                  'adjacentSchools': item.adjacentSchools,
+                  'noOfSEFSchool': item.noOfSEFSchool,
+                  'noOfPrivateSchool': item.noOfPrivateSchool
+                }),
+        _gIEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'GIEntity',
+            ['id'],
+            (GIEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'visitDate': item.visitDate,
+                  'year': item.year,
+                  'coordinates': item.coordinates,
+                  'semisCode': item.semisCode,
+                  'clusterCode': item.clusterCode,
+                  'schoolNamePrefix': item.schoolNamePrefix,
+                  'yearOfEstablishment': item.yearOfEstablishment,
+                  'phone': item.phone,
+                  'presentAddress': item.presentAddress,
+                  'district': item.district,
+                  'taluka': item.taluka,
+                  'uc': item.uc,
+                  'region': item.region,
+                  'village': item.village,
+                  'deh': item.deh,
+                  'tappa': item.tappa,
+                  'nationalAssembly': item.nationalAssembly,
+                  'provincialAssembly': item.provincialAssembly,
+                  'visibleLocation': item.visibleLocation,
+                  'location': item.location,
+                  'schoolLocation': item.schoolLocation,
+                  'level': item.level,
+                  'gender': item.gender,
+                  'shift': item.shift,
+                  'schoolAdministration': item.schoolAdministration,
+                  'schoolDetail': item.schoolDetail,
+                  'isBranchSchool': item.isBranchSchool,
+                  'isCampusSchool': item.isCampusSchool,
+                  'isAdoptedSchool': item.isAdoptedSchool,
+                  'isClusterHubSchool': item.isClusterHubSchool,
+                  'adjacentSchools': item.adjacentSchools,
+                  'noOfSEFSchool': item.noOfSEFSchool,
+                  'noOfPrivateSchool': item.noOfPrivateSchool
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<GIEntity> _gIEntityInsertionAdapter;
+
+  final UpdateAdapter<GIEntity> _gIEntityUpdateAdapter;
+
+  final DeletionAdapter<GIEntity> _gIEntityDeletionAdapter;
+
+  @override
+  Future<List<GIEntity>> findAllGIList() async {
+    return _queryAdapter.queryList('SELECT * FROM GIEntity',
+        mapper: (Map<String, Object?> row) => GIEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            visitDate: row['visitDate'] as String,
+            year: row['year'] as String,
+            coordinates: row['coordinates'] as String,
+            semisCode: row['semisCode'] as String,
+            clusterCode: row['clusterCode'] as String,
+            schoolNamePrefix: row['schoolNamePrefix'] as String,
+            yearOfEstablishment: row['yearOfEstablishment'] as String,
+            phone: row['phone'] as String,
+            presentAddress: row['presentAddress'] as String,
+            village: row['village'] as String,
+            district: row['district'] as String,
+            taluka: row['taluka'] as String,
+            uc: row['uc'] as String,
+            region: row['region'] as String,
+            deh: row['deh'] as String,
+            tappa: row['tappa'] as String,
+            nationalAssembly: row['nationalAssembly'] as String,
+            provincialAssembly: row['provincialAssembly'] as String,
+            visibleLocation: row['visibleLocation'] as String,
+            location: row['location'] as String,
+            schoolLocation: row['schoolLocation'] as String,
+            level: row['level'] as String,
+            gender: row['gender'] as String,
+            shift: row['shift'] as String,
+            schoolAdministration: row['schoolAdministration'] as String,
+            schoolDetail: row['schoolDetail'] as String,
+            isBranchSchool: row['isBranchSchool'] as String,
+            isCampusSchool: row['isCampusSchool'] as String,
+            isAdoptedSchool: row['isAdoptedSchool'] as String,
+            isClusterHubSchool: row['isClusterHubSchool'] as String,
+            adjacentSchools: row['adjacentSchools'] as String,
+            noOfSEFSchool: row['noOfSEFSchool'] as String,
+            noOfPrivateSchool: row['noOfPrivateSchool'] as String));
+  }
+
+  @override
+  Future<GIEntity?> findGIById(int id) async {
+    return _queryAdapter.query('SELECT * FROM GIEntity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => GIEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            visitDate: row['visitDate'] as String,
+            year: row['year'] as String,
+            coordinates: row['coordinates'] as String,
+            semisCode: row['semisCode'] as String,
+            clusterCode: row['clusterCode'] as String,
+            schoolNamePrefix: row['schoolNamePrefix'] as String,
+            yearOfEstablishment: row['yearOfEstablishment'] as String,
+            phone: row['phone'] as String,
+            presentAddress: row['presentAddress'] as String,
+            village: row['village'] as String,
+            district: row['district'] as String,
+            taluka: row['taluka'] as String,
+            uc: row['uc'] as String,
+            region: row['region'] as String,
+            deh: row['deh'] as String,
+            tappa: row['tappa'] as String,
+            nationalAssembly: row['nationalAssembly'] as String,
+            provincialAssembly: row['provincialAssembly'] as String,
+            visibleLocation: row['visibleLocation'] as String,
+            location: row['location'] as String,
+            schoolLocation: row['schoolLocation'] as String,
+            level: row['level'] as String,
+            gender: row['gender'] as String,
+            shift: row['shift'] as String,
+            schoolAdministration: row['schoolAdministration'] as String,
+            schoolDetail: row['schoolDetail'] as String,
+            isBranchSchool: row['isBranchSchool'] as String,
+            isCampusSchool: row['isCampusSchool'] as String,
+            isAdoptedSchool: row['isAdoptedSchool'] as String,
+            isClusterHubSchool: row['isClusterHubSchool'] as String,
+            adjacentSchools: row['adjacentSchools'] as String,
+            noOfSEFSchool: row['noOfSEFSchool'] as String,
+            noOfPrivateSchool: row['noOfPrivateSchool'] as String),
+        arguments: [id]);
+  }
+
+  @override
+  Future<GIEntity?> findGIByASCId(int ascId) async {
+    return _queryAdapter.query('SELECT * FROM GIEntity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => GIEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            visitDate: row['visitDate'] as String,
+            year: row['year'] as String,
+            coordinates: row['coordinates'] as String,
+            semisCode: row['semisCode'] as String,
+            clusterCode: row['clusterCode'] as String,
+            schoolNamePrefix: row['schoolNamePrefix'] as String,
+            yearOfEstablishment: row['yearOfEstablishment'] as String,
+            phone: row['phone'] as String,
+            presentAddress: row['presentAddress'] as String,
+            village: row['village'] as String,
+            district: row['district'] as String,
+            taluka: row['taluka'] as String,
+            uc: row['uc'] as String,
+            region: row['region'] as String,
+            deh: row['deh'] as String,
+            tappa: row['tappa'] as String,
+            nationalAssembly: row['nationalAssembly'] as String,
+            provincialAssembly: row['provincialAssembly'] as String,
+            visibleLocation: row['visibleLocation'] as String,
+            location: row['location'] as String,
+            schoolLocation: row['schoolLocation'] as String,
+            level: row['level'] as String,
+            gender: row['gender'] as String,
+            shift: row['shift'] as String,
+            schoolAdministration: row['schoolAdministration'] as String,
+            schoolDetail: row['schoolDetail'] as String,
+            isBranchSchool: row['isBranchSchool'] as String,
+            isCampusSchool: row['isCampusSchool'] as String,
+            isAdoptedSchool: row['isAdoptedSchool'] as String,
+            isClusterHubSchool: row['isClusterHubSchool'] as String,
+            adjacentSchools: row['adjacentSchools'] as String,
+            noOfSEFSchool: row['noOfSEFSchool'] as String,
+            noOfPrivateSchool: row['noOfPrivateSchool'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteGIById(int id) async {
+    await _queryAdapter
+        .queryNoReturn('DELETE FROM GIEntity WHERE id = ?1', arguments: [id]);
+  }
+
+  @override
+  Future<int> insertGI(GIEntity gi) {
+    return _gIEntityInsertionAdapter.insertAndReturnId(
+        gi, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateGI(GIEntity gi) async {
+    await _gIEntityUpdateAdapter.update(gi, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteGI(GIEntity gi) async {
+    await _gIEntityDeletionAdapter.delete(gi);
+  }
+}
+
+class _$MetadataDao extends MetadataDao {
+  _$MetadataDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _metadataEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'MetadataEntity',
+            (MetadataEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'parentId': item.parentId,
+                  'name': item.name,
+                  'type': item.type
+                }),
+        _metadataEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'MetadataEntity',
+            ['id'],
+            (MetadataEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'parentId': item.parentId,
+                  'name': item.name,
+                  'type': item.type
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<MetadataEntity> _metadataEntityInsertionAdapter;
+
+  final DeletionAdapter<MetadataEntity> _metadataEntityDeletionAdapter;
+
+  @override
+  Future<List<MetadataEntity>> getAllMetadata(String type) async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM MetadataEntity WHERE type = ?1',
+        mapper: (Map<String, Object?> row) => MetadataEntity(
+            id: row['id'] as String,
+            parentId: row['parentId'] as String,
+            name: row['name'] as String,
+            type: row['type'] as String),
+        arguments: [type]);
+  }
+
+  @override
+  Future<MetadataEntity?> getMetadataById(
+    String type,
+    String id,
+  ) async {
+    return _queryAdapter.query(
+        'SELECT * FROM MetadataEntity WHERE type = ?1 AND id = ?2',
+        mapper: (Map<String, Object?> row) => MetadataEntity(
+            id: row['id'] as String,
+            parentId: row['parentId'] as String,
+            name: row['name'] as String,
+            type: row['type'] as String),
+        arguments: [type, id]);
+  }
+
+  @override
+  Future<List<MetadataEntity>> getAllMetadataByParentId(
+    String type,
+    String parentId,
+  ) async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM MetadataEntity WHERE type = ?1 AND parentId = ?2',
+        mapper: (Map<String, Object?> row) => MetadataEntity(
+            id: row['id'] as String,
+            parentId: row['parentId'] as String,
+            name: row['name'] as String,
+            type: row['type'] as String),
+        arguments: [type, parentId]);
+  }
+
+  @override
+  Future<int?> deleteAllMetadata(String type) async {
+    return _queryAdapter.query('DELETE FROM MetadataEntity WHERE type = ?1',
+        mapper: (Map<String, Object?> row) => row.values.first as int,
+        arguments: [type]);
+  }
+
+  @override
+  Future<int> insertMetadata(MetadataEntity metadata) {
+    return _metadataEntityInsertionAdapter.insertAndReturnId(
+        metadata, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<int> deleteMetadata(MetadataEntity metadata) {
+    return _metadataEntityDeletionAdapter.deleteAndReturnChangedRows(metadata);
+  }
+}

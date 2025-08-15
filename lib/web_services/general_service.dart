@@ -75,7 +75,7 @@ class GeneralService {
 
 
   Future<List<ItemModel>> getDehList({String ucId = ''}) async {
-    List<ItemModel> dehData = await MetadataFloorService().getDehListByUcId(ucId: ucId);
+    List<ItemModel> dehData = await MetadataFloorService().getAllDehs();
     if(dehData.isNotEmpty) return dehData;
       ResponseModel responseModel = await _httpClient.getRequest(url: kGetDehListByUCIdURL, params: {if (ucId.isNotEmpty) 'uc_id': ucId});
       if (responseModel.data != null && responseModel.data is List ) {

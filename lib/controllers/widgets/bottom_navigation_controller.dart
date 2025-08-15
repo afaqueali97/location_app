@@ -13,7 +13,7 @@ class BottomNavigationController extends GetxController{
     if(index == 0){
       Get.offAllNamed(kDashboardScreenRoute);
     }else if(index == 1){
-      await Get.offNamedUntil(kSelectTypeOfSurveyScreenRoute, (route) => route.isFirst,arguments: true.obs);
+      await Get.offNamedUntil(kASCListScreenRoute, (route) => route.isFirst,arguments: true.obs);
     } else if(index == 3){
       await Get.offNamedUntil(kNotificationScreenRoute, (route) => route.isFirst);
     } else if(index == 4){

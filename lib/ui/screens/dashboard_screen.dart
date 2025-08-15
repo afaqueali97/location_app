@@ -34,7 +34,7 @@ class DashboardScreen extends GetView<DashboardScreenController> {
           Container(
               alignment: Alignment.centerLeft,
               padding: EdgeInsets.symmetric(vertical: 8, horizontal: 8),
-              child: Text('Survey', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),)),
+              child: Text('ASC Form Analysis', style: TextStyle(fontSize: 18, fontWeight: FontWeight.w400),)),
           Row(
             children: [
               _statusCard(text: "Today's", count: controller.stats.value.today,

@@ -87,11 +87,11 @@ class CustomEndDrawer extends GetView<CustomEndDrawerController> {
                 children: [
                 const SizedBox(height: 2),
                   if(UserSession.userModel.value.isEnumerator)...[
-                    _getDrawerNavItem(title: "Planning", icon: Icons.edit_note, color: kGreyColor, enabled: UserSession.userModel.value.hasPlanningPermission),
+                    _getDrawerNavItem(title: "ASC Module", icon: Icons.edit_note, color: kGreyColor, enabled: UserSession.userModel.value.hasASCModulePermission),
                     const Divider(indent: 54),
-                    _getDrawerNavItem(title: "Implementation", icon: Icons.edit_note, color: kGreyColor, enabled: UserSession.userModel.value.hasImplementationPermission),
+                    _getDrawerNavItem(title: "Flood Module", icon: Icons.edit_note, color: kGreyColor, enabled: UserSession.userModel.value.hasFloodModulePermission),
                     const Divider(indent: 54),
-                    _getDrawerNavItem(title: "Monitoring", icon: Icons.edit_note, color: kGreyColor, enabled: UserSession.userModel.value.hasMonitoringPermission),
+                    _getDrawerNavItem(title: "GSP Module", icon: Icons.edit_note, color: kGreyColor, enabled: UserSession.userModel.value.hasGSPModulePermission),
                     const Divider(indent: 54),
                   ],
                   if(UserSession.userModel.value.isEnumerator)

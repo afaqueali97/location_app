@@ -1,5 +1,5 @@
 import 'package:rsu_mobile/local_db/entities/metadata/metadata_entity.dart';
-import 'package:rsu_mobile/local_db/paidar_database.dart';
+import 'package:rsu_mobile/local_db/rsu_database.dart';
 import 'package:rsu_mobile/models/item_model.dart';
 import '../../app_db_client.dart';
 
@@ -8,36 +8,36 @@ class MetadataFloorService {
   static final MetadataFloorService _instance =  MetadataFloorService._private();
 
   MetadataFloorService._private();
-  late PaidarDatabase database;
+  late RSUDatabase database;
 
   factory MetadataFloorService() {
     return _instance;
   }
 
   Future<void> saveAllMetadata({required List<ItemModel> metadataList, required String type}) async {
-    final PaidarDatabase database = await AppDBClient().initializeDB();
+    final RSUDatabase database = await AppDBClient().initializeDB();
     for(ItemModel metadata in metadataList) {
       await database.metadataDao.insertMetadata(metadata.toMetadataEntity(type));
     }
   }
   Future<void> saveMetadata({required ItemModel metadata,required String type}) async {
-    final PaidarDatabase database = await AppDBClient().initializeDB();
+    final RSUDatabase database = await AppDBClient().initializeDB();
     await database.metadataDao.insertMetadata(metadata.toMetadataEntity(type));
   }
 
   Future<void> deleteAllMetadata(String type) async {
-    final PaidarDatabase database = await AppDBClient().initializeDB();
+    final RSUDatabase database = await AppDBClient().initializeDB();
     await database.metadataDao.deleteAllMetadata(type);
 
   }
   Future<List<ItemModel>> getAllMetadata(String type) async {
-    final PaidarDatabase database = await AppDBClient().initializeDB();
+    final RSUDatabase database = await AppDBClient().initializeDB();
     List<MetadataEntity> metadataList = await database.metadataDao.getAllMetadata(type);
     return metadataList.map((metadata) => ItemModel.fromMetadataEntity(metadata)).toList();
   }
 
   Future<ItemModel> getMetadataById({required String type, required  String id}) async{
-    final PaidarDatabase database = await AppDBClient().initializeDB();
+    final RSUDatabase database = await AppDBClient().initializeDB();
     ItemModel metadata= ItemModel.empty();
     MetadataEntity? metadataEntity=await database.metadataDao.getMetadataById(type,id);
     if(metadataEntity != null){

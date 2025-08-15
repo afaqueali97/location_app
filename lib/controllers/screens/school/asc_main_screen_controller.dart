@@ -1,0 +1,157 @@
+import 'package:flutter/material.dart';
+import 'package:get/get.dart';
+import 'package:rsu_mobile/local_db/services/school/asc_floor_service.dart';
+import 'package:rsu_mobile/models/asc_model.dart';
+
+import '../../../models/item_model.dart';
+import '../../../ui/widgets/custom_dialogs.dart';
+import '../../../utils/common_code.dart';
+import '../../../utils/constants.dart';
+import '../../../utils/dummy_data.dart';
+import '../../../utils/log.dart';
+import '../../../utils/user_session.dart';
+import '../../../web_services/general_service.dart';
+import 'general_info_section_controller.dart';
+
+class ASCFormMainScreenController extends GetxController {
+  GlobalKey<ScaffoldState> scaffoldKey = GlobalKey<ScaffoldState>();
+
+  //TODO: Initialize your section controllers here
+  GeneralInfoSectionController generalInfoController = GeneralInfoSectionController();
+
+  RxInt currentSection = 0.obs;
+
+  List<ItemModel> sections = DummyData.getASCSections;
+
+  ASCModel ascForm = ASCModel();
+  RxBool nextBtnEnable = false.obs;
+
+  ScrollController scrollController = ScrollController();
+
+  @override
+  void onInit() async{
+    // final districts = await GeneralService().getDistrictList();
+    // generalInfoController.districtDDC.items.value = [...districts];
+    if (Get.arguments != null && Get.arguments is List) {
+      await resumeProgress(ascId: Get.arguments[0], sectionIndex: Get.arguments[1]);
+    }
+    UserSession.isDataChanged.value = false;
+    super.onInit();
+  }
+
+  @override
+  void onReady() {
+    super.onReady();
+    generalInfoController.loadLocationData();
+  }
+
+
+  Future<void> initializeLocalDb() async {
+    if(ascForm.id == null){
+      int ascId = await ASCFloorService().createEmptyASCAndReturnId();
+      ascForm.saveASCIdToAllNestedModels = ascId;
+    }else if(ascForm.id! >= 0) {
+      ascForm.saveASCIdToAllNestedModels = ascForm.id!;
+    }
+  }
+
+  void onTapNext() async {
+    if (currentSection.value < sections.length - 1) {
+      currentSection++;
+      nextBtnEnable.value = ascForm.currentSectionId > currentSection.value;
+      populateSections(currentSection.value);
+      _scrollToTop();
+    } else if (currentSection.value == sections.length - 1) {
+      Get.offAllNamed(kASCSuccessScreenRoute);
+    }
+  }
+
+  void onTapSave() async {
+    if (await validateCurrentSection()) {
+      if(ascForm.currentSectionId < currentSection.value + 1 && currentSection.value < sections.length-1) {
+        ascForm.currentSectionId = currentSection.value + 1; //this is because it will go to the next section on resume
+      }
+      await ASCFloorService().updateASCInDatabase(ascForm);
+      nextBtnEnable.value = true;
+      UserSession.isDataChanged.value = false;
+      CommonCode().showToast(message: "Progress of '${sections[currentSection.value]}' Saved Successfully");
+    }
+  }
+
+  void onTapPrevious() {
+
+    if(currentSection.value > 0){
+      currentSection--;
+      nextBtnEnable.value = currentSection.value < ascForm.currentSectionId;
+      UserSession.isDataChanged.value = false;
+      populateSections(currentSection.value);
+      _scrollToTop();
+    }
+  }
+
+  Future<void> _scrollToTop() async {
+    try {
+      scrollController.animateTo(0, duration: Duration(seconds: 1), curve: Curves.easeInOut);
+    }catch(_){}
+  }
+
+  Future<void> resumeProgress({required int ascId, required int sectionIndex}) async {
+    if(sectionIndex !=-1){
+      ascForm = await ASCFloorService().getASCById(ascId: ascId);
+      Log.debug('ascSurvey: ${ascForm.toJson()}', tag: "ASC_CONTROLLER");
+
+      currentSection.value = ascForm.currentSectionId;
+      populateSections(ascForm.currentSectionId);
+    }
+  }
+
+  void populateSections(int sectionIndex) {
+    //TODO: Populate the section data based on the sectionIndex
+    final populateFunctions = <void Function()>[
+          () => generalInfoController.populateGeneralInfoData(ascForm.generalInfo),
+    ];
+    if (sectionIndex >= 0 && sectionIndex < populateFunctions.length) {
+      populateFunctions[sectionIndex]();
+    }
+  }
+
+
+
+ //TODO: Validate the current section data
+  Future<bool> validateCurrentSection() async{
+    switch(currentSection.value){
+      case 0:
+        await initializeLocalDb();
+        ascForm.generalInfo = await generalInfoController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.generalInfo.isEmpty) return false;
+    }
+    return true;
+  }
+
+  void saveASCAndShowDialog() async {
+    // String response = await SurveyFloorService().saveSurveyWithRelations(surveyModel);
+    // if(response.contains("Saved")){
+    //   CustomDialogs().showDialog("Success", "Survey Saved Successfully", DialogType.success);
+    //   Get.toNamed(kDashboardScreenRoute);
+    // }else if(response.contains('Exception')){
+    //   CustomDialogs().showDialog("Warning", response, DialogType.warning);
+    // }
+  }
+
+  void onBackPressed() {
+    if (UserSession.isDataChanged.value) {
+      CustomDialogs().showAwesomeConfirmationDialog('Are you sure you want to skip ASC ?', onOkBtnPressed: () => Get.back());
+    } else {
+      Get.back();
+    }
+  }
+
+  //TODO: Remove focus from all controllers
+  void removeFocus(){
+    switch(currentSection.value){
+      case 0: generalInfoController.removeFocus(); break;
+    }
+
+  }
+
+
+}

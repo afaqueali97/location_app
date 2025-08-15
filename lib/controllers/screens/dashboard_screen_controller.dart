@@ -44,10 +44,10 @@ class DashboardScreenController extends GetxController{
 
 
   Future<void> onTap(String title) async {
-    if(title == "Start Survey"){
-      Get.toNamed(kSurveyMainScreenRoute);
-    }else if(title == "View Surveys"){
-      Get.toNamed(kSurveyListScreenRoute);
+    if(title == "Add New ASC Form"){
+      Get.toNamed(kASCMainScreenRoute);
+    }else if(title == "View ASC Form"){
+      Get.toNamed(kASCListScreenRoute);
     }
   }
 

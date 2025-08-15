@@ -1,0 +1,29 @@
+/// Created By: Amjad Jamali Created on 13-Aug-2025
+
+import 'dart:async';
+
+import 'package:floor/floor.dart';
+import 'package:rsu_mobile/local_db/dao/metadata/metadata_dao.dart';
+import 'package:rsu_mobile/local_db/dao/person_dao.dart';
+import 'package:rsu_mobile/local_db/dao/school/asc_dao.dart';
+import 'package:rsu_mobile/local_db/dao/school/gi_dao.dart';
+import 'package:rsu_mobile/local_db/entities/person_entity.dart';
+import 'package:sqflite/sqflite.dart' as sqflite;
+import 'entities/metadata/metadata_entity.dart';
+import 'entities/school/asc_entity.dart';
+import 'entities/school/gi_entity.dart';
+
+part 'rsu_database.g.dart'; // the generated code will be there
+
+@Database(version: 1, entities: [
+  PersonEntity,
+  ASCEntity,
+  GIEntity,
+  MetadataEntity,
+])
+abstract class RSUDatabase extends FloorDatabase {
+  PersonDao get personDao;
+  ASCDao get ascDao;
+  GIDao get giDao;
+  MetadataDao get metadataDao;
+}

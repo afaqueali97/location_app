@@ -55,8 +55,8 @@ class LoginScreenController extends GetxController{
 
 
   Future<void> onTapForgotPassword() async {
-    usernameTFM.controller.text = 'mobileuser@gmail.com';
-    passwordTFM.controller.text = 'P@ssword123';
+    usernameTFM.controller.text = 'amjad@gmail.com';
+    passwordTFM.controller.text = 'Tes@t123';
     await Future.delayed(Duration(seconds: 1));
     onSignInPressed();
     // Get.toNamed(kForgetPasswordScreenRoute);

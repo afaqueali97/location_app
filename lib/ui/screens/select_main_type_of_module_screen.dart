@@ -1,20 +1,21 @@
 /// Created By: Amjad Jamali Created on 13-Aug-2025
+/// Modified By: Bilawal Mehmood on 14-Aug-2025
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rsu_mobile/controllers/screens/select_main_type_of_survey_screen_controller.dart';
+import 'package:rsu_mobile/controllers/screens/select_main_type_of_module_screen_controller.dart';
 import 'package:rsu_mobile/ui/widgets/custom_scaffold.dart';
 import 'package:rsu_mobile/utils/colors.dart';
 import 'package:rsu_mobile/utils/constants.dart';
 import 'package:rsu_mobile/utils/user_session.dart';
 
-class SelectMainTypeOfSurveyScreen extends GetView<SelectMainTypeOfSurveyScreenController> {
-  const SelectMainTypeOfSurveyScreen({super.key});
+class SelectMainTypeOfModuleScreen extends GetView<SelectMainTypeOfModuleScreenController> {
+  const SelectMainTypeOfModuleScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       className: runtimeType.toString(),
-      screenName: "Select Survey Type",
+      screenName: "Select Module Type",
       scaffoldKey: controller.scaffoldKey,
       body: _getBody(),
     );
@@ -54,21 +55,21 @@ class SelectMainTypeOfSurveyScreen extends GetView<SelectMainTypeOfSurveyScreenC
             child: Column(
               children: [
                 _buildSurveyCard(
-                  title: "Planning Phase",
-                  onTap: () => Get.toNamed(kSelectTypeOfSurveyScreenRoute),
-                  enabled: UserSession.userModel.value.hasPlanningPermission,
+                  title: "ASC Module",
+                  onTap: () => Get.toNamed(kSelectTypeOfASCScreenRoute),
+                  enabled: UserSession.userModel.value.hasASCModulePermission,
                 ),
                 SizedBox(height: 20,),
                 _buildSurveyCard(
-                  title: "Implementation Phase",
+                  title: "Flood Module",
                   onTap: () {},
-                  enabled: UserSession.userModel.value.hasImplementationPermission,
+                  enabled: UserSession.userModel.value.hasFloodModulePermission,
                 ),
                 SizedBox(height: 20,),
                 _buildSurveyCard(
-                  title: "Monitoring Phase",
+                  title: "GSP Module",
                   onTap: () {},
-                  enabled: UserSession.userModel.value.hasMonitoringPermission,
+                  enabled: UserSession.userModel.value.hasGSPModulePermission,
                 ),
               ],
             ),

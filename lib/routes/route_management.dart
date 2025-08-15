@@ -1,17 +1,15 @@
 import 'package:get/get.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_form_list_screen.dart';
 import 'package:rsu_mobile/routes/screen_bindings.dart';
 import 'package:rsu_mobile/ui/screens/dashboard_screen.dart';
 import 'package:rsu_mobile/ui/screens/login_screen.dart';
 import 'package:rsu_mobile/ui/screens/notification_screen.dart';
 import 'package:rsu_mobile/ui/screens/profile_screen.dart';
-import 'package:rsu_mobile/ui/screens/select_main_type_of_survey_screen.dart';
-import 'package:rsu_mobile/ui/screens/select_type_of_survey_screen.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_form_main_screen.dart';
+import 'package:rsu_mobile/ui/screens/select_main_type_of_module_screen.dart';
+import 'package:rsu_mobile/ui/screens/select_type_of_asc_screen.dart';
 import 'package:rsu_mobile/ui/screens/splash_screen.dart';
 import 'package:rsu_mobile/ui/screens/sync_metadata_screen.dart';
-import 'package:rsu_mobile/ui/screens/wash/wash_list_screen.dart';
-import 'package:rsu_mobile/ui/screens/wash/wash_survey_main_screen.dart' show WashSurveyMainScreen;
-import 'package:rsu_mobile/ui/screens/wash/wash_type_screen.dart';
-
 import '../utils/constants.dart';
 
 /// Created By: Amjad Jamali Created on 13-Aug-2025
@@ -40,13 +38,13 @@ class RouteManagement {
         binding: ScreensBindings(),
       ),
       GetPage(
-        name: kSelectMainTypeOfSurveyScreenRoute,
-        page: () => const SelectMainTypeOfSurveyScreen(),
+        name: kSelectMainTypeOfModuleScreenRoute,
+        page: () => const SelectMainTypeOfModuleScreen(),
         binding: ScreensBindings(),
       ),
       GetPage(
-        name: kSelectTypeOfSurveyScreenRoute,
-        page: () => const SelectTypeOfSurveyScreen(),
+        name: kSelectTypeOfASCScreenRoute,
+        page: () => const SelectTypeOfASCScreen(),
         binding: ScreensBindings(),
       ),
       GetPage(
@@ -61,20 +59,16 @@ class RouteManagement {
       ),
 
 
-      // ==========<WASH ROUTES>========= //
+      // ==========<ASC ROUTES>========= //
+
       GetPage(
-        name: kSelectWashTypeScreenRoute,
-        page: () => const WashTypeScreen(),
+        name: kASCMainScreenRoute,
+        page: () => const ASCFormMainScreen(),
         binding: ScreensBindings(),
       ),
       GetPage(
-        name: kWashSurveyMainScreenRoute,
-        page: () => const WashSurveyMainScreen(),
-        binding: ScreensBindings(),
-      ),
-      GetPage(
-        name: kWashListScreenRoute,
-        page: () => const WashListScreen(),
+        name: kASCListScreenRoute,
+        page: () => const ASCFormListScreen(),
         binding: ScreensBindings(),
       ),
 

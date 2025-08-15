@@ -1,22 +1,23 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rsu_mobile/controllers/screens/wash/wash_list_screen_controller.dart';
-import 'package:rsu_mobile/controllers/widgets/custom_loading_widget.dart';
-import 'package:rsu_mobile/models/wash_survey_model.dart';
-import 'package:rsu_mobile/utils/colors.dart';
-import 'package:rsu_mobile/ui/widgets/custom_scaffold.dart';
+import 'package:rsu_mobile/models/asc_model.dart';
 
-/// Created By: Amjad Jamali Created on 13-Aug-2025
-class WashListScreen extends GetView<WashListScreenController> {
+import '../../widgets/custom_scaffold.dart';
+import '../../../utils/colors.dart';
+import '../../../controllers/widgets/custom_loading_widget.dart';
+import '../../../controllers/screens/school/asc_form_list_screen_controller.dart';
 
-  const WashListScreen({super.key});
+/// Created By: Bilawal Mehmood Created on 14-Aug-2025
+class ASCFormListScreen extends GetView<ASCFormListScreenController> {
+
+  const ASCFormListScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       className: runtimeType.toString(),
-      screenName: "Wash List",
+      screenName: "ASC Form List",
       scaffoldKey: controller.scaffoldKey,
       onRefresh: controller.fetchData,
       // appBarHeight: 150,
@@ -26,14 +27,14 @@ class WashListScreen extends GetView<WashListScreenController> {
 
   Widget _getBody() {
     return Obx(()=> Column(children: [
-      CustomLoadingWidget(controller.isDataLoading.value, controller.washSurveys.isEmpty),
-      for (var value in controller.washSurveys)
+      CustomLoadingWidget(controller.isDataLoading.value, controller.ascForms.isEmpty),
+      for (var value in controller.ascForms)
         _statusCard(value),
     ]),
     );
   }
 
-  Widget _statusCard(WashSurveyModel item) {
+  Widget _statusCard(ASCModel item) {
     return Container(
       decoration: BoxDecoration(
         color: kCardColor,
@@ -45,16 +46,16 @@ class WashListScreen extends GetView<WashListScreenController> {
         title: Row(
           children: [
             Expanded(
-              flex: 3,
+              flex: 1,
               child: Text(
-                item.info.contactOfRespondent,
+                item.generalInfo.semisCode,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: kTextColor),
               ),
             ),
             Expanded(
               flex: 2,
               child: Text(
-                item.info.village,
+                item.generalInfo.schoolNamePrefix,
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: kTextColor),
               ),
             ),

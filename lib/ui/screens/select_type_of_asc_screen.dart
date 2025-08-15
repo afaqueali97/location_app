@@ -1,20 +1,23 @@
 /// Created By: Amjad Jamali Created on 13-Aug-2025
+/// Modified By: Bilawal Mehmood on 14-Aug-2025
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:rsu_mobile/controllers/screens/select_type_of_survey_screen_controller.dart';
 import 'package:rsu_mobile/ui/widgets/custom_scaffold.dart';
 import 'package:rsu_mobile/utils/colors.dart';
 import 'package:rsu_mobile/utils/user_session.dart';
 
-class SelectTypeOfSurveyScreen extends GetView<SelectTypeOfSurveyScreenController> {
-  const SelectTypeOfSurveyScreen({super.key});
+import '../../controllers/screens/select_type_of_asc_screen_controller.dart';
+
+class SelectTypeOfASCScreen extends GetView<SelectTypeOfASCScreenController> {
+  const SelectTypeOfASCScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return CustomScaffold(
       className: runtimeType.toString(),
-      screenName: "Select Survey Type",
+      screenName: "ASC Form",
       scaffoldKey: controller.scaffoldKey,
+      horizontalPadding: 20,
       body: _getBody(),
     );
   }
@@ -25,7 +28,7 @@ class SelectTypeOfSurveyScreen extends GetView<SelectTypeOfSurveyScreenControlle
       children: [
         SizedBox(height: 24),
         Text(
-          'Choose Survey Type',
+          'ASC Form',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -34,7 +37,7 @@ class SelectTypeOfSurveyScreen extends GetView<SelectTypeOfSurveyScreenControlle
         ),
         const SizedBox(height: 16),
         Text(
-          'Please select the type of survey you want to ${controller.isListing.value ? "see list" : "conduct"}',
+          'Select the type of ASC Form you want to create or manage.',
           style: TextStyle(
             fontSize: 16,
             color: kGreyColor,
@@ -45,16 +48,10 @@ class SelectTypeOfSurveyScreen extends GetView<SelectTypeOfSurveyScreenControlle
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
             _buildSurveyCard(
-              title: "Household\nSurvey",
+              title: "Add New\nASC Form",
               icon: Icons.house_outlined,
-              onTap:()=> controller.onSurveyTypeSelected("Household\nSurvey"),
-              enabled: UserSession.userModel.value.hasCreateHouseholdPermission,
-            ),
-            _buildSurveyCard(
-              title: "WASH\nSurvey",
-              icon: Icons.wash_outlined,
-              onTap:()=> controller.onSurveyTypeSelected("WASH\nSurvey"),
-              enabled: UserSession.userModel.value.hasCreateWashSanitationPermission || UserSession.userModel.value.hasCreateWashWaterPermission,
+              onTap:()=> controller.onModuleTypeSelected("Add New\nASC Form"),
+              enabled: UserSession.userModel.value.hasASCModulePermission,
             ),
           ],
         ),

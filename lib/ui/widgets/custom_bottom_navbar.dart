@@ -16,7 +16,7 @@ class CustomBottomNavBar extends GetView<BottomNavigationController> {
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           _buildNavItem(0, icon: CupertinoIcons.home, activateIcon: CupertinoIcons.house_fill, label: 'Home'),
-          _buildNavItem(1, icon: CupertinoIcons.doc_person, activateIcon: CupertinoIcons.doc_person_fill, label: 'Surveys'),
+          _buildNavItem(1, icon: CupertinoIcons.doc_person, activateIcon: CupertinoIcons.doc_person_fill, label: 'forms'),
           const SizedBox(width: 50),
           _buildNavItem(3, icon: CupertinoIcons.bell, activateIcon: CupertinoIcons.bell_fill, label: 'Notification'),
           _buildNavItem(4, icon: CupertinoIcons.person, activateIcon: CupertinoIcons.person_fill, label: 'Profile'),
