@@ -1,4 +1,5 @@
 import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
 import '../../../utils/log.dart';
@@ -30,8 +31,8 @@ class ASCFloorService {
         // Load General Information (GI)
         final giEntity = await GIFloorService().getGIByASCId(ascId: ascEntity.id!);
         if (giEntity != null) {
-          ascObject.generalInfo = giEntity;
-          Log.debug(ascObject.generalInfo.semisCode, tag: 'inside ASCFloorService fetchAllASCList');
+          ascObject.ascSectionA = giEntity;
+          Log.debug(ascObject.ascSectionA.semisCode, tag: 'inside ASCFloorService fetchAllASCList');
         }
 
         loadedASCList.add(ascObject);
@@ -80,7 +81,7 @@ class ASCFloorService {
     ASCModel ascModel = ASCModel()
       ..id = ascId
       ..currentSectionId = ascEntity.currentSectionId
-      ..generalInfo = gi ?? GIModel();
+      ..ascSectionA = gi ?? AscSectionAModel();
 
     return ascModel;
   }

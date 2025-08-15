@@ -9,9 +9,11 @@ import 'package:rsu_mobile/local_db/dao/school/asc_dao.dart';
 import 'package:rsu_mobile/local_db/dao/school/gi_dao.dart';
 import 'package:rsu_mobile/local_db/entities/person_entity.dart';
 import 'package:sqflite/sqflite.dart' as sqflite;
+import 'dao/school/asc_section_b_dao.dart';
 import 'entities/metadata/metadata_entity.dart';
+import 'entities/school/asc_section_b_entity.dart';
 import 'entities/school/asc_entity.dart';
-import 'entities/school/gi_entity.dart';
+import 'entities/school/asc_section_a_entity.dart';
 
 part 'rsu_database.g.dart'; // the generated code will be there
 
@@ -19,11 +21,13 @@ part 'rsu_database.g.dart'; // the generated code will be there
   PersonEntity,
   ASCEntity,
   GIEntity,
+  AscSectionBEntity,
   MetadataEntity,
 ])
 abstract class RSUDatabase extends FloorDatabase {
   PersonDao get personDao;
   ASCDao get ascDao;
   GIDao get giDao;
+  AscSectionBDao get ascSectionBDao;
   MetadataDao get metadataDao;
 }

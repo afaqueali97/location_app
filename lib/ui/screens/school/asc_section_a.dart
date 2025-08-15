@@ -1,17 +1,17 @@
 import 'package:flutter/cupertino.dart';
 import 'package:get/get.dart';
-import 'package:rsu_mobile/controllers/screens/school/general_info_section_controller.dart';
+import 'package:rsu_mobile/controllers/screens/school/asc_section_a_controller.dart';
 import 'package:rsu_mobile/ui/widgets/multi_selection_checkbox.dart';
 
 import '../../widgets/general_dropdown.dart';
 import '../../widgets/general_text_field.dart';
 
-class GeneralInfoSection extends StatelessWidget {
+class ASCSectionA extends StatelessWidget {
 
-  final GeneralInfoSectionController controller;
+  final ASCSectionAController controller;
 
 
-  const GeneralInfoSection({super.key,required this.controller});
+  const ASCSectionA({super.key,required this.controller});
 
   @override
   Widget build(BuildContext context) {

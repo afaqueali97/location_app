@@ -48,14 +48,14 @@ class ASCFormListScreen extends GetView<ASCFormListScreenController> {
             Expanded(
               flex: 1,
               child: Text(
-                item.generalInfo.semisCode,
+                item.ascSectionA.semisCode,
                 style: TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: kTextColor),
               ),
             ),
             Expanded(
               flex: 2,
               child: Text(
-                item.generalInfo.schoolNamePrefix,
+                item.ascSectionA.schoolNamePrefix,
                 style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14, color: kTextColor),
               ),
             ),

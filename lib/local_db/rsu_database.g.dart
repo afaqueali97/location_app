@@ -78,6 +78,8 @@ class _$RSUDatabase extends RSUDatabase {
 
   GIDao? _giDaoInstance;
 
+  AscSectionBDao? _ascSectionBDaoInstance;
+
   MetadataDao? _metadataDaoInstance;
 
   Future<sqflite.Database> open(
@@ -108,9 +110,13 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `GIEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `visitDate` TEXT NOT NULL, `year` TEXT NOT NULL, `coordinates` TEXT NOT NULL, `semisCode` TEXT NOT NULL, `clusterCode` TEXT NOT NULL, `schoolNamePrefix` TEXT NOT NULL, `yearOfEstablishment` TEXT NOT NULL, `phone` TEXT NOT NULL, `presentAddress` TEXT NOT NULL, `district` TEXT NOT NULL, `taluka` TEXT NOT NULL, `uc` TEXT NOT NULL, `region` TEXT NOT NULL, `village` TEXT NOT NULL, `deh` TEXT NOT NULL, `tappa` TEXT NOT NULL, `nationalAssembly` TEXT NOT NULL, `provincialAssembly` TEXT NOT NULL, `visibleLocation` TEXT NOT NULL, `location` TEXT NOT NULL, `schoolLocation` TEXT NOT NULL, `level` TEXT NOT NULL, `gender` TEXT NOT NULL, `shift` TEXT NOT NULL, `schoolAdministration` TEXT NOT NULL, `schoolDetail` TEXT NOT NULL, `isBranchSchool` TEXT NOT NULL, `isCampusSchool` TEXT NOT NULL, `isAdoptedSchool` TEXT NOT NULL, `isClusterHubSchool` TEXT NOT NULL, `adjacentSchools` TEXT NOT NULL, `noOfSEFSchool` TEXT NOT NULL, `noOfPrivateSchool` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
+            'CREATE TABLE IF NOT EXISTS `asc_section_b_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `totalArea` TEXT NOT NULL, `totalRooms` TEXT NOT NULL, `totalClassRooms` TEXT NOT NULL, `primary` TEXT NOT NULL, `postPrimary` TEXT NOT NULL, `sharedBuildingSemisId` TEXT NOT NULL, `buildingAvailability` TEXT NOT NULL, `buildingOwnership` TEXT NOT NULL, `isSchoolSecurityType` TEXT NOT NULL, `typeOfBuilding` TEXT NOT NULL, `buildingCondition` TEXT NOT NULL, `isSchoolMainGate` TEXT NOT NULL, `ifHasSecurity` TEXT NOT NULL, `hasRoomFacilities` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
             'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
             'CREATE UNIQUE INDEX `index_GIEntity_asc_id` ON `GIEntity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -131,6 +137,12 @@ class _$RSUDatabase extends RSUDatabase {
   @override
   GIDao get giDao {
     return _giDaoInstance ??= _$GIDao(database, changeListener);
+  }
+
+  @override
+  AscSectionBDao get ascSectionBDao {
+    return _ascSectionBDaoInstance ??=
+        _$AscSectionBDao(database, changeListener);
   }
 
   @override
@@ -549,6 +561,183 @@ class _$GIDao extends GIDao {
   @override
   Future<void> deleteGI(GIEntity gi) async {
     await _gIEntityDeletionAdapter.delete(gi);
+  }
+}
+
+class _$AscSectionBDao extends AscSectionBDao {
+  _$AscSectionBDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _ascSectionBEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'asc_section_b_entity',
+            (AscSectionBEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'totalArea': item.totalArea,
+                  'totalRooms': item.totalRooms,
+                  'totalClassRooms': item.totalClassRooms,
+                  'primary': item.primary,
+                  'postPrimary': item.postPrimary,
+                  'sharedBuildingSemisId': item.sharedBuildingSemisId,
+                  'buildingAvailability': item.buildingAvailability,
+                  'buildingOwnership': item.buildingOwnership,
+                  'isSchoolSecurityType': item.isSchoolSecurityType,
+                  'typeOfBuilding': item.typeOfBuilding,
+                  'buildingCondition': item.buildingCondition,
+                  'isSchoolMainGate': item.isSchoolMainGate,
+                  'ifHasSecurity': item.ifHasSecurity,
+                  'hasRoomFacilities': item.hasRoomFacilities
+                }),
+        _ascSectionBEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'asc_section_b_entity',
+            ['id'],
+            (AscSectionBEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'totalArea': item.totalArea,
+                  'totalRooms': item.totalRooms,
+                  'totalClassRooms': item.totalClassRooms,
+                  'primary': item.primary,
+                  'postPrimary': item.postPrimary,
+                  'sharedBuildingSemisId': item.sharedBuildingSemisId,
+                  'buildingAvailability': item.buildingAvailability,
+                  'buildingOwnership': item.buildingOwnership,
+                  'isSchoolSecurityType': item.isSchoolSecurityType,
+                  'typeOfBuilding': item.typeOfBuilding,
+                  'buildingCondition': item.buildingCondition,
+                  'isSchoolMainGate': item.isSchoolMainGate,
+                  'ifHasSecurity': item.ifHasSecurity,
+                  'hasRoomFacilities': item.hasRoomFacilities
+                }),
+        _ascSectionBEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'asc_section_b_entity',
+            ['id'],
+            (AscSectionBEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'totalArea': item.totalArea,
+                  'totalRooms': item.totalRooms,
+                  'totalClassRooms': item.totalClassRooms,
+                  'primary': item.primary,
+                  'postPrimary': item.postPrimary,
+                  'sharedBuildingSemisId': item.sharedBuildingSemisId,
+                  'buildingAvailability': item.buildingAvailability,
+                  'buildingOwnership': item.buildingOwnership,
+                  'isSchoolSecurityType': item.isSchoolSecurityType,
+                  'typeOfBuilding': item.typeOfBuilding,
+                  'buildingCondition': item.buildingCondition,
+                  'isSchoolMainGate': item.isSchoolMainGate,
+                  'ifHasSecurity': item.ifHasSecurity,
+                  'hasRoomFacilities': item.hasRoomFacilities
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<AscSectionBEntity> _ascSectionBEntityInsertionAdapter;
+
+  final UpdateAdapter<AscSectionBEntity> _ascSectionBEntityUpdateAdapter;
+
+  final DeletionAdapter<AscSectionBEntity> _ascSectionBEntityDeletionAdapter;
+
+  @override
+  Future<List<AscSectionBEntity>> findAllAscSectionBList() async {
+    return _queryAdapter.queryList('SELECT * FROM asc_section_b_entity',
+        mapper: (Map<String, Object?> row) => AscSectionBEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            totalArea: row['totalArea'] as String,
+            totalRooms: row['totalRooms'] as String,
+            totalClassRooms: row['totalClassRooms'] as String,
+            primary: row['primary'] as String,
+            postPrimary: row['postPrimary'] as String,
+            sharedBuildingSemisId: row['sharedBuildingSemisId'] as String,
+            buildingAvailability: row['buildingAvailability'] as String,
+            buildingOwnership: row['buildingOwnership'] as String,
+            isSchoolSecurityType: row['isSchoolSecurityType'] as String,
+            typeOfBuilding: row['typeOfBuilding'] as String,
+            buildingCondition: row['buildingCondition'] as String,
+            isSchoolMainGate: row['isSchoolMainGate'] as String,
+            ifHasSecurity: row['ifHasSecurity'] as String,
+            hasRoomFacilities: row['hasRoomFacilities'] as String));
+  }
+
+  @override
+  Future<AscSectionBEntity?> findAscSectionBById(int id) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_b_entity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionBEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            totalArea: row['totalArea'] as String,
+            totalRooms: row['totalRooms'] as String,
+            totalClassRooms: row['totalClassRooms'] as String,
+            primary: row['primary'] as String,
+            postPrimary: row['postPrimary'] as String,
+            sharedBuildingSemisId: row['sharedBuildingSemisId'] as String,
+            buildingAvailability: row['buildingAvailability'] as String,
+            buildingOwnership: row['buildingOwnership'] as String,
+            isSchoolSecurityType: row['isSchoolSecurityType'] as String,
+            typeOfBuilding: row['typeOfBuilding'] as String,
+            buildingCondition: row['buildingCondition'] as String,
+            isSchoolMainGate: row['isSchoolMainGate'] as String,
+            ifHasSecurity: row['ifHasSecurity'] as String,
+            hasRoomFacilities: row['hasRoomFacilities'] as String),
+        arguments: [id]);
+  }
+
+  @override
+  Future<AscSectionBEntity?> findAscSectionBByASCId(int ascId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_b_entity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionBEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            totalArea: row['totalArea'] as String,
+            totalRooms: row['totalRooms'] as String,
+            totalClassRooms: row['totalClassRooms'] as String,
+            primary: row['primary'] as String,
+            postPrimary: row['postPrimary'] as String,
+            sharedBuildingSemisId: row['sharedBuildingSemisId'] as String,
+            buildingAvailability: row['buildingAvailability'] as String,
+            buildingOwnership: row['buildingOwnership'] as String,
+            isSchoolSecurityType: row['isSchoolSecurityType'] as String,
+            typeOfBuilding: row['typeOfBuilding'] as String,
+            buildingCondition: row['buildingCondition'] as String,
+            isSchoolMainGate: row['isSchoolMainGate'] as String,
+            ifHasSecurity: row['ifHasSecurity'] as String,
+            hasRoomFacilities: row['hasRoomFacilities'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteAscSectionBById(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM asc_section_b_entity WHERE id = ?1',
+        arguments: [id]);
+  }
+
+  @override
+  Future<int> insertAscSectionB(AscSectionBEntity gi) {
+    return _ascSectionBEntityInsertionAdapter.insertAndReturnId(
+        gi, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateAscSectionB(AscSectionBEntity gi) async {
+    await _ascSectionBEntityUpdateAdapter.update(gi, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteAscSectionB(AscSectionBEntity gi) async {
+    await _ascSectionBEntityDeletionAdapter.delete(gi);
   }
 }
 

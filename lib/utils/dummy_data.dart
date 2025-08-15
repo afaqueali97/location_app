@@ -176,6 +176,34 @@ class DummyData {
     ItemModel("2", "Closed"),
   ];
 
+  /// Infrastructure section IS_________________________________________________________________________________________________________________________
+
+  static List<ItemModel> get getBuildingOwnership => [
+    ItemModel("1", "Government Building"),
+    ItemModel("2", "SHARED with other Gov`t School Building"),
+    ItemModel("3", "Rented"),
+    ItemModel("4", "Other"),
+  ];
+
+  static List<ItemModel> get getBuildingType => [
+    ItemModel("1", "Pukka/RCC/Tier Guarder"),
+    ItemModel("2", "Katcha"),
+    ItemModel("3", "Mixed"),
+  ];
+
+  static List<ItemModel> get getBuildingCondition => [
+    ItemModel("1", "Satisfactory"),
+    ItemModel("2", "Needs Repair"),
+    ItemModel("3", "Dangerous"),
+  ];
+
+  static List<ItemModel> get getIfHasSecurity => [
+    ItemModel("1", "Barbed Wired"),
+    ItemModel("2", "CCTV Camera"),
+    ItemModel("3", "Security Guard"),
+    ItemModel("4", "Other"),
+  ];
+
 
   ///District, Taluka, UC, Deh and Village dummy values
 

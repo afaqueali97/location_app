@@ -1,20 +1,18 @@
 import 'package:get/get.dart';
-import 'package:intl/intl.dart';
 import 'package:rsu_mobile/controllers/widgets/multi_selection_checkbox_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/gi_floor_service.dart';
-import 'package:rsu_mobile/models/asc_model.dart';
 import 'package:rsu_mobile/models/school_model.dart';
 import 'package:rsu_mobile/ui/widgets/custom_progress_dialog.dart';
 import 'package:rsu_mobile/utils/string_utils.dart';
-
 import '../../../local_db/services/metadata/metadata_floor_service.dart';
+import '../../../models/asc_form/asc_section_a_model.dart';
 import '../../../ui/widgets/dropdown_controller.dart';
 import '../../../utils/dummy_data.dart';
 import '../../../utils/text_filter.dart';
 import '../../../web_services/general_service.dart';
 import '../../widgets/text_field_manager.dart';
 
-class GeneralInfoSectionController {
+class ASCSectionAController {
 
   // TFM for General Info Section
   final TextFieldManager visitDateTFM = TextFieldManager('Form Filling / Visit Date and Time');
@@ -56,7 +54,7 @@ class GeneralInfoSectionController {
   final MultiSelectionCheckboxController isAdoptedSchoolMSC = MultiSelectionCheckboxController(title: 'Is this an adopted School?', items: RxList(DummyData.getYesNoChoices), selectedItems: RxList(), maxSelection: 1);
 
 
-  GIModel generalInfoModel = GIModel();
+  AscSectionAModel generalInfoModel = AscSectionAModel();
   
 
   Future<void> loadLocationData() async {
@@ -152,7 +150,7 @@ class GeneralInfoSectionController {
 
 
 
-  Future<GIModel> onSubmitPressed({required int ascId}) async{
+  Future<AscSectionAModel> onSubmitPressed({required int ascId}) async{
     removeFocus();
     if (validateGeneralInfoSection()) {
       generalInfoModel
@@ -193,26 +191,26 @@ class GeneralInfoSectionController {
       generalInfoModel.id = await saveToLocalDB(generalInfoModel);
       return generalInfoModel;
     }
-    return GIModel();
+    return AscSectionAModel();
   }
 
   bool validateGeneralInfoSection() {
     bool isValid = true;
 
     isValid &= visitDateTFM.validate();
-    isValid &= yearTFM.validate();
+    // isValid &= yearTFM.validate();
     isValid &= semisCodeDDC.validate();
     isValid &= clusterCodeTFM.validate();
-    isValid &= schoolNamePrefixTFM.validate();
+    // isValid &= schoolNamePrefixTFM.validate();
     isValid &= yearOfEstablishmentTFM.validate();
     isValid &= phoneTFM.validate();
     isValid &= presentAddressTFM.validate();
-    isValid &= districtDDC.validate();
+    // isValid &= districtDDC.validate();
     // isValid &= talukaDDC.validate();
     // isValid &= ucDDC.validate();
     isValid &= dehDDC.validate();
     isValid &= tappaDDC.validate();
-    isValid &= regionDDC.validate();
+    // isValid &= regionDDC.validate();
     isValid &= villageDDC.validate();
     isValid &= schoolAdministrationDDC.validate();
     isValid &= nationalAssemblyTFM.validate();
@@ -220,7 +218,7 @@ class GeneralInfoSectionController {
     isValid &= visibleLocationMSC.validate();
     isValid &= locationMSC.validate();
     isValid &= schoolLocatedMSC.validate();
-    isValid &= levelMSC.validate();
+    // isValid &= levelMSC.validate();
     isValid &= genderMSC.validate();
     isValid &= shiftMSC.validate();
     isValid &= schoolStatusDetailMSC.validate();
@@ -235,54 +233,54 @@ class GeneralInfoSectionController {
     return isValid;
   }
 
-  void populateGeneralInfoData(GIModel giModel) async{
-    generalInfoModel = giModel;
-    visitDateTFM.controller.text = giModel.visitDate;
-    yearTFM.controller.text = giModel.year;
-    coordinatesTFM.controller.text = giModel.coordinates;
-    clusterCodeTFM.controller.text = giModel.clusterCode;
-    schoolNamePrefixTFM.controller.text = giModel.schoolNamePrefix;
-    yearOfEstablishmentTFM.controller.text = giModel.yearOfEstablishment;
-    phoneTFM.controller.text = giModel.phone;
-    presentAddressTFM.controller.text = giModel.presentAddress;
-    nationalAssemblyTFM.controller.text = giModel.nationalAssembly;
-    provincialAssemblyTFM.controller.text = giModel.provincialAssembly;
-    noOfSEFSchoolTFM.controller.text = giModel.noOfSEFSchool;
-    noOfPrivateSchoolTFM.controller.text = giModel.noOfPrivateSchool;
+  void populateGeneralInfoData(AscSectionAModel ascSectionA) async{
+    generalInfoModel = ascSectionA;
+    visitDateTFM.controller.text = ascSectionA.visitDate;
+    yearTFM.controller.text = ascSectionA.year;
+    coordinatesTFM.controller.text = ascSectionA.coordinates;
+    clusterCodeTFM.controller.text = ascSectionA.clusterCode;
+    schoolNamePrefixTFM.controller.text = ascSectionA.schoolNamePrefix;
+    yearOfEstablishmentTFM.controller.text = ascSectionA.yearOfEstablishment;
+    phoneTFM.controller.text = ascSectionA.phone;
+    presentAddressTFM.controller.text = ascSectionA.presentAddress;
+    nationalAssemblyTFM.controller.text = ascSectionA.nationalAssembly;
+    provincialAssemblyTFM.controller.text = ascSectionA.provincialAssembly;
+    noOfSEFSchoolTFM.controller.text = ascSectionA.noOfSEFSchool;
+    noOfPrivateSchoolTFM.controller.text = ascSectionA.noOfPrivateSchool;
 
     // Set the date format
-    // visitDateTFM.controller.text = DateFormat('dd-MM-yyyy hh:mm a').format(DateTime.parse(giModel.visitDate));
-    yearTFM.controller.text = giModel.year;
+    // visitDateTFM.controller.text = DateFormat('dd-MM-yyyy hh:mm a').format(DateTime.parse(ascSectionA.visitDate));
+    yearTFM.controller.text = ascSectionA.year;
 
     // Populate dropdowns with existing data
-    districtDDC.selectedItem.value = districtDDC.items.firstWhereOrNull((item) => item.id == giModel.district);
-    talukaDDC.selectedItem.value = talukaDDC.items.firstWhereOrNull((item) => item.id == giModel.taluka);
-    ucDDC.selectedItem.value = ucDDC.items.firstWhereOrNull((item) => item.id == giModel.uc);
-    dehDDC.selectedItem.value = dehDDC.items.firstWhereOrNull((item) => item.id == giModel.deh);
-    tappaDDC.selectedItem.value = tappaDDC.items.firstWhereOrNull((item) => item.id == giModel.tappa);
-    regionDDC.selectedItem.value = regionDDC.items.firstWhereOrNull((item) => item.id == giModel.region);
-    villageDDC.selectedItem.value = villageDDC.items.firstWhereOrNull((item) => item.id == giModel.village);
-    schoolAdministrationDDC.selectedItem.value = schoolAdministrationDDC.items.firstWhereOrNull((item) => item.id == giModel.schoolAdministration);
-    semisCodeDDC.selectedItem.value = semisCodeDDC.items.firstWhereOrNull((item) => item.id == giModel.semisCode);
+    districtDDC.selectedItem.value = districtDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.district);
+    talukaDDC.selectedItem.value = talukaDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.taluka);
+    ucDDC.selectedItem.value = ucDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.uc);
+    dehDDC.selectedItem.value = dehDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.deh);
+    tappaDDC.selectedItem.value = tappaDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.tappa);
+    regionDDC.selectedItem.value = regionDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.region);
+    villageDDC.selectedItem.value = villageDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.village);
+    schoolAdministrationDDC.selectedItem.value = schoolAdministrationDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.schoolAdministration);
+    semisCodeDDC.selectedItem.value = semisCodeDDC.items.firstWhereOrNull((item) => item.id == ascSectionA.semisCode);
 
     // Populate multi-select checkboxes with existing data
-    visibleLocationMSC.selectItemsFromTitles(giModel.visibleLocation);
-    locationMSC.selectItemsFromTitles(giModel.location);
-    schoolLocatedMSC.selectItemsFromTitles(giModel.schoolLocation);
-    levelMSC.selectItemsFromTitles(giModel.level);
-    genderMSC.selectItemsFromTitles(giModel.gender);
-    shiftMSC.selectItemsFromTitles(giModel.shift);
-    schoolStatusDetailMSC.selectItemsFromTitles(giModel.schoolDetail);
-    isBranchSchoolMSC.selectItemsFromTitles(giModel.isBranchSchool);
-    isCampusSchoolMSC.selectItemsFromTitles(giModel.isCampusSchool);
-    isClusterHubSchoolMSC.selectItemsFromTitles(giModel.isClusterHubSchool);
-    isAdoptedSchoolMSC.selectItemsFromTitles(giModel.isAdoptedSchool);
+    visibleLocationMSC.selectItemsFromTitles(ascSectionA.visibleLocation);
+    locationMSC.selectItemsFromTitles(ascSectionA.location);
+    schoolLocatedMSC.selectItemsFromTitles(ascSectionA.schoolLocation);
+    levelMSC.selectItemsFromTitles(ascSectionA.level);
+    genderMSC.selectItemsFromTitles(ascSectionA.gender);
+    shiftMSC.selectItemsFromTitles(ascSectionA.shift);
+    schoolStatusDetailMSC.selectItemsFromTitles(ascSectionA.schoolDetail);
+    isBranchSchoolMSC.selectItemsFromTitles(ascSectionA.isBranchSchool);
+    isCampusSchoolMSC.selectItemsFromTitles(ascSectionA.isCampusSchool);
+    isClusterHubSchoolMSC.selectItemsFromTitles(ascSectionA.isClusterHubSchool);
+    isAdoptedSchoolMSC.selectItemsFromTitles(ascSectionA.isAdoptedSchool);
 
 
   }
 
 
-  Future<int> saveToLocalDB(GIModel generalInfo) async {
+  Future<int> saveToLocalDB(AscSectionAModel generalInfo) async {
     int giIdId = await GIFloorService().saveOrUpdateGI(gi: generalInfo);
     return giIdId;
   }

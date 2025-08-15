@@ -1,7 +1,7 @@
 
 import 'package:floor/floor.dart';
 
-import '../../entities/school/gi_entity.dart';
+import '../../entities/school/asc_section_a_entity.dart';
 
 @dao
 abstract class GIDao {

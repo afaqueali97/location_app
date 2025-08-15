@@ -1,6 +1,7 @@
-import 'package:rsu_mobile/local_db/entities/school/gi_entity.dart';
+import 'package:rsu_mobile/local_db/entities/school/asc_section_a_entity.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
+import '../../../models/asc_form/asc_section_a_model.dart';
 import '../../app_db_client.dart';
 import '../../rsu_database.dart';
 
@@ -14,7 +15,7 @@ class GIFloorService {
     return _instance;
   }
 
-  Future<int> saveOrUpdateGI({required GIModel gi}) async {
+  Future<int> saveOrUpdateGI({required AscSectionAModel gi}) async {
 
     final RSUDatabase database = await AppDBClient().initializeDB();
     if(gi.id!=null){
@@ -24,23 +25,23 @@ class GIFloorService {
     return await database.giDao.insertGI(gi.toEntity());
   }
 
-  Future<List<GIModel>> getAllGI() async {
+  Future<List<AscSectionAModel>> getAllGI() async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     List<GIEntity> entities = await database.giDao.findAllGIList();
-    return entities.map((e) => GIModel.fromEntity(e)).toList();
+    return entities.map((e) => AscSectionAModel.fromEntity(e)).toList();
   }
 
-  Future<GIModel?> getGIById({required int id}) async {
+  Future<AscSectionAModel?> getGIById({required int id}) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     GIEntity? entity = await database.giDao.findGIByASCId(id);
-    return entity != null ? GIModel.fromEntity(entity) : null;
+    return entity != null ? AscSectionAModel.fromEntity(entity) : null;
   }
 
-  Future<GIModel?> getGIByASCId({required int ascId}) async {
+  Future<AscSectionAModel?> getGIByASCId({required int ascId}) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     GIEntity? entity = await database.giDao.findGIByASCId(ascId);
     if(entity != null){
-      GIModel giModel =GIModel.fromEntity(entity);
+      AscSectionAModel giModel =AscSectionAModel.fromEntity(entity);
       return giModel;
     }
     return null;

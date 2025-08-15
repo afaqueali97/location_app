@@ -1,13 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_main_screen_controller.dart';
-import 'package:rsu_mobile/ui/screens/school/general_info_section.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_section_a.dart';
 
 import '../../../utils/colors.dart';
 import '../../../utils/user_session.dart';
 import '../../widgets/custom_scaffold.dart';
 import '../../widgets/custom_steps_widget.dart';
 import '../../widgets/general_button.dart';
+import 'asc_section_b.dart';
 
 /// Created By: Bilawal Created on 14-Aug-2025
 class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
@@ -119,7 +120,8 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
  //TODO: Create Sections for each section
   Widget _getCurrentSection(){
     switch(controller.currentSection.value){
-      case 0: return GeneralInfoSection(controller: controller.generalInfoController);
+      case 0: return ASCSectionA(controller: controller.ascSectionAController);
+      case 1: return AscSectionB(controller: controller.ascSectionBController);
       default:
         return Text('ASC${controller.sections[controller.currentSection.value].id}Section is Not Created');
     }
