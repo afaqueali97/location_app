@@ -13,7 +13,6 @@ import '../../../utils/log.dart';
 import '../../../utils/user_session.dart';
 import '../../../web_services/general_service.dart';
 import 'asc_section_h_controller.dart';
-import 'general_info_section_controller.dart';
 import 'asc_section_a_controller.dart';
 
 class ASCFormMainScreenController extends GetxController {
@@ -131,7 +130,7 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0:
         await initializeLocalDb();
-        ascForm.generalInfo = await generalInfoController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.generalInfo.isEmpty) return false;
+        ascForm.ascSectionA = await ascSectionAController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionA.isEmpty) return false;
       case 1:
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
       case 7:

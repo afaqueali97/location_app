@@ -120,9 +120,9 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE UNIQUE INDEX `index_GIEntity_asc_id` ON `GIEntity` (`asc_id`)');
         await database.execute(
-            'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
-        await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
 
         await callback?.onCreate?.call(database, version);
       },
