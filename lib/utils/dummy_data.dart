@@ -121,6 +121,7 @@ class DummyData {
     ItemModel('G', 'Attacks on School and corporal Punishment'),
     ItemModel('H', 'Teaching and Non‐Teaching Information'),
     ItemModel('I', 'Working Teaching Staff Detail'),
+    // ItemModel('I', 'Information of Data Provider'),
     // ItemModel('J', 'Data Collector / Enumerator'),
     // ItemModel('K', 'ASC Images'),
     // ItemModel('L', 'General Remarks'),

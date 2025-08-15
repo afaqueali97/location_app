@@ -48,7 +48,7 @@ class SyncMetaDataScreenController extends GetxController {
   Future<void> syncLocationData(SyncItemModel syncItem) async {
     if (isSyncingData()) return;
     syncItem.isSyncing.value = true;
-    if (await CommonCode().checkInternetAccess()) {
+    // if (await CommonCode().checkInternetAccess()) {
       try {
         bool success = false;
         switch (syncItem.title) {
@@ -80,9 +80,9 @@ class SyncMetaDataScreenController extends GetxController {
         syncItem.isSyncing.value = false;
         CommonCode().showToast(message: e.toString());
       }
-    } else {
-      CustomDialogs().showDialog("No Internet", kNoInternetMsg, DialogType.warning);
-    }
+    // } else {
+    //   CustomDialogs().showDialog("No Internet", kNoInternetMsg, DialogType.warning);
+    // }
     syncItem.isSyncing.value = false;
     isAllDataSynced();
   }

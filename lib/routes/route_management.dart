@@ -6,9 +6,10 @@ import 'package:rsu_mobile/ui/screens/login_screen.dart';
 import 'package:rsu_mobile/ui/screens/notification_screen.dart';
 import 'package:rsu_mobile/ui/screens/profile_screen.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_form_main_screen.dart';
-import 'package:rsu_mobile/ui/screens/select_main_type_of_module_screen.dart';
+import 'package:rsu_mobile/ui/screens/select_module_type_screen.dart';
 import 'package:rsu_mobile/ui/screens/select_type_of_asc_screen.dart';
 import 'package:rsu_mobile/ui/screens/splash_screen.dart';
+import 'package:rsu_mobile/ui/screens/survey_success_screen.dart';
 import 'package:rsu_mobile/ui/screens/sync_metadata_screen.dart';
 import '../utils/constants.dart';
 
@@ -38,8 +39,8 @@ class RouteManagement {
         binding: ScreensBindings(),
       ),
       GetPage(
-        name: kSelectMainTypeOfModuleScreenRoute,
-        page: () => const SelectMainTypeOfModuleScreen(),
+        name: kSelectModuleTypeScreenRoute,
+        page: () => const SelectModuleTypeScreen(),
         binding: ScreensBindings(),
       ),
       GetPage(
@@ -58,6 +59,11 @@ class RouteManagement {
         binding: ScreensBindings(),
       ),
 
+      GetPage(
+        name: kSurveySuccessScreenRoute,
+        page: () => SurveySuccessScreen(),
+        binding: ScreensBindings(),
+      ),
 
       // ==========<ASC ROUTES>========= //
 

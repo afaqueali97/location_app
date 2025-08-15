@@ -14,21 +14,15 @@ const String kDashboardScreenRoute = "/DASHBOARD_SCREEN";
 const String kProfileScreenRoute = "/PROFILE_SCREEN";
 const String kNotificationScreenRoute = "/NOTIFICATION_SCREEN";
 
-const String kSelectMainTypeOfModuleScreenRoute = "/Module_MAIN_TYPE_SCREEN";
+const String kSelectModuleTypeScreenRoute = "/Module_MAIN_TYPE_SCREEN";
 
 //ASC Routes
 const String kSelectTypeOfASCScreenRoute = "/ASC_TYPE_SCREEN";
 const String kASCMainScreenRoute = "/ASC_MAIN_SCREEN";
-const String kASCSuccessScreenRoute = "/ASC_SUCCESS_SCREEN";
+const String kSurveySuccessScreenRoute = "/ASC_SUCCESS_SCREEN";
 const String kASCListScreenRoute = "/ASC_LIST_SCREEN";
 const String kASCViewDetailScreenRoute = "/ASC_VIEW_DETAIL_SCREEN";
 
-// WASH ROUTES
-const String kSelectWashTypeScreenRoute = "/SELECT_WASH_TYPE_SCREEN";
-const String kWashSurveyMainScreenRoute = "/WASH_SURVEY_MAIN_SCREEN";
-const String kWashListScreenRoute = "/WASH_LIST_SCREEN";
-const String kWashViewDetailScreenRoute = "/WASH_VIEW_DETAIL_SCREEN";
-const String kWashSuccessScreenRoute = "/WASH_SUCCESS_SCREEN";
 
 
 

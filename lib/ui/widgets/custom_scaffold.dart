@@ -114,7 +114,7 @@ class _CustomScaffoldState extends State<CustomScaffold> {
                     widget.body
                   ],
                 ),
-              ) : widget.screenName == "ASC Details" || widget.screenName == "ASC Form" ? Padding(
+              ) : widget.screenName == "ASC Form" || widget.screenName == "ASC Details" || widget.className == "SelectTypeOfASCScreen" ? Padding(
                 padding: EdgeInsets.only(bottom:  8, top: 32),
                 child: widget.body,
               ) :SingleChildScrollView(
@@ -140,8 +140,8 @@ class _CustomScaffoldState extends State<CustomScaffold> {
     else {
       return FloatingActionButton(
         onPressed: () {
-          if (Get.currentRoute != kSelectMainTypeOfModuleScreenRoute) {
-            Get.toNamed(kSelectMainTypeOfModuleScreenRoute);
+          if (Get.currentRoute != kSelectModuleTypeScreenRoute) {
+            Get.toNamed(kSelectModuleTypeScreenRoute);
           }else if(Get.currentRoute != kSelectTypeOfASCScreenRoute){
             Get.toNamed(kSelectTypeOfASCScreenRoute);
           }

@@ -38,6 +38,8 @@ class GeneralService {
       for (var district in responseModel.data) {
         districts.add(ItemModel('${district['district_id'] ?? ''}', district['district_name'] ?? '', subtitle:'${district['division_id'] ?? ''}'));
       }
+    }else if(DummyData.debugMode){
+      districts = DummyData.getDistrictsData;
     }else{
        districts = await MetadataFloorService().getAllDistricts();
     }
@@ -52,6 +54,8 @@ class GeneralService {
       for (var taluka in responseModel.data) {
         tehsilList.add(ItemModel('${taluka['tehsil_id'] ?? ''}', taluka['tehsil_name'] ?? '', subtitle: '${taluka['district_id'] ?? ''}'));
       }
+    }else if(DummyData.debugMode){
+      tehsilList = DummyData.getTalukasData;
     }else{
       tehsilList =  await MetadataFloorService().getTalukaByDistrictId(districtId: districtId);
     }
@@ -67,6 +71,8 @@ class GeneralService {
         for (var uc in responseModel.data) {
           ucData.add(ItemModel('${uc['uc_id'] ?? ''}', uc['uc_name'] ?? '', subtitle: '${uc['tehsil_id'] ?? ''}'));
         }
+      }else if(DummyData.debugMode){
+        ucData = DummyData.getUCData;
       }else{
         ucData = await MetadataFloorService().getUCListByTalukaId(talukaId: tehsilId);
       }
@@ -82,6 +88,8 @@ class GeneralService {
         for (var deh in responseModel.data) {
           dehData.add(ItemModel("${deh['deh_id'] ?? ''}", deh['deh_name'] ?? '', subtitle: '${deh['uc_id'] ?? ''}'));
         }
+      }else if(DummyData.debugMode){
+        dehData = DummyData.getDehData;
       }else{
         dehData = await MetadataFloorService().getDehListByUcId(ucId: ucId);
       }

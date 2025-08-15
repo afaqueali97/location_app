@@ -1,5 +1,5 @@
 
-const String kBaseURL = "http://paidar.sapphirecs.net:8000/api/"; // Staging URL
+const String kBaseURL = "http://rsu.sapphirecs.net:8000/api/"; // Staging URL
 
 const String kLoginURL = "${kBaseURL}login";
 

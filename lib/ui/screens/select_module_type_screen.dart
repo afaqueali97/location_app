@@ -1,5 +1,3 @@
-/// Created By: Amjad Jamali Created on 13-Aug-2025
-/// Modified By: Bilawal Mehmood on 14-Aug-2025
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/select_main_type_of_module_screen_controller.dart';
@@ -8,8 +6,10 @@ import 'package:rsu_mobile/utils/colors.dart';
 import 'package:rsu_mobile/utils/constants.dart';
 import 'package:rsu_mobile/utils/user_session.dart';
 
-class SelectMainTypeOfModuleScreen extends GetView<SelectMainTypeOfModuleScreenController> {
-  const SelectMainTypeOfModuleScreen({super.key});
+/// Created By: Amjad Jamali Created on 13-Aug-2025
+/// Modified By: Bilawal Mehmood on 14-Aug-2025
+class SelectModuleTypeScreen extends GetView<SelectModuleTypeScreenController> {
+  const SelectModuleTypeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {

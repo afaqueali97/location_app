@@ -2,13 +2,13 @@
 import 'dart:ui';
 
 
-const Color kPrimaryDarkColor = Color(0xFF3E5D62);
+const Color kPrimaryDarkColor = Color(0xFF13872E);
 const Color kPrimaryColor = Color(0xFF28A745);
 const Color kPrimaryAccentColor = Color(0xFF3B9593);
 const Color kPrimaryYellowColor = Color(0xFFE3BF03);
 
 
-const Color kAppbarColor = Color(0xFFEDF9F6);
+const Color kAppbarColor = Color(0xFFD2FDDA);
 
 
 const Color kGreyColor = Color(0xFF7b7b7b);

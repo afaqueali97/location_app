@@ -15,7 +15,7 @@ class SelectTypeOfASCScreen extends GetView<SelectTypeOfASCScreenController> {
   Widget build(BuildContext context) {
     return CustomScaffold(
       className: runtimeType.toString(),
-      screenName: "ASC Form",
+      screenName: "ASC Forms",
       scaffoldKey: controller.scaffoldKey,
       horizontalPadding: 20,
       body: _getBody(),
@@ -28,7 +28,7 @@ class SelectTypeOfASCScreen extends GetView<SelectTypeOfASCScreenController> {
       children: [
         SizedBox(height: 24),
         Text(
-          'ASC Form',
+          'ASC Forms',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -37,7 +37,7 @@ class SelectTypeOfASCScreen extends GetView<SelectTypeOfASCScreenController> {
         ),
         const SizedBox(height: 16),
         Text(
-          'Select the type of ASC Form you want to create or manage.',
+          'Select the type of ASC Form you want to create',
           style: TextStyle(
             fontSize: 16,
             color: kGreyColor,
@@ -49,7 +49,7 @@ class SelectTypeOfASCScreen extends GetView<SelectTypeOfASCScreenController> {
           children: [
             _buildSurveyCard(
               title: "Add New\nASC Form",
-              icon: Icons.house_outlined,
+              icon: Icons.add,
               onTap:()=> controller.onModuleTypeSelected("Add New\nASC Form"),
               enabled: UserSession.userModel.value.hasASCModulePermission,
             ),

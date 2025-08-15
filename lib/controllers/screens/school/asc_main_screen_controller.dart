@@ -62,7 +62,7 @@ class ASCFormMainScreenController extends GetxController {
       populateSections(currentSection.value);
       _scrollToTop();
     } else if (currentSection.value == sections.length - 1) {
-      Get.offAllNamed(kASCSuccessScreenRoute);
+      Get.offAllNamed(kSurveySuccessScreenRoute);
     }
   }
 

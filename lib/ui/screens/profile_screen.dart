@@ -33,7 +33,7 @@ class ProfileScreen extends GetView<ProfileScreenController> {
                 width: Get.width,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
-                    colors: [kPrimaryAccentColor, kPrimaryDarkColor],
+                    colors: [kPrimaryColor, kPrimaryDarkColor],
                     begin: Alignment.centerLeft,
                     end: Alignment.centerRight,
                   ),

@@ -113,7 +113,7 @@ class CustomStepsWidget extends StatelessWidget {
         children: [
           currentStep > index ? Icon(CupertinoIcons.checkmark_alt, color: kWhiteColor, size: 36) :
           Text(
-            '${index+1}',
+            totalSteps[index].id,
             style: TextStyle(color: currentStep == index ?  kWhiteColor : kGreyColor,
                 fontSize: 22, fontWeight: FontWeight.bold),
           ),

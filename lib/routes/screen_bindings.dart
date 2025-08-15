@@ -29,7 +29,7 @@ class ScreensBindings extends Bindings {
     Get.lazyPut(() => BottomNavigationController());
 
     //ASC Survey Screen Controllers
-    Get.lazyPut(() => SelectMainTypeOfModuleScreenController());
+    Get.lazyPut(() => SelectModuleTypeScreenController());
     Get.lazyPut(() => SelectTypeOfASCScreenController());
     Get.lazyPut(() => ASCFormMainScreenController());
     Get.lazyPut(() => ASCFormListScreenController());

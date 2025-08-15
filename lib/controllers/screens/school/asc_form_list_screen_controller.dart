@@ -25,7 +25,6 @@ class ASCFormListScreenController extends GetxController {
     var ascResponse = await ASCFloorService().fetchAllASCList();
     if (ascResponse is List<ASCModel>) {
       ascForms.value = ascResponse;
-      Log.debug('ASC List Fetched: ${ascForms[0].generalInfo.semisCode}', tag: 'ASC_DATA');
     }
     isDataLoading.value = false;
   }

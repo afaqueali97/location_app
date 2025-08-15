@@ -17,7 +17,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
   Widget build(BuildContext context) {
     return CustomScaffold(
       className: runtimeType.toString(),
-      screenName: 'Annual School Census 2025-26',
+      screenName: 'ASC Form',
       hideAppbar: true,
       hideBottomNavbar: true,
       gestureDetectorOnTap: controller.removeFocus,
@@ -31,7 +31,6 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
       onWillPop: controller.onBackPressed,
       onBackButtonPressed: controller.onBackPressed,
       body: Obx(()=> Column(
-        mainAxisSize: MainAxisSize.min,
         children: [
           SizedBox(height: 4),
 
@@ -44,11 +43,11 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
           ),
           Divider(height: 1),
 
-          SingleChildScrollView(
+          Expanded(child: SingleChildScrollView(
             controller: controller.scrollController,
             padding: EdgeInsets.symmetric(horizontal: 12),
             child: _getCurrentSection(),
-          ),
+          )),
 
           Divider(height: 1),
           SizedBox(height: 8),
