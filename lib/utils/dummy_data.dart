@@ -112,8 +112,18 @@ class DummyData {
 
   //TODO: Add more sections as needed
   static List<ItemModel> get getASCSections => [
-    ItemModel('GI', 'General Information'),
-    ItemModel('IR', 'Infrastructure'),
+    ItemModel('A', 'General Information'),
+    ItemModel('B', 'Infrastructure'),
+    ItemModel('C', 'Basic & Advance Facilities'),
+    ItemModel('D', 'Enrollment'),
+    ItemModel('E', 'Minority, Refugees & Disability Enrollment'),
+    ItemModel('F', 'Funds & Utilization'),
+    ItemModel('G', 'Attacks on School and corporal Punishment'),
+    ItemModel('H', 'Teaching and Non‐Teaching Information'),
+    ItemModel('I', 'Working Teaching Staff Detail'),
+    // ItemModel('J', 'Data Collector / Enumerator'),
+    // ItemModel('K', 'ASC Images'),
+    // ItemModel('L', 'General Remarks'),
   ];
 
 
