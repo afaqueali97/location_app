@@ -11,6 +11,9 @@ import '../../../utils/constants.dart';
 import '../../../utils/dummy_data.dart';
 import '../../../utils/log.dart';
 import '../../../utils/user_session.dart';
+import '../../../web_services/general_service.dart';
+import 'asc_section_h_controller.dart';
+import 'general_info_section_controller.dart';
 import 'asc_section_a_controller.dart';
 
 class ASCFormMainScreenController extends GetxController {
@@ -19,6 +22,7 @@ class ASCFormMainScreenController extends GetxController {
   //TODO: Initialize your section controllers here
   ASCSectionAController ascSectionAController = ASCSectionAController();
   AscSectionBController ascSectionBController = AscSectionBController();
+  AscSectionHController ascSectionHController = AscSectionHController();
 
   RxInt currentSection = 0.obs;
 
@@ -36,6 +40,8 @@ class ASCFormMainScreenController extends GetxController {
     if (Get.arguments != null && Get.arguments is List) {
       await resumeProgress(ascId: Get.arguments[0], sectionIndex: Get.arguments[1]);
     }
+    // ascForm.currentSectionId = 1;
+    // currentSection.value = 1;
     UserSession.isDataChanged.value = false;
     super.onInit();
   }
@@ -109,8 +115,9 @@ class ASCFormMainScreenController extends GetxController {
   //TODO: Populate the section data based on the sectionIndex
   void populateSections(int sectionIndex) {
     final populateFunctions = <void Function()>[
-          () => ascSectionAController.populateGeneralInfoData(ascForm.ascSectionA),
-          () => ascSectionBController.populateSectionBData(ascForm.ascSectionB),
+      () => ascSectionAController.populateGeneralInfoData(ascForm.ascSectionA),
+      () => ascSectionBController.populateSectionBData(ascForm.ascSectionB),
+      () => ascSectionHController.populateGeneralInfoData(ascForm.sectionHModel),
     ];
     if (sectionIndex >= 0 && sectionIndex < populateFunctions.length) {
       populateFunctions[sectionIndex]();
@@ -124,9 +131,11 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0:
         await initializeLocalDb();
-        ascForm.ascSectionA = await ascSectionAController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionA.isEmpty) return false;
+        ascForm.generalInfo = await generalInfoController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.generalInfo.isEmpty) return false;
+      case 1:
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
-        break;
+      case 7:
+        ascForm.sectionHModel = await ascSectionHController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.sectionHModel.isEmpty) return false;
     }
     return true;
   }
@@ -154,6 +163,7 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0: ascSectionAController.removeFocus(); break;
       case 1: ascSectionBController.removeFocus(); break;
+      case 7: ascSectionHController.removeFocus(); break;
     }
 
   }

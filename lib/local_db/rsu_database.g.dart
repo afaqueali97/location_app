@@ -82,6 +82,8 @@ class _$RSUDatabase extends RSUDatabase {
 
   MetadataDao? _metadataDaoInstance;
 
+  SectionHDao? _sectionHDaoInstance;
+
   Future<sqflite.Database> open(
     String path,
     List<Migration> migrations, [
@@ -114,7 +116,11 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
+            'CREATE TABLE IF NOT EXISTS `SectionHEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `governmentMaleTeachers` TEXT NOT NULL, `governmentFemaleTeachers` TEXT NOT NULL, `nonGovernmentMaleTeachers` TEXT NOT NULL, `nonGovernmentFemaleTeachers` TEXT NOT NULL, `totalTeachers` TEXT NOT NULL, `nonTeachingMaleStaff` TEXT NOT NULL, `nonTeachingFemaleStaff` TEXT NOT NULL, `totalNonTeachingStaff` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
             'CREATE UNIQUE INDEX `index_GIEntity_asc_id` ON `GIEntity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
 
@@ -148,6 +154,11 @@ class _$RSUDatabase extends RSUDatabase {
   @override
   MetadataDao get metadataDao {
     return _metadataDaoInstance ??= _$MetadataDao(database, changeListener);
+  }
+
+  @override
+  SectionHDao get sectionHDao {
+    return _sectionHDaoInstance ??= _$SectionHDao(database, changeListener);
   }
 }
 
@@ -834,5 +845,159 @@ class _$MetadataDao extends MetadataDao {
   @override
   Future<int> deleteMetadata(MetadataEntity metadata) {
     return _metadataEntityDeletionAdapter.deleteAndReturnChangedRows(metadata);
+  }
+}
+
+class _$SectionHDao extends SectionHDao {
+  _$SectionHDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _sectionHEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'SectionHEntity',
+            (SectionHEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'governmentMaleTeachers': item.governmentMaleTeachers,
+                  'governmentFemaleTeachers': item.governmentFemaleTeachers,
+                  'nonGovernmentMaleTeachers': item.nonGovernmentMaleTeachers,
+                  'nonGovernmentFemaleTeachers':
+                      item.nonGovernmentFemaleTeachers,
+                  'totalTeachers': item.totalTeachers,
+                  'nonTeachingMaleStaff': item.nonTeachingMaleStaff,
+                  'nonTeachingFemaleStaff': item.nonTeachingFemaleStaff,
+                  'totalNonTeachingStaff': item.totalNonTeachingStaff
+                }),
+        _sectionHEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'SectionHEntity',
+            ['id'],
+            (SectionHEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'governmentMaleTeachers': item.governmentMaleTeachers,
+                  'governmentFemaleTeachers': item.governmentFemaleTeachers,
+                  'nonGovernmentMaleTeachers': item.nonGovernmentMaleTeachers,
+                  'nonGovernmentFemaleTeachers':
+                      item.nonGovernmentFemaleTeachers,
+                  'totalTeachers': item.totalTeachers,
+                  'nonTeachingMaleStaff': item.nonTeachingMaleStaff,
+                  'nonTeachingFemaleStaff': item.nonTeachingFemaleStaff,
+                  'totalNonTeachingStaff': item.totalNonTeachingStaff
+                }),
+        _sectionHEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'SectionHEntity',
+            ['id'],
+            (SectionHEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'governmentMaleTeachers': item.governmentMaleTeachers,
+                  'governmentFemaleTeachers': item.governmentFemaleTeachers,
+                  'nonGovernmentMaleTeachers': item.nonGovernmentMaleTeachers,
+                  'nonGovernmentFemaleTeachers':
+                      item.nonGovernmentFemaleTeachers,
+                  'totalTeachers': item.totalTeachers,
+                  'nonTeachingMaleStaff': item.nonTeachingMaleStaff,
+                  'nonTeachingFemaleStaff': item.nonTeachingFemaleStaff,
+                  'totalNonTeachingStaff': item.totalNonTeachingStaff
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<SectionHEntity> _sectionHEntityInsertionAdapter;
+
+  final UpdateAdapter<SectionHEntity> _sectionHEntityUpdateAdapter;
+
+  final DeletionAdapter<SectionHEntity> _sectionHEntityDeletionAdapter;
+
+  @override
+  Future<List<SectionHEntity>> findAllSectionHList() async {
+    return _queryAdapter.queryList('SELECT * FROM SectionHEntity',
+        mapper: (Map<String, Object?> row) => SectionHEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            governmentMaleTeachers: row['governmentMaleTeachers'] as String,
+            governmentFemaleTeachers: row['governmentFemaleTeachers'] as String,
+            nonGovernmentMaleTeachers:
+                row['nonGovernmentMaleTeachers'] as String,
+            nonGovernmentFemaleTeachers:
+                row['nonGovernmentFemaleTeachers'] as String,
+            totalTeachers: row['totalTeachers'] as String,
+            nonTeachingMaleStaff: row['nonTeachingMaleStaff'] as String,
+            nonTeachingFemaleStaff: row['nonTeachingFemaleStaff'] as String,
+            totalNonTeachingStaff: row['totalNonTeachingStaff'] as String));
+  }
+
+  @override
+  Future<SectionHEntity?> findSectionHById(int id) async {
+    return _queryAdapter.query('SELECT * FROM SectionHEntity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => SectionHEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            governmentMaleTeachers: row['governmentMaleTeachers'] as String,
+            governmentFemaleTeachers: row['governmentFemaleTeachers'] as String,
+            nonGovernmentMaleTeachers:
+                row['nonGovernmentMaleTeachers'] as String,
+            nonGovernmentFemaleTeachers:
+                row['nonGovernmentFemaleTeachers'] as String,
+            totalTeachers: row['totalTeachers'] as String,
+            nonTeachingMaleStaff: row['nonTeachingMaleStaff'] as String,
+            nonTeachingFemaleStaff: row['nonTeachingFemaleStaff'] as String,
+            totalNonTeachingStaff: row['totalNonTeachingStaff'] as String),
+        arguments: [id]);
+  }
+
+  @override
+  Future<SectionHEntity?> findSectionHByASCId(int ascId) async {
+    return _queryAdapter.query('SELECT * FROM SectionHEntity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => SectionHEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            governmentMaleTeachers: row['governmentMaleTeachers'] as String,
+            governmentFemaleTeachers: row['governmentFemaleTeachers'] as String,
+            nonGovernmentMaleTeachers:
+                row['nonGovernmentMaleTeachers'] as String,
+            nonGovernmentFemaleTeachers:
+                row['nonGovernmentFemaleTeachers'] as String,
+            totalTeachers: row['totalTeachers'] as String,
+            nonTeachingMaleStaff: row['nonTeachingMaleStaff'] as String,
+            nonTeachingFemaleStaff: row['nonTeachingFemaleStaff'] as String,
+            totalNonTeachingStaff: row['totalNonTeachingStaff'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteSectionHById(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM SectionHEntity WHERE id = ?1',
+        arguments: [id]);
+  }
+
+  @override
+  Future<void> clearAllData() async {
+    await _queryAdapter.queryNoReturn('DELETE FROM SectionHEntity');
+  }
+
+  @override
+  Future<int> insertSectionH(SectionHEntity sectionH) {
+    return _sectionHEntityInsertionAdapter.insertAndReturnId(
+        sectionH, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateSectionH(SectionHEntity sectionH) async {
+    await _sectionHEntityUpdateAdapter.update(
+        sectionH, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteSectionH(SectionHEntity sectionH) async {
+    await _sectionHEntityDeletionAdapter.delete(sectionH);
   }
 }

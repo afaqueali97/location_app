@@ -9,6 +9,7 @@ import '../../widgets/custom_scaffold.dart';
 import '../../widgets/custom_steps_widget.dart';
 import '../../widgets/general_button.dart';
 import 'asc_section_b.dart';
+import 'asc_section_h.dart';
 
 /// Created By: Bilawal Created on 14-Aug-2025
 class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
@@ -122,6 +123,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
     switch(controller.currentSection.value){
       case 0: return ASCSectionA(controller: controller.ascSectionAController);
       case 1: return AscSectionB(controller: controller.ascSectionBController);
+      case 7: return AscSectionH(controller: controller.ascSectionHController);
       default:
         return Text('ASC${controller.sections[controller.currentSection.value].id}Section is Not Created');
     }

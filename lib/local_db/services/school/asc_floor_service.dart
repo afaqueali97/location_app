@@ -2,9 +2,11 @@ import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
+import '../../../models/asc_form/asc_section_h_model.dart';
 import '../../../utils/log.dart';
 import '../../app_db_client.dart';
 import '../../rsu_database.dart';
+import 'asc_section_floor_service.dart';
 import 'gi_floor_service.dart';
 
 /// Created By: Bilawal Mehmood Created on 14-Aug-2025
@@ -33,6 +35,13 @@ class ASCFloorService {
         if (giEntity != null) {
           ascObject.ascSectionA = giEntity;
           Log.debug(ascObject.ascSectionA.semisCode, tag: 'inside ASCFloorService fetchAllASCList');
+        }
+
+        // Load Section H
+        final sectionHEntity = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!,);
+        if (sectionHEntity != null) {
+          ascObject.sectionHModel = sectionHEntity;
+          Log.debug('Loaded Section H for ASC ID ${ascEntity.id}', tag: 'inside ASCFloorService fetchAllASCList',);
         }
 
         loadedASCList.add(ascObject);
@@ -77,11 +86,15 @@ class ASCFloorService {
 
     //TODO Load all related entities
     final gi = await GIFloorService().getGIByASCId(ascId: ascEntity.id!);
+    final sh = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
 
     ASCModel ascModel = ASCModel()
       ..id = ascId
       ..currentSectionId = ascEntity.currentSectionId
-      ..ascSectionA = gi ?? AscSectionAModel();
+      ..ascSectionA = gi ?? AscSectionAModel()
+      ..sectionHModel = sh ?? SectionHModel();
+
+    Log.debug('On Submit: ${ascModel.toJson()}', tag: 'FLOOR');
 
     return ascModel;
   }
