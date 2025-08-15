@@ -4,6 +4,7 @@ import 'package:rsu_mobile/controllers/screens/login_screen_controller.dart';
 import 'package:rsu_mobile/controllers/screens/notification_screen_controller.dart';
 import 'package:rsu_mobile/controllers/screens/profile_screen_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_main_screen_controller.dart';
+import 'package:rsu_mobile/controllers/screens/school/asc_view_details_screen_controller.dart';
 import 'package:rsu_mobile/controllers/screens/select_main_type_of_module_screen_controller.dart';
 import 'package:rsu_mobile/controllers/screens/splash_screen_controller.dart';
 import 'package:rsu_mobile/controllers/screens/sync_metadata_screen_controller.dart';
@@ -33,6 +34,7 @@ class ScreensBindings extends Bindings {
     Get.lazyPut(() => SelectTypeOfASCScreenController());
     Get.lazyPut(() => ASCFormMainScreenController());
     Get.lazyPut(() => ASCFormListScreenController());
+    Get.lazyPut(() => AscViewDetailsScreenController());
 
   }
 

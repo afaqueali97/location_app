@@ -6,6 +6,7 @@ import 'package:rsu_mobile/ui/screens/login_screen.dart';
 import 'package:rsu_mobile/ui/screens/notification_screen.dart';
 import 'package:rsu_mobile/ui/screens/profile_screen.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_form_main_screen.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_view_details_screen.dart';
 import 'package:rsu_mobile/ui/screens/select_module_type_screen.dart';
 import 'package:rsu_mobile/ui/screens/select_type_of_asc_screen.dart';
 import 'package:rsu_mobile/ui/screens/splash_screen.dart';
@@ -77,6 +78,12 @@ class RouteManagement {
         page: () => const ASCFormListScreen(),
         binding: ScreensBindings(),
       ),
+      GetPage(
+        name: kASCViewDetailScreenRoute,
+        page: () => const AscViewDetailsScreen(),
+        binding: ScreensBindings(),
+      ),
+
 
     ];
   }

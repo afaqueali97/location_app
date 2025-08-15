@@ -33,7 +33,7 @@ class ASCFormListScreenController extends GetxController {
   Future<void> onTapItem(ASCModel item, String action) async {
     if (action == 'view') {
       Log.debug(item.toString(), tag: 'ASC_DATA');
-      // Get.toNamed(kSurveyViewDetailScreenRoute,arguments: item);
+      Get.toNamed(kASCViewDetailScreenRoute,arguments: item);
     } else if (action == 'edit') {
       Get.toNamed(kASCMainScreenRoute, arguments: [item.id, item.currentSectionId]);
     } else if (action == 'delete') {
