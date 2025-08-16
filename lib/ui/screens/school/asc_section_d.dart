@@ -39,7 +39,7 @@ class AscSectionD extends StatelessWidget {
           cellWidth: 80,
           titleWidth: 70,
           forRepeater: true,
-          title: 'Gender',
+          tableName: 'Gender',
           data: {
             "Boys": controller.sectionDModel.repeaterBoys,
             "Girls": controller.sectionDModel.repeaterGirls,

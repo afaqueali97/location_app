@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_b_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_d_controller.dart';
+import 'package:rsu_mobile/controllers/screens/school/asc_section_e_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_floor_service.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
@@ -23,6 +24,7 @@ class ASCFormMainScreenController extends GetxController {
   ASCSectionAController ascSectionAController = ASCSectionAController();
   AscSectionBController ascSectionBController = AscSectionBController();
   AscSectionDController ascSectionDController = AscSectionDController();
+  AscSectionEController ascSectionEController = AscSectionEController();
   AscSectionHController ascSectionHController = AscSectionHController();
 
   RxInt currentSection = 0.obs;
@@ -41,8 +43,8 @@ class ASCFormMainScreenController extends GetxController {
     if (Get.arguments != null && Get.arguments is List) {
       await resumeProgress(ascId: Get.arguments[0], sectionIndex: Get.arguments[1]);
     }
-    // ascForm.currentSectionId = 1;
-    // currentSection.value = 1;
+    ascForm.currentSectionId = 4;
+    currentSection.value = 4;
     UserSession.isDataChanged.value = false;
     super.onInit();
   }
@@ -135,6 +137,10 @@ class ASCFormMainScreenController extends GetxController {
         ascForm.ascSectionA = await ascSectionAController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionA.isEmpty) return false;
       case 1:
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
+      case 3:
+        ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
+      case 4:
+        ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
       case 7:
         ascForm.sectionHModel = await ascSectionHController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.sectionHModel.isEmpty) return false;
     }
@@ -164,6 +170,7 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0: ascSectionAController.removeFocus(); break;
       case 1: ascSectionBController.removeFocus(); break;
+      case 4: ascSectionBController.removeFocus(); break;
       case 7: ascSectionHController.removeFocus(); break;
     }
 

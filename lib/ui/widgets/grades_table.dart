@@ -5,6 +5,7 @@ import 'package:rsu_mobile/ui/widgets/custom_dialogs.dart';
 import 'package:rsu_mobile/utils/colors.dart';
 
 class GradesTable extends StatelessWidget {
+  final String tableName;
   final String title;
   final double cellWidth;
   final double titleWidth;
@@ -13,33 +14,40 @@ class GradesTable extends StatelessWidget {
   final Map<String, GradesModel> data;
   final void Function()? onDataChanged;
 
-  GradesTable({super.key, required this.data, this.onDataChanged, this.cellWidth=55, this.titleWidth=55, this.title='', this.forRepeater = false});
+  GradesTable({super.key, required this.data, this.onDataChanged, this.cellWidth=55, this.titleWidth=55, this.tableName='', this.title='', this.forRepeater = false});
 
   @override
   Widget build(BuildContext context) {
-    return SingleChildScrollView(
-      scrollDirection: Axis.horizontal,
-      child: Obx(() =>
-          Container(
-            decoration: BoxDecoration(
-              border: Border.all(color: kBlackColor, width: 2),
-              borderRadius: BorderRadius.circular(5),
-            ),
-            child: Column(
-              children: forRepeater ? [
-                Visibility(visible: _selectedRow.value.isEmpty, child: Container()),
-                _buildRepeaterHeading(),
-                for(var e in data.entries)
-                  _buildRepeaterRow(e.key, e.value),
-              ] : [
-                Visibility(visible: _selectedRow.value.isEmpty, child: Container()),
-                _buildHeading(),
-                for(var e in data.entries)
-                  _buildRow(e.key, e.value),
-              ],
-            ),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(title),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          padding: EdgeInsets.only(bottom: 20),
+          child: Obx(() =>
+              Container(
+                decoration: BoxDecoration(
+                  border: Border.all(color: kBlackColor, width: 2),
+                  borderRadius: BorderRadius.circular(5),
+                ),
+                child: Column(
+                  children: forRepeater ? [
+                    Visibility(visible: _selectedRow.value.isEmpty, child: Container()),
+                    _buildRepeaterHeading(),
+                    for(var e in data.entries)
+                      _buildRepeaterRow(e.key, e.value),
+                  ] : [
+                    Visibility(visible: _selectedRow.value.isEmpty, child: Container()),
+                    _buildHeading(),
+                    for(var e in data.entries)
+                      _buildRow(e.key, e.value),
+                  ],
+                ),
+              ),
           ),
-      ),
+        ),
+      ],
     );
   }
 
@@ -51,7 +59,7 @@ class GradesTable extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildTitle(title, '', width: titleWidth),
+            _buildTitle(tableName, '', width: titleWidth),
             _buildTitle('Class-IV', 'classFour', width: cellWidth),
             _buildTitle('Class-V', 'classFive', width: cellWidth),
             _buildTitle('Class-VI', 'classSix', width: cellWidth),
@@ -68,7 +76,7 @@ class GradesTable extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           mainAxisSize: MainAxisSize.min,
           children: [
-            _buildTitle(title, '', width: titleWidth),
+            _buildTitle(tableName, '', width: titleWidth),
             _buildTitle('ECE', 'ece', width: cellWidth),
             _buildTitle('Kachi', 'kachi', width: cellWidth),
             _buildTitle('I', 'classOne', width: cellWidth),
@@ -93,6 +101,7 @@ class GradesTable extends StatelessWidget {
   Widget _buildTitle(String title, String fieldName, {double width = 55}){
     return Container(
       width: width,
+      alignment: Alignment.center,
       color: kFieldBorderColor,
       margin: EdgeInsets.all(1),
       padding: EdgeInsets.all(2),

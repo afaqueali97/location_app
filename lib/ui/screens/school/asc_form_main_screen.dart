@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_main_screen_controller.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_section_a.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_section_d.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_section_e.dart';
 
 import '../../../utils/colors.dart';
 import '../../../utils/user_session.dart';
@@ -125,6 +126,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
       case 0: return ASCSectionA(controller: controller.ascSectionAController);
       case 1: return AscSectionB(controller: controller.ascSectionBController);
       case 3: return AscSectionD(controller: controller.ascSectionDController);
+      case 4: return AscSectionE(controller: controller.ascSectionEController);
       case 7: return AscSectionH(controller: controller.ascSectionHController);
       default:
         return Text('ASC${controller.sections[controller.currentSection.value].id}Section is Not Created');
