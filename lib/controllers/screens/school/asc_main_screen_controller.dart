@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_b_controller.dart';
+import 'package:rsu_mobile/controllers/screens/school/asc_section_d_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_floor_service.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
@@ -21,6 +22,7 @@ class ASCFormMainScreenController extends GetxController {
   //TODO: Initialize your section controllers here
   ASCSectionAController ascSectionAController = ASCSectionAController();
   AscSectionBController ascSectionBController = AscSectionBController();
+  AscSectionDController ascSectionDController = AscSectionDController();
   AscSectionHController ascSectionHController = AscSectionHController();
 
   RxInt currentSection = 0.obs;

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_main_screen_controller.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_section_a.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_section_d.dart';
 
 import '../../../utils/colors.dart';
 import '../../../utils/user_session.dart';
@@ -98,7 +99,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
 
         GeneralButton(
           text: controller.currentSection.value==controller.sections.length-1 ? "Submit" : "Next",
-          onPressed: UserSession.isDataChanged.isFalse && controller.nextBtnEnable.value ? controller.onTapNext : null,
+          onPressed: /*UserSession.isDataChanged.isFalse && controller.nextBtnEnable.value ?*/ controller.onTapNext /*: null*/,
           fontSize: 12,
           height: 38,
           width: 85,
@@ -123,6 +124,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
     switch(controller.currentSection.value){
       case 0: return ASCSectionA(controller: controller.ascSectionAController);
       case 1: return AscSectionB(controller: controller.ascSectionBController);
+      case 3: return AscSectionD(controller: controller.ascSectionDController);
       case 7: return AscSectionH(controller: controller.ascSectionHController);
       default:
         return Text('ASC${controller.sections[controller.currentSection.value].id}Section is Not Created');
