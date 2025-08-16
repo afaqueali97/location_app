@@ -82,6 +82,8 @@ class _$RSUDatabase extends RSUDatabase {
 
   MetadataDao? _metadataDaoInstance;
 
+  AscSectionGDao? _ascSectionGDaoInstance;
+
   SectionHDao? _sectionHDaoInstance;
 
   Future<sqflite.Database> open(
@@ -116,11 +118,15 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
+            'CREATE TABLE IF NOT EXISTS `AscSectionGEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `schoolAttackedDuringYear` TEXT NOT NULL, `noOfAttacks` TEXT NOT NULL, `victimOfAttack` TEXT NOT NULL, `incidentRegisteredWithPolice` TEXT NOT NULL, `anyIncidenceOfCorporalPunishment` TEXT NOT NULL, `noOfComplaints` TEXT NOT NULL, `corporalPunishmentReported` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
             'CREATE TABLE IF NOT EXISTS `SectionHEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `governmentMaleTeachers` TEXT NOT NULL, `governmentFemaleTeachers` TEXT NOT NULL, `nonGovernmentMaleTeachers` TEXT NOT NULL, `nonGovernmentFemaleTeachers` TEXT NOT NULL, `totalTeachers` TEXT NOT NULL, `nonTeachingMaleStaff` TEXT NOT NULL, `nonTeachingFemaleStaff` TEXT NOT NULL, `totalNonTeachingStaff` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_a_entity_asc_id` ON `asc_section_a_entity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_AscSectionGEntity_asc_id` ON `AscSectionGEntity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
 
@@ -155,6 +161,12 @@ class _$RSUDatabase extends RSUDatabase {
   @override
   MetadataDao get metadataDao {
     return _metadataDaoInstance ??= _$MetadataDao(database, changeListener);
+  }
+
+  @override
+  AscSectionGDao get ascSectionGDao {
+    return _ascSectionGDaoInstance ??=
+        _$AscSectionGDao(database, changeListener);
   }
 
   @override
@@ -923,6 +935,161 @@ class _$MetadataDao extends MetadataDao {
   @override
   Future<int> deleteMetadata(MetadataEntity metadata) {
     return _metadataEntityDeletionAdapter.deleteAndReturnChangedRows(metadata);
+  }
+}
+
+class _$AscSectionGDao extends AscSectionGDao {
+  _$AscSectionGDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _ascSectionGEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'AscSectionGEntity',
+            (AscSectionGEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'schoolAttackedDuringYear': item.schoolAttackedDuringYear,
+                  'noOfAttacks': item.noOfAttacks,
+                  'victimOfAttack': item.victimOfAttack,
+                  'incidentRegisteredWithPolice':
+                      item.incidentRegisteredWithPolice,
+                  'anyIncidenceOfCorporalPunishment':
+                      item.anyIncidenceOfCorporalPunishment,
+                  'noOfComplaints': item.noOfComplaints,
+                  'corporalPunishmentReported': item.corporalPunishmentReported
+                }),
+        _ascSectionGEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'AscSectionGEntity',
+            ['id'],
+            (AscSectionGEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'schoolAttackedDuringYear': item.schoolAttackedDuringYear,
+                  'noOfAttacks': item.noOfAttacks,
+                  'victimOfAttack': item.victimOfAttack,
+                  'incidentRegisteredWithPolice':
+                      item.incidentRegisteredWithPolice,
+                  'anyIncidenceOfCorporalPunishment':
+                      item.anyIncidenceOfCorporalPunishment,
+                  'noOfComplaints': item.noOfComplaints,
+                  'corporalPunishmentReported': item.corporalPunishmentReported
+                }),
+        _ascSectionGEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'AscSectionGEntity',
+            ['id'],
+            (AscSectionGEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'schoolAttackedDuringYear': item.schoolAttackedDuringYear,
+                  'noOfAttacks': item.noOfAttacks,
+                  'victimOfAttack': item.victimOfAttack,
+                  'incidentRegisteredWithPolice':
+                      item.incidentRegisteredWithPolice,
+                  'anyIncidenceOfCorporalPunishment':
+                      item.anyIncidenceOfCorporalPunishment,
+                  'noOfComplaints': item.noOfComplaints,
+                  'corporalPunishmentReported': item.corporalPunishmentReported
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<AscSectionGEntity> _ascSectionGEntityInsertionAdapter;
+
+  final UpdateAdapter<AscSectionGEntity> _ascSectionGEntityUpdateAdapter;
+
+  final DeletionAdapter<AscSectionGEntity> _ascSectionGEntityDeletionAdapter;
+
+  @override
+  Future<List<AscSectionGEntity>> findAllAscSectionGList() async {
+    return _queryAdapter.queryList('SELECT * FROM AscSectionGEntity',
+        mapper: (Map<String, Object?> row) => AscSectionGEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            schoolAttackedDuringYear: row['schoolAttackedDuringYear'] as String,
+            noOfAttacks: row['noOfAttacks'] as String,
+            victimOfAttack: row['victimOfAttack'] as String,
+            incidentRegisteredWithPolice:
+                row['incidentRegisteredWithPolice'] as String,
+            anyIncidenceOfCorporalPunishment:
+                row['anyIncidenceOfCorporalPunishment'] as String,
+            noOfComplaints: row['noOfComplaints'] as String,
+            corporalPunishmentReported:
+                row['corporalPunishmentReported'] as String));
+  }
+
+  @override
+  Future<AscSectionGEntity?> findAscSectionGById(int id) async {
+    return _queryAdapter.query('SELECT * FROM AscSectionGEntity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionGEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            schoolAttackedDuringYear: row['schoolAttackedDuringYear'] as String,
+            noOfAttacks: row['noOfAttacks'] as String,
+            victimOfAttack: row['victimOfAttack'] as String,
+            incidentRegisteredWithPolice:
+                row['incidentRegisteredWithPolice'] as String,
+            anyIncidenceOfCorporalPunishment:
+                row['anyIncidenceOfCorporalPunishment'] as String,
+            noOfComplaints: row['noOfComplaints'] as String,
+            corporalPunishmentReported:
+                row['corporalPunishmentReported'] as String),
+        arguments: [id]);
+  }
+
+  @override
+  Future<AscSectionGEntity?> findAscSectionGByASCId(int ascId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM AscSectionGEntity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionGEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            schoolAttackedDuringYear: row['schoolAttackedDuringYear'] as String,
+            noOfAttacks: row['noOfAttacks'] as String,
+            victimOfAttack: row['victimOfAttack'] as String,
+            incidentRegisteredWithPolice:
+                row['incidentRegisteredWithPolice'] as String,
+            anyIncidenceOfCorporalPunishment:
+                row['anyIncidenceOfCorporalPunishment'] as String,
+            noOfComplaints: row['noOfComplaints'] as String,
+            corporalPunishmentReported:
+                row['corporalPunishmentReported'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteAscSectionGById(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM AscSectionGEntity WHERE id = ?1',
+        arguments: [id]);
+  }
+
+  @override
+  Future<void> clearAllData() async {
+    await _queryAdapter.queryNoReturn('DELETE FROM AscSectionGEntity');
+  }
+
+  @override
+  Future<int> insertAscSectionG(AscSectionGEntity sectionG) {
+    return _ascSectionGEntityInsertionAdapter.insertAndReturnId(
+        sectionG, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateAscSectionG(AscSectionGEntity sectionG) async {
+    await _ascSectionGEntityUpdateAdapter.update(
+        sectionG, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteAscSectionG(AscSectionGEntity sectionG) async {
+    await _ascSectionGEntityDeletionAdapter.delete(sectionG);
   }
 }
 

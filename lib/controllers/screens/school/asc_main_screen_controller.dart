@@ -14,6 +14,7 @@ import '../../../utils/dummy_data.dart';
 import '../../../utils/log.dart';
 import '../../../utils/user_session.dart';
 import '../../../web_services/general_service.dart';
+import 'asc_section_g_controller.dart';
 import 'asc_section_h_controller.dart';
 import 'asc_section_a_controller.dart';
 
@@ -23,6 +24,7 @@ class ASCFormMainScreenController extends GetxController {
   //TODO: Initialize your section controllers here
   ASCSectionAController ascSectionAController = ASCSectionAController();
   AscSectionBController ascSectionBController = AscSectionBController();
+  AscSectionGController ascSectionGController = AscSectionGController();
   AscSectionDController ascSectionDController = AscSectionDController();
   AscSectionEController ascSectionEController = AscSectionEController();
   AscSectionHController ascSectionHController = AscSectionHController();
@@ -120,6 +122,7 @@ class ASCFormMainScreenController extends GetxController {
     final populateFunctions = <void Function()>[
       () => ascSectionAController.populateGeneralInfoData(ascForm.ascSectionA),
       () => ascSectionBController.populateSectionBData(ascForm.ascSectionB),
+      () => ascSectionGController.populateSectionGData(ascForm.ascSectionG),
       () => ascSectionHController.populateGeneralInfoData(ascForm.sectionHModel),
     ];
     if (sectionIndex >= 0 && sectionIndex < populateFunctions.length) {
@@ -137,6 +140,8 @@ class ASCFormMainScreenController extends GetxController {
         ascForm.ascSectionA = await ascSectionAController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionA.isEmpty) return false;
       case 1:
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
+      case 6:
+        ascForm.ascSectionG = await ascSectionGController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionG.isEmpty) return false;
       case 3:
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
       case 4:
@@ -170,6 +175,7 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0: ascSectionAController.removeFocus(); break;
       case 1: ascSectionBController.removeFocus(); break;
+      case 6: ascSectionGController.removeFocus(); break;
       case 4: ascSectionBController.removeFocus(); break;
       case 7: ascSectionHController.removeFocus(); break;
     }

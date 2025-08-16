@@ -5,6 +5,7 @@ import '../local_db/entities/school/asc_section_b_entity.dart';
 import 'asc_form/asc_section_a_model.dart';
 import 'asc_form/asc_section_b_model.dart';
 
+import 'asc_form/asc_section_g_model.dart';
 import 'asc_form/asc_section_h_model.dart';
 
 class ASCModel {
@@ -13,6 +14,7 @@ class ASCModel {
   int currentSectionId = 0;
   AscSectionAModel ascSectionA = AscSectionAModel();
   AscSectionBModel ascSectionB = AscSectionBModel();
+  AscSectionGModel ascSectionG = AscSectionGModel();
   SectionHModel sectionHModel = SectionHModel();
 
   ASCModel({this.id});
@@ -22,6 +24,7 @@ class ASCModel {
     id = ascId;
     ascSectionA.ascId = ascId;
     ascSectionB.ascId = ascId;
+    ascSectionG.ascId = ascId;
     sectionHModel.ascId = ascId;
   }
 
@@ -38,6 +41,7 @@ class ASCModel {
         currentSectionId = json['current_section_id'] ?? 0,
         ascSectionA = AscSectionAModel.fromJson(json['asc_section_a'] ?? {}),
         ascSectionB = AscSectionBModel.fromJson(json['asc_section_b'] ?? {}),
+        ascSectionG = AscSectionGModel.fromJson(json['asc_section_g'] ?? {}),
         sectionHModel = SectionHModel.fromJson(json['section_h'] ?? {});
 
 

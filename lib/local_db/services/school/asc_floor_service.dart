@@ -3,11 +3,13 @@ import 'package:rsu_mobile/local_db/services/school/asc_section_b_floor_service.
 import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
+import '../../../models/asc_form/asc_section_g_model.dart';
 import '../../../models/asc_form/asc_section_h_model.dart';
 import '../../../models/asc_form/asc_section_b_model.dart';
 import '../../../utils/log.dart';
 import '../../app_db_client.dart';
 import '../../rsu_database.dart';
+import 'asc_g_section_floor_service.dart';
 import 'asc_section_floor_service.dart';
 import 'asc_section_a_floor_service.dart';
 
@@ -42,6 +44,14 @@ class ASCFloorService {
         if (ascSectionBEntity != null) {
           ascObject.ascSectionB = ascSectionBEntity;
         }
+
+        // Load Section G
+        final sectionGEntity = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!,);
+        if (sectionGEntity != null) {
+          ascObject.ascSectionG = sectionGEntity;
+          Log.debug('Loaded AscSectionG for ASC ID ${ascEntity.id}\n ${ascObject.ascSectionG.victimOfAttack}', tag: 'ASCFloorService fetchAllASCList',);
+        }
+
 
         // Load Section H
         final sectionHEntity = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!,);
@@ -93,12 +103,14 @@ class ASCFloorService {
     //TODO Load all related entities
     final gi = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
     final ascSectionB = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
+    final sg = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!);
     final sh = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
 
     ASCModel ascModel = ASCModel()
       ..id = ascId
       ..currentSectionId = ascEntity.currentSectionId
       ..ascSectionA = gi ?? AscSectionAModel()
+      ..ascSectionG = sg ?? AscSectionGModel()
       ..ascSectionB = ascSectionB ?? AscSectionBModel()
       ..sectionHModel = sh ?? SectionHModel();
 

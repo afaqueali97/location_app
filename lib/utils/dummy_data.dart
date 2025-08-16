@@ -229,6 +229,12 @@ class DummyData {
     ItemModel("4", "Other"),
   ];
 
+  /// Section G - Attacks on School and corporal Punishment_________________________________________________________________________________________________________________________
+  static List<ItemModel> get getVictimAttackData => [
+    ItemModel('01', 'School Building'),
+    ItemModel('02', 'Personnel'),
+    ItemModel('03', 'Student'),
+  ];
 
   ///District, Taluka, UC, Deh and Village dummy values
 
