@@ -51,14 +51,9 @@ class AscSectionBController {
   RxBool isRoomAdded = false.obs;
 
 
-  Future<void> loadLocationData() async {
-
-  }
-
-
   Future<AscSectionBModel> onSubmitPressed({required int ascId}) async {
     removeFocus();
-    if (validateGeneralInfoSection()) {
+    if (validateAscSectionB()) {
       infrastructureModel
         ..ascId = ascId
         ..totalArea = schoolAreaTFM.controller.text
@@ -82,7 +77,7 @@ class AscSectionBController {
     return AscSectionBModel();
   }
 
-  bool validateGeneralInfoSection() {
+  bool validateAscSectionB() {
     bool isValid = true;
     if(infrastructureModel.buildingAvailability.isYes){
       if (buildingOwnershipDDC.selectedItem.value?.id == "2") {

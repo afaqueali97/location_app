@@ -1,0 +1,143 @@
+import 'package:get/get.dart';
+import 'package:rsu_mobile/controllers/widgets/browse_image_controller.dart';
+import 'package:rsu_mobile/models/data_enumerator_model.dart';
+import 'package:rsu_mobile/ui/widgets/custom_progress_dialog.dart';
+
+import '../../../local_db/services/school/asc_section_i_floor_service.dart';
+import '../../../local_db/services/school/image_floor_service.dart';
+import '../../../models/asc_form/asc_section_i_model.dart';
+import '../../../models/image_model.dart';
+import '../../../models/item_model.dart';
+import '../../../ui/widgets/dropdown_controller.dart';
+import '../../../utils/date_time_manager.dart';
+import '../../../utils/dummy_data.dart';
+import '../../../utils/log.dart';
+import '../../../utils/text_filter.dart';
+import '../../widgets/multi_selection_checkbox_controller.dart';
+import '../../widgets/text_field_manager.dart';
+
+class AscSectionIController {
+
+  // TFM
+  final TextFieldManager nameTFM = TextFieldManager('Name', filter: TextFilter.name);
+  final TextFieldManager cnicTFM = TextFieldManager('CNIC', filter: TextFilter.cnic);
+  final TextFieldManager phoneTFM = TextFieldManager('Contact No. (Tele/Mob)', filter: TextFilter.mobile);
+  final TextFieldManager emailTFM = TextFieldManager(' Email Address', filter: TextFilter.email, mandatory: false);
+  final TextFieldManager dataEnumNameTFM = TextFieldManager('Name', filter: TextFilter.name);
+  final TextFieldManager dataEnumCNICTFM = TextFieldManager(' CNIC No', filter: TextFilter.cnic);
+  final TextFieldManager dataEnumPhoneTFM = TextFieldManager('Contact No', filter: TextFilter.mobile);
+  final TextFieldManager remarksTFM = TextFieldManager('Remarks', mandatory: false);
+
+  // MSC
+  final MultiSelectionCheckboxController genderMSC = MultiSelectionCheckboxController(title: 'Gender', items: RxList(DummyData.getGenders), selectedItems: RxList(), maxSelection: 1, mandatory: false);
+  final MultiSelectionCheckboxController designationMSC = MultiSelectionCheckboxController(title: 'Designation', items: RxList(DummyData.getDesignations), selectedItems: RxList(), maxSelection: 1, mandatory: false);
+  final DateTimeManager dateDTM = DateTimeManager("Date",mandatory: false);
+  final BrowseImageController ascImagesIMC = BrowseImageController(title: 'Images');
+
+  // DDC
+  final DropdownController dataEnumeratorDDC = DropdownController(title: 'Religion', items: RxList(DummyData.getDataEnumerators), mandatory: false);
+
+  AscSectionIModel ascSectionIModel = AscSectionIModel();
+  Rx<DataEnumeratorModel> dataEnumerator = DataEnumeratorModel().obs;
+
+  void onDataEnumeratorSelected(dynamic selectedItem) {
+    if (selectedItem != null) {
+      ProgressDialog().showDialog();
+      Future.delayed(const Duration(milliseconds: 300), () {
+        dataEnumerator.value = DummyData().getDataEnumeratorById(id: selectedItem.id);
+        dataEnumNameTFM.controller.text = dataEnumerator.value.name;
+        dataEnumCNICTFM.controller.text = dataEnumerator.value.cnic;
+        dataEnumPhoneTFM.controller.text = dataEnumerator.value.phone;
+        ProgressDialog().dismissDialog();
+      });
+    } else {
+      dataEnumerator.value = DataEnumeratorModel();
+      dataEnumNameTFM.controller.clear();
+      dataEnumCNICTFM.controller.clear();
+      dataEnumPhoneTFM.controller.clear();
+    }
+  }
+
+  void populateSectionIData(AscSectionIModel ascSectionI) async {
+    ascSectionIModel = ascSectionI;
+    nameTFM.controller.text = ascSectionI.name;
+    cnicTFM.controller.text = ascSectionI.cnic;
+    phoneTFM.controller.text = ascSectionI.phone;
+    emailTFM.controller.text = ascSectionI.email;
+
+    genderMSC.selectItemsFromTitles(ascSectionI.gender);
+    designationMSC.selectItemsFromTitles(ascSectionI.designation);
+    dateDTM.formattedDateTime.value = ascSectionI.date;
+
+    DataEnumeratorModel dataEnumeratorModel = DummyData().getDataEnumeratorById(id: ascSectionI.dataEnumerator);
+    if( dataEnumeratorModel.id.isNotEmpty) {
+      dataEnumeratorDDC.selectedItem.value = ItemModel(dataEnumeratorModel.id,dataEnumeratorModel.name);
+      onDataEnumeratorSelected(dataEnumeratorModel);
+    } else {
+      dataEnumeratorDDC.selectedItem.value = null;
+      onDataEnumeratorSelected(null);
+    }
+
+    ascImagesIMC.urls.value =await ImagesFloorService().getImagesList(ascId:  ascSectionIModel.id.toString());
+  }
+
+  Future<AscSectionIModel> onSubmitPressed({required int ascId}) async {
+    removeFocus();
+    if (validateAscSectionI()) {
+      ascSectionIModel
+        ..ascId = ascId
+        ..name = nameTFM.controller.text
+        ..cnic = cnicTFM.controller.text
+        ..phone = phoneTFM.controller.text
+        ..email = emailTFM.controller.text
+        ..gender = genderMSC.allSelectedItemTitles
+        ..designation = designationMSC.allSelectedItemTitles
+        ..date = dateDTM.dateTime.toString()
+        ..dataEnumerator = dataEnumeratorDDC.selectedItem.value?.title ?? ''
+        ..dataEnumName = dataEnumNameTFM.controller.text
+        ..dataEnumCnic = dataEnumCNICTFM.controller.text
+        ..dataEnumPhone = dataEnumPhoneTFM.controller.text
+        ..remarks = remarksTFM.controller.text
+        ..ascImage = ascImagesIMC.urls;
+
+      ascSectionIModel.id = await saveToLocalDB(ascSectionIModel);
+      return ascSectionIModel;
+    }
+    return AscSectionIModel();
+  }
+
+  bool validateAscSectionI() {
+    bool isValid = true;
+      isValid &= nameTFM.validate();
+      isValid &= cnicTFM.validate();
+      isValid &= phoneTFM.validate();
+      isValid &= emailTFM.validate();
+      isValid &= genderMSC.validate();
+      isValid &= designationMSC.validate();
+      isValid &= dateDTM.validateDate();
+      // isValid &= dataEnumeratorDDC.validate();
+      // isValid &= dataEnumNameTFM.validate();
+      // isValid &= dataEnumCNICTFM.validate();
+      // isValid &= dataEnumPhoneTFM.validate();
+      isValid &= remarksTFM.validate();
+      isValid &= ascImagesIMC.validate();
+    return isValid;
+  }
+
+  Future<int> saveToLocalDB(AscSectionIModel ascSectionI) async {
+    int ascSectionIId = await AscSectionIFloorService().saveOrUpdateAscSectionI(ascSectionI: ascSectionI);
+    return ascSectionIId;
+  }
+
+  void removeFocus() {
+    nameTFM.removeFocus;
+    cnicTFM.removeFocus;
+    phoneTFM.removeFocus;
+    emailTFM.removeFocus;
+    dataEnumNameTFM.removeFocus;
+    dataEnumCNICTFM.removeFocus;
+    dataEnumPhoneTFM.removeFocus;
+    remarksTFM.removeFocus;
+  }
+
+}

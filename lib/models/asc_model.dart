@@ -1,5 +1,6 @@
 import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
 import 'package:rsu_mobile/local_db/entities/school/asc_section_a_entity.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 
 import '../local_db/entities/school/asc_section_b_entity.dart';
 import 'asc_form/asc_section_a_model.dart';
@@ -16,6 +17,7 @@ class ASCModel {
   AscSectionBModel ascSectionB = AscSectionBModel();
   AscSectionGModel ascSectionG = AscSectionGModel();
   SectionHModel sectionHModel = SectionHModel();
+  AscSectionIModel ascSectionI = AscSectionIModel();
 
   ASCModel({this.id});
 
@@ -26,6 +28,7 @@ class ASCModel {
     ascSectionB.ascId = ascId;
     ascSectionG.ascId = ascId;
     sectionHModel.ascId = ascId;
+    ascSectionI.ascId = ascId;
   }
 
 
@@ -33,7 +36,8 @@ class ASCModel {
     'current_section_id': currentSectionId,
     'id': id,
     'asc_section_a': ascSectionA.toJson(),
-    'asc_section_b': ascSectionB.toJson()
+    'asc_section_b': ascSectionB.toJson(),
+    'asc_section_i': ascSectionI.toJson(),
   };
 
   ASCModel.fromJson(Map<String, dynamic> json)
@@ -42,6 +46,7 @@ class ASCModel {
         ascSectionA = AscSectionAModel.fromJson(json['asc_section_a'] ?? {}),
         ascSectionB = AscSectionBModel.fromJson(json['asc_section_b'] ?? {}),
         ascSectionG = AscSectionGModel.fromJson(json['asc_section_g'] ?? {}),
+        ascSectionI = AscSectionIModel.fromJson(json['asc_section_i'] ?? {}),
         sectionHModel = SectionHModel.fromJson(json['section_h'] ?? {});
 
 

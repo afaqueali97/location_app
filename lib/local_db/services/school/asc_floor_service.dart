@@ -12,6 +12,7 @@ import '../../rsu_database.dart';
 import 'asc_g_section_floor_service.dart';
 import 'asc_section_floor_service.dart';
 import 'asc_section_a_floor_service.dart';
+import 'asc_section_i_floor_service.dart';
 
 /// Created By: Bilawal Mehmood Created on 14-Aug-2025
 class ASCFloorService {
@@ -58,6 +59,13 @@ class ASCFloorService {
         if (sectionHEntity != null) {
           ascObject.sectionHModel = sectionHEntity;
           Log.debug('Loaded Section H for ASC ID ${ascEntity.id}', tag: 'inside ASCFloorService fetchAllASCList',);
+        }
+
+        // Load Section I
+        final sectionIEntity = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
+        if (sectionIEntity != null) {
+          ascObject.ascSectionI = sectionIEntity;
+          Log.debug('Loaded Section I for ASC ID ${ascEntity.id}', tag: 'inside ASCFloorService fetchAllASCList',);
         }
 
         loadedASCList.add(ascObject);
@@ -142,8 +150,6 @@ class ASCFloorService {
     if (ascModel.id == null) return;
     try {
       final database = await AppDBClient().initializeDB();
-
-      //TODO Create updated survey entity with all current IDs
       final ascEntity = ASCEntity(
         ascModel.id,
         ascModel.currentSectionId

@@ -1,3 +1,4 @@
+import 'package:rsu_mobile/models/data_enumerator_model.dart';
 import 'package:rsu_mobile/models/item_model.dart';
 import 'package:rsu_mobile/models/school_model.dart';
 import 'package:rsu_mobile/models/user_model.dart';
@@ -102,6 +103,25 @@ class DummyData {
   return school;
   }
 
+  DataEnumeratorModel getDataEnumeratorById({required String id}){
+    DataEnumeratorModel dataEnumeratorModel = [
+      DataEnumeratorModel.named(
+        id: "DE-10751117",
+        name: "Rashid Latif",
+        cnic: "43102-5481515-1",
+        phone: "0333-7336461",
+      ),
+      DataEnumeratorModel.named(
+        id: "DE-13812591",
+        name: "Osama Ashraf Khan Tester",
+        cnic: "42101-4214256-9",
+        phone: "0341-2346789",
+      ),
+
+    ].firstWhere((element) => element.id == id , orElse: ()=> DataEnumeratorModel());
+    return dataEnumeratorModel;
+  }
+
   static List<ItemModel> get getSemisCodes => [
     ItemModel('123456789', 'GBPS - MANZOOR BROHI'),
     ItemModel('987654321', 'GBPS - ALI BROHI'),
@@ -130,7 +150,7 @@ class DummyData {
 
 ///General Information GI section_________________________________________________________________________________________________________________________
 
-  static List<ItemModel> get getGenders => [
+  static List<ItemModel> get getSchoolGenders => [
     ItemModel("1", "Boys School"),
     ItemModel("2", "Girls School"),
     ItemModel("3", "Mixed/Co-education"),
@@ -149,6 +169,25 @@ class DummyData {
   static List<ItemModel> get getSchoolLocated => [
     ItemModel('1','Soft Area'),
     ItemModel('2','Hard Area'),
+  ];
+
+  /// Information of Data Provider IDP_________________________________________________________________________________________________________________________
+
+  static List<ItemModel> get getGenders => [
+    ItemModel("1", "Male"),
+    ItemModel("2", "Female"),
+  ];
+
+  static List<ItemModel> get getDesignations => [
+    ItemModel("1", "Principal /HM"),
+    ItemModel("2", "In-charge"),
+    ItemModel("3", "Teacher"),
+    ItemModel("4", "Other"),
+  ];
+
+  static List<ItemModel> get getDataEnumerators => [
+    ItemModel("DE-10751117", "Rashid Latif"),
+    ItemModel("DE-13812591", "Osama Ashraf Khan Tester")
   ];
 
 

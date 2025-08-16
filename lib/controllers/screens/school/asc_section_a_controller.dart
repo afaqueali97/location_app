@@ -61,7 +61,7 @@ class ASCSectionAController {
   final MultiSelectionCheckboxController locationMSC = MultiSelectionCheckboxController(title: 'Location', items: RxList(DummyData.getLocation), selectedItems: RxList(), maxSelection: 1);
   final MultiSelectionCheckboxController schoolLocatedMSC = MultiSelectionCheckboxController(title: 'School located in which area', items: RxList(DummyData.getSchoolLocated), selectedItems: RxList(), maxSelection: 1);
   final MultiSelectionCheckboxController levelMSC = MultiSelectionCheckboxController(title: 'Level', items: RxList(DummyData.getLevel), selectedItems: RxList(), maxSelection: 1);
-  final MultiSelectionCheckboxController genderMSC = MultiSelectionCheckboxController(title: 'Gender / Category', items: RxList(DummyData.getGenders), selectedItems: RxList(), maxSelection: 1);
+  final MultiSelectionCheckboxController genderMSC = MultiSelectionCheckboxController(title: 'Gender / Category', items: RxList(DummyData.getSchoolGenders), selectedItems: RxList(), maxSelection: 1);
   final MultiSelectionCheckboxController shiftMSC = MultiSelectionCheckboxController(title: 'Shift', items: RxList(DummyData.getShift), selectedItems: RxList(), maxSelection: 1, mandatory: false);
   final MultiSelectionCheckboxController isClusterHubSchoolMSC = MultiSelectionCheckboxController(title: 'Is This a Cluster Hub School?', items: RxList(DummyData.getYesNoChoices), selectedItems: RxList(), maxSelection: 1);
   final MultiSelectionCheckboxController isAdoptedSchoolMSC = MultiSelectionCheckboxController(title: 'Is this an adopted School?', items: RxList(DummyData.getYesNoChoices), selectedItems: RxList(), maxSelection: 1);
@@ -298,7 +298,7 @@ class ASCSectionAController {
     return isValid;
   }
 
-  void populateGeneralInfoData(AscSectionAModel ascSectionA) async{
+  void populateSectionAData(AscSectionAModel ascSectionA) async{
     generalInfoModel = ascSectionA;
     visitDateTFM.controller.text = ascSectionA.visitDate;
     yearTFM.controller.text = ascSectionA.year;

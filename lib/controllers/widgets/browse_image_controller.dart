@@ -19,7 +19,7 @@ class BrowseImageController {
 
   bool mandatory;
 
-  BrowseImageController({required this.title, this.mandatory=true, this.maxLength=1, this.minLength=1, this.hint});
+  BrowseImageController({required this.title, this.mandatory=true, this.maxLength=8, this.minLength=4, this.hint});
 
   bool validate(){
     if(mandatory && urls.isEmpty){

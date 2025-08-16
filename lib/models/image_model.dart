@@ -3,10 +3,12 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:path_provider/path_provider.dart';
 
+import '../local_db/entities/school/image_entity.dart';
+
 /// Created By: Amjad Jamali Created on 13-Aug-2025
 class ImageModel {
    String id='';
-   int? surveyId;
+   int? ascId;
    String filePath='';
    String name='';
    String createdAt='';
@@ -19,7 +21,7 @@ class ImageModel {
 
   ImageModel({
     required this.id,
-    this.surveyId,
+    this.ascId,
     required this.filePath,
     this.createdAt = '',
     this.name = '',
@@ -33,7 +35,7 @@ class ImageModel {
 
    ImageModel copyWith({
      String? id,
-     int? surveyId,
+     int? ascId,
      String? filePath,
      String? name,
      String? createdAt,
@@ -43,7 +45,7 @@ class ImageModel {
    }) {
      return ImageModel(
        id: id ?? this.id,
-       surveyId: surveyId ?? this.surveyId,
+       ascId: ascId ?? this.ascId,
        filePath: filePath ?? this.filePath,
        name: name ?? this.name,
        createdAt: createdAt ?? this.createdAt,
@@ -55,6 +57,7 @@ class ImageModel {
 
   ImageModel.fromJson(Map<String, dynamic> json):
     id = json['id']??'',
+    ascId = json['asc_id'] ?? -1,
     filePath = json['file_path'] ?? '',
     createdAt = json['created_at'] ??'',
     mediaType = json['media_type'] ?? '',
@@ -122,7 +125,7 @@ class ImageModel {
    String toFloor() {
      Map<String, dynamic> file = <String, dynamic>{
        'imageId': id,
-       'survey_id': surveyId,
+       'asc_id': ascId,
        'path': filePath,
        'imageData': imageData,
        'createdBy': createdBy,
@@ -141,7 +144,7 @@ class ImageModel {
    ImageModel.fromFloor(String image) {
      Map<String, dynamic> data = jsonDecode(image);
      id= data['imageId'] ??'';
-     surveyId= data['survey_id']??-1;
+     ascId= data['asc_id']??-1;
      filePath= data['path'] ?? '';
      imageData= data['imageData'] ??'';
      createdBy= data['createdBy'] ??'';
@@ -149,6 +152,33 @@ class ImageModel {
      mediaType= data['mediaType'] ??"";
      createdAt= data['createdAt'] ??'';
 
+   }
+
+   // Convert from an entity to a model
+   ImageModel.fromEntity(ImageEntity entity)  {
+     id= entity.imageId;
+     ascId = entity.surveyId;
+     filePath=  entity.path;
+     imageData= entity.imageData;
+     createdBy=entity.createdBy;
+     name= entity.name;
+     mediaType= entity.mediaType;
+     createdAt= entity.createdAt;
+
+   }
+
+
+   ImageEntity toEntity() {
+     return ImageEntity(
+       imageId: id,
+       surveyId: ascId,
+       path: filePath,
+       imageData: imageData,
+       createdBy: createdBy,
+       name: name,
+       mediaType: mediaType,
+       createdAt: createdAt,
+     );
    }
 
   @override

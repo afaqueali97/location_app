@@ -12,12 +12,16 @@ import 'package:sqflite/sqflite.dart' as sqflite;
 import 'dao/school/asc_section_g_dao.dart';
 import 'dao/school/asc_section_h_dao.dart';
 import 'dao/school/asc_section_b_dao.dart';
+import 'dao/school/asc_section_i_dao.dart';
+import 'dao/school/image_dao.dart';
 import 'entities/metadata/metadata_entity.dart';
 import 'entities/school/asc_section_b_entity.dart';
 import 'entities/school/asc_entity.dart';
 import 'entities/school/asc_section_g_entity.dart';
 import 'entities/school/asc_section_h_entity.dart';
 import 'entities/school/asc_section_a_entity.dart';
+import 'entities/school/asc_section_i_entity.dart';
+import 'entities/school/image_entity.dart';
 
 part 'rsu_database.g.dart'; // the generated code will be there
 
@@ -26,8 +30,10 @@ part 'rsu_database.g.dart'; // the generated code will be there
   ASCEntity,
   AscSectionAEntity,
   AscSectionBEntity,
+  AscSectionIEntity,
   MetadataEntity,
   AscSectionGEntity,
+  ImageEntity,
   SectionHEntity
 ])
 abstract class RSUDatabase extends FloorDatabase {
@@ -35,7 +41,9 @@ abstract class RSUDatabase extends FloorDatabase {
   ASCDao get ascDao;
   ASCSectionADao get ascSectionADao;
   AscSectionBDao get ascSectionBDao;
+  AscSectionIDao get ascSectionIDao;
   MetadataDao get metadataDao;
   AscSectionGDao get ascSectionGDao;
+  ImageDao get imageDao;
   SectionHDao get sectionHDao;
 }

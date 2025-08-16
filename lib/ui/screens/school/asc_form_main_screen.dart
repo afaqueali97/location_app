@@ -13,6 +13,7 @@ import '../../widgets/general_button.dart';
 import 'asc_section_b.dart';
 import 'asc_section_g.dart';
 import 'asc_section_h.dart';
+import 'asc_section_i.dart';
 
 /// Created By: Bilawal Created on 14-Aug-2025
 class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
@@ -130,6 +131,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
       case 3: return AscSectionD(controller: controller.ascSectionDController);
       case 4: return AscSectionE(controller: controller.ascSectionEController);
       case 7: return AscSectionH(controller: controller.ascSectionHController);
+      case 8: return AscSectionI(controller: controller.ascSectionIController);
       default:
         return Text('ASC${controller.sections[controller.currentSection.value].id}Section is Not Created');
     }
