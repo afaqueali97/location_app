@@ -3,7 +3,7 @@ import 'package:floor/floor.dart';
 import 'asc_entity.dart';
 
 @Entity(
-    tableName: 'GIEntity',
+    tableName: 'asc_section_a_entity',
     foreignKeys: [
       ForeignKey(
         childColumns: ['asc_id'],
@@ -14,7 +14,7 @@ import 'asc_entity.dart';
     ],
     indices: [Index(value: ['asc_id'], unique: true)]
 )
-class GIEntity {
+class AscSectionAEntity {
   @PrimaryKey(autoGenerate: true)
   final int? id;
 
@@ -23,7 +23,8 @@ class GIEntity {
 
   final String visitDate;
   final String year;
-  final String coordinates;
+  final String longitude;
+  final String latitude; // This field is not used in the model
   final String semisCode;
   final String clusterCode;
   final String schoolNamePrefix; // This field is not used in the model
@@ -54,13 +55,26 @@ class GIEntity {
   final String adjacentSchools;
   final String noOfSEFSchool;
   final String noOfPrivateSchool;
+  final String schoolDuration;
+  final String majorReason;
+  final String semisMainCode;
+  final String noOfMergeSchool;
+  final String whoIsAdopted;
+  final String adoptedName;
+  final String adoptedPhone;
+  final String adoptedDate;
+  final String nameOfCHT;
+  final String chtGazzetedOfficer;
+  final String noOfFeederSchool;
 
-  GIEntity({
+
+  AscSectionAEntity({
     this.id,
     this.ascId,
     required this.visitDate,
     required this.year,
-    required this.coordinates,
+    required this.longitude,
+    required this.latitude,
     required this.semisCode,
     required this.clusterCode,
     required this.schoolNamePrefix ,
@@ -91,6 +105,18 @@ class GIEntity {
     required this.adjacentSchools,
     required this.noOfSEFSchool,
     required this.noOfPrivateSchool,
+    required this.schoolDuration,
+    required this.majorReason,
+    required this.semisMainCode,
+    required this.noOfMergeSchool,
+    required this.whoIsAdopted,
+    required this.adoptedName,
+    required this.adoptedPhone,
+    required this.adoptedDate,
+    required this.nameOfCHT,
+    required this.chtGazzetedOfficer,
+    required this.noOfFeederSchool,
+
   });
 
 }

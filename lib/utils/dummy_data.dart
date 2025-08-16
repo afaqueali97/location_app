@@ -176,6 +176,31 @@ class DummyData {
     ItemModel("2", "Closed"),
   ];
 
+  static List<ItemModel> get getDurationClose => [
+    ItemModel("1", "Less then 1 year"),
+    ItemModel("2", "Less then 2 years"),
+    ItemModel("3", "Less then 3 years"),
+    ItemModel("4", "4 years or more"),
+    ItemModel("5", "Since 5 years"),
+    ItemModel("6", "more than 5 years"),
+  ];
+
+  static List<ItemModel> get getMajorReasonClose => [
+    ItemModel("1", "None-availability of Teacher"),
+    ItemModel("2", "No Enrollment"),
+    ItemModel("3", "School does not exist"),
+    ItemModel("4", "Due to litigation"),
+    ItemModel("5", "Due to Law-and-order situation of area"),
+    ItemModel("6", "No population in the area"),
+    ItemModel("7", "Other"),
+  ];
+
+  static List<ItemModel> get getSchoolAdopter => [
+    ItemModel("1", "Under Education Management Organization (EMO)"),
+    ItemModel("2", "Sindh Education Foundation (SEF)"),
+    ItemModel("5", "Other"),
+  ];
+
   /// Infrastructure section IS_________________________________________________________________________________________________________________________
 
   static List<ItemModel> get getBuildingOwnership => [

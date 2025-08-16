@@ -1,13 +1,15 @@
 import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
+import 'package:rsu_mobile/local_db/services/school/asc_section_b_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
 import '../../../models/asc_form/asc_section_h_model.dart';
+import '../../../models/asc_form/asc_section_b_model.dart';
 import '../../../utils/log.dart';
 import '../../app_db_client.dart';
 import '../../rsu_database.dart';
 import 'asc_section_floor_service.dart';
-import 'gi_floor_service.dart';
+import 'asc_section_a_floor_service.dart';
 
 /// Created By: Bilawal Mehmood Created on 14-Aug-2025
 class ASCFloorService {
@@ -31,10 +33,14 @@ class ASCFloorService {
 
         //TODO: Load other related entities if needed
         // Load General Information (GI)
-        final giEntity = await GIFloorService().getGIByASCId(ascId: ascEntity.id!);
+        final giEntity = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
         if (giEntity != null) {
           ascObject.ascSectionA = giEntity;
-          Log.debug(ascObject.ascSectionA.semisCode, tag: 'inside ASCFloorService fetchAllASCList');
+        }
+        // Add the ASCModel to the list
+        final ascSectionBEntity = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
+        if (ascSectionBEntity != null) {
+          ascObject.ascSectionB = ascSectionBEntity;
         }
 
         // Load Section H
@@ -85,13 +91,15 @@ class ASCFloorService {
     }
 
     //TODO Load all related entities
-    final gi = await GIFloorService().getGIByASCId(ascId: ascEntity.id!);
+    final gi = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
+    final ascSectionB = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
     final sh = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
 
     ASCModel ascModel = ASCModel()
       ..id = ascId
       ..currentSectionId = ascEntity.currentSectionId
       ..ascSectionA = gi ?? AscSectionAModel()
+      ..ascSectionB = ascSectionB ?? AscSectionBModel()
       ..sectionHModel = sh ?? SectionHModel();
 
     Log.debug('On Submit: ${ascModel.toJson()}', tag: 'FLOOR');

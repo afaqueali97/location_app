@@ -76,7 +76,7 @@ class _$RSUDatabase extends RSUDatabase {
 
   ASCDao? _ascDaoInstance;
 
-  GIDao? _giDaoInstance;
+  ASCSectionADao? _ascSectionADaoInstance;
 
   AscSectionBDao? _ascSectionBDaoInstance;
 
@@ -110,7 +110,7 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `ASCEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `currentSectionId` INTEGER NOT NULL)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `GIEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `visitDate` TEXT NOT NULL, `year` TEXT NOT NULL, `coordinates` TEXT NOT NULL, `semisCode` TEXT NOT NULL, `clusterCode` TEXT NOT NULL, `schoolNamePrefix` TEXT NOT NULL, `yearOfEstablishment` TEXT NOT NULL, `phone` TEXT NOT NULL, `presentAddress` TEXT NOT NULL, `district` TEXT NOT NULL, `taluka` TEXT NOT NULL, `uc` TEXT NOT NULL, `region` TEXT NOT NULL, `village` TEXT NOT NULL, `deh` TEXT NOT NULL, `tappa` TEXT NOT NULL, `nationalAssembly` TEXT NOT NULL, `provincialAssembly` TEXT NOT NULL, `visibleLocation` TEXT NOT NULL, `location` TEXT NOT NULL, `schoolLocation` TEXT NOT NULL, `level` TEXT NOT NULL, `gender` TEXT NOT NULL, `shift` TEXT NOT NULL, `schoolAdministration` TEXT NOT NULL, `schoolDetail` TEXT NOT NULL, `isBranchSchool` TEXT NOT NULL, `isCampusSchool` TEXT NOT NULL, `isAdoptedSchool` TEXT NOT NULL, `isClusterHubSchool` TEXT NOT NULL, `adjacentSchools` TEXT NOT NULL, `noOfSEFSchool` TEXT NOT NULL, `noOfPrivateSchool` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+            'CREATE TABLE IF NOT EXISTS `asc_section_a_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `visitDate` TEXT NOT NULL, `year` TEXT NOT NULL, `longitude` TEXT NOT NULL, `latitude` TEXT NOT NULL, `semisCode` TEXT NOT NULL, `clusterCode` TEXT NOT NULL, `schoolNamePrefix` TEXT NOT NULL, `yearOfEstablishment` TEXT NOT NULL, `phone` TEXT NOT NULL, `presentAddress` TEXT NOT NULL, `district` TEXT NOT NULL, `taluka` TEXT NOT NULL, `uc` TEXT NOT NULL, `region` TEXT NOT NULL, `village` TEXT NOT NULL, `deh` TEXT NOT NULL, `tappa` TEXT NOT NULL, `nationalAssembly` TEXT NOT NULL, `provincialAssembly` TEXT NOT NULL, `visibleLocation` TEXT NOT NULL, `location` TEXT NOT NULL, `schoolLocation` TEXT NOT NULL, `level` TEXT NOT NULL, `gender` TEXT NOT NULL, `shift` TEXT NOT NULL, `schoolAdministration` TEXT NOT NULL, `schoolDetail` TEXT NOT NULL, `isBranchSchool` TEXT NOT NULL, `isCampusSchool` TEXT NOT NULL, `isAdoptedSchool` TEXT NOT NULL, `isClusterHubSchool` TEXT NOT NULL, `adjacentSchools` TEXT NOT NULL, `noOfSEFSchool` TEXT NOT NULL, `noOfPrivateSchool` TEXT NOT NULL, `schoolDuration` TEXT NOT NULL, `majorReason` TEXT NOT NULL, `semisMainCode` TEXT NOT NULL, `noOfMergeSchool` TEXT NOT NULL, `whoIsAdopted` TEXT NOT NULL, `adoptedName` TEXT NOT NULL, `adoptedPhone` TEXT NOT NULL, `adoptedDate` TEXT NOT NULL, `nameOfCHT` TEXT NOT NULL, `chtGazzetedOfficer` TEXT NOT NULL, `noOfFeederSchool` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `asc_section_b_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `totalArea` TEXT NOT NULL, `totalRooms` TEXT NOT NULL, `totalClassRooms` TEXT NOT NULL, `primary` TEXT NOT NULL, `postPrimary` TEXT NOT NULL, `sharedBuildingSemisId` TEXT NOT NULL, `buildingAvailability` TEXT NOT NULL, `buildingOwnership` TEXT NOT NULL, `isSchoolSecurityType` TEXT NOT NULL, `typeOfBuilding` TEXT NOT NULL, `buildingCondition` TEXT NOT NULL, `isSchoolMainGate` TEXT NOT NULL, `ifHasSecurity` TEXT NOT NULL, `hasRoomFacilities` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
@@ -118,7 +118,7 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `SectionHEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `governmentMaleTeachers` TEXT NOT NULL, `governmentFemaleTeachers` TEXT NOT NULL, `nonGovernmentMaleTeachers` TEXT NOT NULL, `nonGovernmentFemaleTeachers` TEXT NOT NULL, `totalTeachers` TEXT NOT NULL, `nonTeachingMaleStaff` TEXT NOT NULL, `nonTeachingFemaleStaff` TEXT NOT NULL, `totalNonTeachingStaff` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
-            'CREATE UNIQUE INDEX `index_GIEntity_asc_id` ON `GIEntity` (`asc_id`)');
+            'CREATE UNIQUE INDEX `index_asc_section_a_entity_asc_id` ON `asc_section_a_entity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
         await database.execute(
@@ -141,8 +141,9 @@ class _$RSUDatabase extends RSUDatabase {
   }
 
   @override
-  GIDao get giDao {
-    return _giDaoInstance ??= _$GIDao(database, changeListener);
+  ASCSectionADao get ascSectionADao {
+    return _ascSectionADaoInstance ??=
+        _$ASCSectionADao(database, changeListener);
   }
 
   @override
@@ -287,20 +288,21 @@ class _$ASCDao extends ASCDao {
   }
 }
 
-class _$GIDao extends GIDao {
-  _$GIDao(
+class _$ASCSectionADao extends ASCSectionADao {
+  _$ASCSectionADao(
     this.database,
     this.changeListener,
   )   : _queryAdapter = QueryAdapter(database),
-        _gIEntityInsertionAdapter = InsertionAdapter(
+        _ascSectionAEntityInsertionAdapter = InsertionAdapter(
             database,
-            'GIEntity',
-            (GIEntity item) => <String, Object?>{
+            'asc_section_a_entity',
+            (AscSectionAEntity item) => <String, Object?>{
                   'id': item.id,
                   'asc_id': item.ascId,
                   'visitDate': item.visitDate,
                   'year': item.year,
-                  'coordinates': item.coordinates,
+                  'longitude': item.longitude,
+                  'latitude': item.latitude,
                   'semisCode': item.semisCode,
                   'clusterCode': item.clusterCode,
                   'schoolNamePrefix': item.schoolNamePrefix,
@@ -330,18 +332,30 @@ class _$GIDao extends GIDao {
                   'isClusterHubSchool': item.isClusterHubSchool,
                   'adjacentSchools': item.adjacentSchools,
                   'noOfSEFSchool': item.noOfSEFSchool,
-                  'noOfPrivateSchool': item.noOfPrivateSchool
+                  'noOfPrivateSchool': item.noOfPrivateSchool,
+                  'schoolDuration': item.schoolDuration,
+                  'majorReason': item.majorReason,
+                  'semisMainCode': item.semisMainCode,
+                  'noOfMergeSchool': item.noOfMergeSchool,
+                  'whoIsAdopted': item.whoIsAdopted,
+                  'adoptedName': item.adoptedName,
+                  'adoptedPhone': item.adoptedPhone,
+                  'adoptedDate': item.adoptedDate,
+                  'nameOfCHT': item.nameOfCHT,
+                  'chtGazzetedOfficer': item.chtGazzetedOfficer,
+                  'noOfFeederSchool': item.noOfFeederSchool
                 }),
-        _gIEntityUpdateAdapter = UpdateAdapter(
+        _ascSectionAEntityUpdateAdapter = UpdateAdapter(
             database,
-            'GIEntity',
+            'asc_section_a_entity',
             ['id'],
-            (GIEntity item) => <String, Object?>{
+            (AscSectionAEntity item) => <String, Object?>{
                   'id': item.id,
                   'asc_id': item.ascId,
                   'visitDate': item.visitDate,
                   'year': item.year,
-                  'coordinates': item.coordinates,
+                  'longitude': item.longitude,
+                  'latitude': item.latitude,
                   'semisCode': item.semisCode,
                   'clusterCode': item.clusterCode,
                   'schoolNamePrefix': item.schoolNamePrefix,
@@ -371,18 +385,30 @@ class _$GIDao extends GIDao {
                   'isClusterHubSchool': item.isClusterHubSchool,
                   'adjacentSchools': item.adjacentSchools,
                   'noOfSEFSchool': item.noOfSEFSchool,
-                  'noOfPrivateSchool': item.noOfPrivateSchool
+                  'noOfPrivateSchool': item.noOfPrivateSchool,
+                  'schoolDuration': item.schoolDuration,
+                  'majorReason': item.majorReason,
+                  'semisMainCode': item.semisMainCode,
+                  'noOfMergeSchool': item.noOfMergeSchool,
+                  'whoIsAdopted': item.whoIsAdopted,
+                  'adoptedName': item.adoptedName,
+                  'adoptedPhone': item.adoptedPhone,
+                  'adoptedDate': item.adoptedDate,
+                  'nameOfCHT': item.nameOfCHT,
+                  'chtGazzetedOfficer': item.chtGazzetedOfficer,
+                  'noOfFeederSchool': item.noOfFeederSchool
                 }),
-        _gIEntityDeletionAdapter = DeletionAdapter(
+        _ascSectionAEntityDeletionAdapter = DeletionAdapter(
             database,
-            'GIEntity',
+            'asc_section_a_entity',
             ['id'],
-            (GIEntity item) => <String, Object?>{
+            (AscSectionAEntity item) => <String, Object?>{
                   'id': item.id,
                   'asc_id': item.ascId,
                   'visitDate': item.visitDate,
                   'year': item.year,
-                  'coordinates': item.coordinates,
+                  'longitude': item.longitude,
+                  'latitude': item.latitude,
                   'semisCode': item.semisCode,
                   'clusterCode': item.clusterCode,
                   'schoolNamePrefix': item.schoolNamePrefix,
@@ -412,7 +438,18 @@ class _$GIDao extends GIDao {
                   'isClusterHubSchool': item.isClusterHubSchool,
                   'adjacentSchools': item.adjacentSchools,
                   'noOfSEFSchool': item.noOfSEFSchool,
-                  'noOfPrivateSchool': item.noOfPrivateSchool
+                  'noOfPrivateSchool': item.noOfPrivateSchool,
+                  'schoolDuration': item.schoolDuration,
+                  'majorReason': item.majorReason,
+                  'semisMainCode': item.semisMainCode,
+                  'noOfMergeSchool': item.noOfMergeSchool,
+                  'whoIsAdopted': item.whoIsAdopted,
+                  'adoptedName': item.adoptedName,
+                  'adoptedPhone': item.adoptedPhone,
+                  'adoptedDate': item.adoptedDate,
+                  'nameOfCHT': item.nameOfCHT,
+                  'chtGazzetedOfficer': item.chtGazzetedOfficer,
+                  'noOfFeederSchool': item.noOfFeederSchool
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -421,21 +458,22 @@ class _$GIDao extends GIDao {
 
   final QueryAdapter _queryAdapter;
 
-  final InsertionAdapter<GIEntity> _gIEntityInsertionAdapter;
+  final InsertionAdapter<AscSectionAEntity> _ascSectionAEntityInsertionAdapter;
 
-  final UpdateAdapter<GIEntity> _gIEntityUpdateAdapter;
+  final UpdateAdapter<AscSectionAEntity> _ascSectionAEntityUpdateAdapter;
 
-  final DeletionAdapter<GIEntity> _gIEntityDeletionAdapter;
+  final DeletionAdapter<AscSectionAEntity> _ascSectionAEntityDeletionAdapter;
 
   @override
-  Future<List<GIEntity>> findAllGIList() async {
-    return _queryAdapter.queryList('SELECT * FROM GIEntity',
-        mapper: (Map<String, Object?> row) => GIEntity(
+  Future<List<AscSectionAEntity>> findAllASCSectionAList() async {
+    return _queryAdapter.queryList('SELECT * FROM asc_section_a_entity',
+        mapper: (Map<String, Object?> row) => AscSectionAEntity(
             id: row['id'] as int?,
             ascId: row['asc_id'] as int?,
             visitDate: row['visitDate'] as String,
             year: row['year'] as String,
-            coordinates: row['coordinates'] as String,
+            longitude: row['longitude'] as String,
+            latitude: row['latitude'] as String,
             semisCode: row['semisCode'] as String,
             clusterCode: row['clusterCode'] as String,
             schoolNamePrefix: row['schoolNamePrefix'] as String,
@@ -465,18 +503,31 @@ class _$GIDao extends GIDao {
             isClusterHubSchool: row['isClusterHubSchool'] as String,
             adjacentSchools: row['adjacentSchools'] as String,
             noOfSEFSchool: row['noOfSEFSchool'] as String,
-            noOfPrivateSchool: row['noOfPrivateSchool'] as String));
+            noOfPrivateSchool: row['noOfPrivateSchool'] as String,
+            schoolDuration: row['schoolDuration'] as String,
+            majorReason: row['majorReason'] as String,
+            semisMainCode: row['semisMainCode'] as String,
+            noOfMergeSchool: row['noOfMergeSchool'] as String,
+            whoIsAdopted: row['whoIsAdopted'] as String,
+            adoptedName: row['adoptedName'] as String,
+            adoptedPhone: row['adoptedPhone'] as String,
+            adoptedDate: row['adoptedDate'] as String,
+            nameOfCHT: row['nameOfCHT'] as String,
+            chtGazzetedOfficer: row['chtGazzetedOfficer'] as String,
+            noOfFeederSchool: row['noOfFeederSchool'] as String));
   }
 
   @override
-  Future<GIEntity?> findGIById(int id) async {
-    return _queryAdapter.query('SELECT * FROM GIEntity WHERE id = ?1',
-        mapper: (Map<String, Object?> row) => GIEntity(
+  Future<AscSectionAEntity?> findASCSectionAById(int id) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_a_entity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionAEntity(
             id: row['id'] as int?,
             ascId: row['asc_id'] as int?,
             visitDate: row['visitDate'] as String,
             year: row['year'] as String,
-            coordinates: row['coordinates'] as String,
+            longitude: row['longitude'] as String,
+            latitude: row['latitude'] as String,
             semisCode: row['semisCode'] as String,
             clusterCode: row['clusterCode'] as String,
             schoolNamePrefix: row['schoolNamePrefix'] as String,
@@ -506,19 +557,32 @@ class _$GIDao extends GIDao {
             isClusterHubSchool: row['isClusterHubSchool'] as String,
             adjacentSchools: row['adjacentSchools'] as String,
             noOfSEFSchool: row['noOfSEFSchool'] as String,
-            noOfPrivateSchool: row['noOfPrivateSchool'] as String),
+            noOfPrivateSchool: row['noOfPrivateSchool'] as String,
+            schoolDuration: row['schoolDuration'] as String,
+            majorReason: row['majorReason'] as String,
+            semisMainCode: row['semisMainCode'] as String,
+            noOfMergeSchool: row['noOfMergeSchool'] as String,
+            whoIsAdopted: row['whoIsAdopted'] as String,
+            adoptedName: row['adoptedName'] as String,
+            adoptedPhone: row['adoptedPhone'] as String,
+            adoptedDate: row['adoptedDate'] as String,
+            nameOfCHT: row['nameOfCHT'] as String,
+            chtGazzetedOfficer: row['chtGazzetedOfficer'] as String,
+            noOfFeederSchool: row['noOfFeederSchool'] as String),
         arguments: [id]);
   }
 
   @override
-  Future<GIEntity?> findGIByASCId(int ascId) async {
-    return _queryAdapter.query('SELECT * FROM GIEntity WHERE asc_id = ?1',
-        mapper: (Map<String, Object?> row) => GIEntity(
+  Future<AscSectionAEntity?> findASCSectionAByASCId(int ascId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_a_entity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionAEntity(
             id: row['id'] as int?,
             ascId: row['asc_id'] as int?,
             visitDate: row['visitDate'] as String,
             year: row['year'] as String,
-            coordinates: row['coordinates'] as String,
+            longitude: row['longitude'] as String,
+            latitude: row['latitude'] as String,
             semisCode: row['semisCode'] as String,
             clusterCode: row['clusterCode'] as String,
             schoolNamePrefix: row['schoolNamePrefix'] as String,
@@ -548,30 +612,43 @@ class _$GIDao extends GIDao {
             isClusterHubSchool: row['isClusterHubSchool'] as String,
             adjacentSchools: row['adjacentSchools'] as String,
             noOfSEFSchool: row['noOfSEFSchool'] as String,
-            noOfPrivateSchool: row['noOfPrivateSchool'] as String),
+            noOfPrivateSchool: row['noOfPrivateSchool'] as String,
+            schoolDuration: row['schoolDuration'] as String,
+            majorReason: row['majorReason'] as String,
+            semisMainCode: row['semisMainCode'] as String,
+            noOfMergeSchool: row['noOfMergeSchool'] as String,
+            whoIsAdopted: row['whoIsAdopted'] as String,
+            adoptedName: row['adoptedName'] as String,
+            adoptedPhone: row['adoptedPhone'] as String,
+            adoptedDate: row['adoptedDate'] as String,
+            nameOfCHT: row['nameOfCHT'] as String,
+            chtGazzetedOfficer: row['chtGazzetedOfficer'] as String,
+            noOfFeederSchool: row['noOfFeederSchool'] as String),
         arguments: [ascId]);
   }
 
   @override
-  Future<void> deleteGIById(int id) async {
-    await _queryAdapter
-        .queryNoReturn('DELETE FROM GIEntity WHERE id = ?1', arguments: [id]);
+  Future<void> deleteASCSectionAById(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM asc_section_a_entity WHERE id = ?1',
+        arguments: [id]);
   }
 
   @override
-  Future<int> insertGI(GIEntity gi) {
-    return _gIEntityInsertionAdapter.insertAndReturnId(
-        gi, OnConflictStrategy.abort);
+  Future<int> insertASCSectionA(AscSectionAEntity aSCSectionA) {
+    return _ascSectionAEntityInsertionAdapter.insertAndReturnId(
+        aSCSectionA, OnConflictStrategy.replace);
   }
 
   @override
-  Future<void> updateGI(GIEntity gi) async {
-    await _gIEntityUpdateAdapter.update(gi, OnConflictStrategy.abort);
+  Future<void> updateASCSectionA(AscSectionAEntity aSCSectionA) async {
+    await _ascSectionAEntityUpdateAdapter.update(
+        aSCSectionA, OnConflictStrategy.replace);
   }
 
   @override
-  Future<void> deleteGI(GIEntity gi) async {
-    await _gIEntityDeletionAdapter.delete(gi);
+  Future<void> deleteASCSectionA(AscSectionAEntity aSCSectionA) async {
+    await _ascSectionAEntityDeletionAdapter.delete(aSCSectionA);
   }
 }
 
@@ -736,19 +813,20 @@ class _$AscSectionBDao extends AscSectionBDao {
   }
 
   @override
-  Future<int> insertAscSectionB(AscSectionBEntity gi) {
+  Future<int> insertAscSectionB(AscSectionBEntity ascSectionB) {
     return _ascSectionBEntityInsertionAdapter.insertAndReturnId(
-        gi, OnConflictStrategy.abort);
+        ascSectionB, OnConflictStrategy.replace);
   }
 
   @override
-  Future<void> updateAscSectionB(AscSectionBEntity gi) async {
-    await _ascSectionBEntityUpdateAdapter.update(gi, OnConflictStrategy.abort);
+  Future<void> updateAscSectionB(AscSectionBEntity ascSectionB) async {
+    await _ascSectionBEntityUpdateAdapter.update(
+        ascSectionB, OnConflictStrategy.replace);
   }
 
   @override
-  Future<void> deleteAscSectionB(AscSectionBEntity gi) async {
-    await _ascSectionBEntityDeletionAdapter.delete(gi);
+  Future<void> deleteAscSectionB(AscSectionBEntity ascSectionB) async {
+    await _ascSectionBEntityDeletionAdapter.delete(ascSectionB);
   }
 }
 

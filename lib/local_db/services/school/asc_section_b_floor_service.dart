@@ -1,5 +1,6 @@
 import '../../../models/asc_form/asc_section_b_model.dart';
 import '../../../models/asc_model.dart';
+import '../../../utils/log.dart';
 import '../../app_db_client.dart';
 import '../../entities/school/asc_section_b_entity.dart';
 import '../../rsu_database.dart';
@@ -18,9 +19,11 @@ class AscSectionBFloorService {
 
     final RSUDatabase database = await AppDBClient().initializeDB();
     if(ascSectionB.id!=null){
+      Log.debug('SUpdating AscSectionB: ${ascSectionB.toJson()}', tag: "ASC_SECTION_B_SERVICE");
       await database.ascSectionBDao.updateAscSectionB(ascSectionB.toEntity());
       return ascSectionB.id!;
     }
+    Log.debug('Saving AscSectionB: ${ascSectionB.toJson()}', tag: "ASC_SECTION_B_SERVICE");
     return await database.ascSectionBDao.insertAscSectionB(ascSectionB.toEntity());
   }
 

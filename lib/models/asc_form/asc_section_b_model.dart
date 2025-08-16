@@ -41,7 +41,7 @@ class AscSectionBModel{
 
   bool get isEmpty =>
       totalArea.isEmpty &&
-          totalRooms.isEmpty &&
+          // totalRooms.isEmpty &&
           totalClassRooms.isEmpty &&
           primary.isEmpty &&
           postPrimary.isEmpty &&
@@ -120,7 +120,6 @@ class AscSectionBModel{
 
   AscSectionBEntity toEntity() {
     return AscSectionBEntity(
-      id: id,
       ascId: ascId,
       totalArea: totalArea,
       totalRooms: totalRooms,

@@ -8,17 +8,15 @@ class CustomSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      decoration: BoxDecoration(
-        color: kLightGreyColor,
-        borderRadius: BorderRadius.circular(8),
-      ),
+      margin: const EdgeInsets.only(top: 16, bottom: 8),
+      alignment: Alignment.centerLeft,
       child: Text(
         title,
+        textAlign: TextAlign.left,
         style: TextStyle(
-          fontSize: 18,
+          fontSize: 14,
           fontWeight: FontWeight.w600,
-          color: kBlack45Color,
+          color: kBlackColor,
         ),
       ),
     );

@@ -12,14 +12,14 @@ abstract class AscSectionBDao {
   @Query('SELECT * FROM asc_section_b_entity WHERE asc_id = :ascId')
   Future<AscSectionBEntity?> findAscSectionBByASCId(int ascId);
 
-  @insert
-  Future<int> insertAscSectionB(AscSectionBEntity gi);
+  @Insert(onConflict: OnConflictStrategy.replace)
+  Future<int> insertAscSectionB(AscSectionBEntity ascSectionB);
 
-  @update
-  Future<void> updateAscSectionB(AscSectionBEntity gi);
+  @Update(onConflict: OnConflictStrategy.replace)
+  Future<void> updateAscSectionB(AscSectionBEntity ascSectionB);
 
   @delete
-  Future<void> deleteAscSectionB(AscSectionBEntity gi);
+  Future<void> deleteAscSectionB(AscSectionBEntity ascSectionB);
 
   @Query('DELETE FROM asc_section_b_entity WHERE id = :id')
   Future<void> deleteAscSectionBById(int id);

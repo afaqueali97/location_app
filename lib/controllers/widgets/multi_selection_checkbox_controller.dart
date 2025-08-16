@@ -86,7 +86,8 @@ class MultiSelectionCheckboxController {
 
   ItemModel get selectedItem => selectedItems.isNotEmpty && maxSelection == 1 ? selectedItems.first : ItemModel.empty();
 
-  bool get isOtherSpecifySelected => selectedItems.any((item) => item.title == "Others");
+  bool get isOtherSpecifySelected => selectedItems.any((item) => item.title == "Other");
+  bool get isYesSelected => selectedItems.any((item) => item.title.toLowerCase() == "yes");
 
   // String get getOtherSpecifiedText => otherTFController.text;
 

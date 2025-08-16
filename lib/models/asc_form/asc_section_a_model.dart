@@ -5,7 +5,8 @@ class AscSectionAModel {
   int? ascId;
   String visitDate = '';
   String year = '';
-  String coordinates = '';
+  String longitude = '';
+  String latitude = '';
   String semisCode = '';
   String clusterCode = '';
   String schoolNamePrefix = '';
@@ -29,10 +30,21 @@ class AscSectionAModel {
   String shift = '';
   String schoolAdministration = '';
   String schoolDetail = '';
+  String schoolDuration = '';
+  String majorReason = '';
   String isBranchSchool = '';
+  String semisMainCode = '';
   String isCampusSchool = '';
+  String noOfMergeSchool = '';
   String isAdoptedSchool = '';
+  String whoIsAdopted = '';
+  String adoptedName = '';
+  String adoptedPhone = '';
+  String adoptedDate = '';
   String isClusterHubSchool = '';
+  String noOfFeederSchool = '';
+  String nameOfCHT = '';
+  String chtGazzetedOfficer = '';
   List<String> adjacentSchools = [];
   String noOfSEFSchool = '';
   String noOfPrivateSchool = '';
@@ -44,7 +56,8 @@ class AscSectionAModel {
     this.ascId,
     this.visitDate = '',
     this.year = '',
-    this.coordinates = '',
+    this.longitude = '',
+    this.latitude = '',
     this.semisCode = '',
     this.clusterCode = '',
     this.schoolNamePrefix = '',
@@ -75,42 +88,53 @@ class AscSectionAModel {
     this.adjacentSchools = const [],
     this.noOfSEFSchool = '',
     this.noOfPrivateSchool = '',
+    this.schoolDuration = '',
+    this.majorReason = '',
+    this.semisMainCode = '',
+    this.noOfMergeSchool = '',
+    this.whoIsAdopted = '',
+    this.adoptedName = '',
+    this.adoptedPhone = '',
+    this.adoptedDate = '',
+    this.nameOfCHT = '',
+    this.chtGazzetedOfficer = '',
+    this.noOfFeederSchool = '',
   });
 
   bool get isEmpty =>
       visitDate.isEmpty &&
           // year.isEmpty &&
-          coordinates.isEmpty &&
           semisCode.isEmpty &&
-          clusterCode.isEmpty &&
+          // clusterCode.isEmpty &&
           // schoolNamePrefix.isEmpty &&
-          yearOfEstablishment.isEmpty &&
+          // yearOfEstablishment.isEmpty &&
           phone.isEmpty &&
           presentAddress.isEmpty &&
           // district.isEmpty &&
           // taluka.isEmpty &&
           // uc.isEmpty &&
           // region.isEmpty &&
-          village.isEmpty &&
-          deh.isEmpty &&
-          tappa.isEmpty &&
-          nationalAssembly.isEmpty &&
-          provincialAssembly.isEmpty &&
+          // village.isEmpty &&
+          // deh.isEmpty &&
+          // tappa.isEmpty &&
+          // nationalAssembly.isEmpty &&
+          // provincialAssembly.isEmpty &&
           visibleLocation.isEmpty &&
           location.isEmpty &&
           schoolLocation.isEmpty &&
           // level.isEmpty &&
           gender.isEmpty &&
-          shift.isEmpty &&
+          // shift.isEmpty &&
           schoolAdministration.isEmpty &&
           schoolDetail.isEmpty &&
           isBranchSchool.isEmpty &&
           isCampusSchool.isEmpty &&
           isAdoptedSchool.isEmpty &&
           isClusterHubSchool.isEmpty &&
-          adjacentSchools.isEmpty &&
-          noOfSEFSchool.isEmpty &&
-          noOfPrivateSchool.isEmpty;
+          adjacentSchools.isEmpty ;
+          // noOfSEFSchool.isEmpty &&
+          // noOfPrivateSchool.isEmpty;
+
 
   Map<String, dynamic> toJson() {
     return {
@@ -118,7 +142,8 @@ class AscSectionAModel {
       'asc_id': ascId,
       'visit_date': visitDate,
       'year': year,
-      'coordinates': coordinates,
+      'longitude': longitude,
+      'latitude': latitude,
       'semis_code': semisCode,
       'cluster_code': clusterCode,
       'school_name_prefix': schoolNamePrefix,
@@ -149,6 +174,17 @@ class AscSectionAModel {
       'adjacent_schools': adjacentSchools,
       'no_of_sef_school': noOfSEFSchool,
       'no_of_private_school': noOfPrivateSchool,
+      'school_duration': schoolDuration,
+      'major_reason': majorReason,
+      'semis_main_code': semisMainCode,
+      'no_of_merge_school': noOfMergeSchool,
+      'who_is_adopted': whoIsAdopted,
+      'adopted_name': adoptedName,
+      'adopted_phone': adoptedPhone,
+      'adopted_date': adoptedDate,
+      'name_of_cht': nameOfCHT,
+      'cht_gazzeted_officer': chtGazzetedOfficer,
+      'no_of_feeder_school': noOfFeederSchool,
     };
   }
 
@@ -158,7 +194,8 @@ class AscSectionAModel {
       ascId: json['asc_id'],
       visitDate: json['visit_date'] ?? '',
       year: json['year'] ?? '',
-      coordinates: json['coordinates'] ?? '',
+      longitude: json['longitude'] ?? '',
+      latitude: json['latitude'] ?? '',
       semisCode: json['semis_code'] ?? '',
       clusterCode: json['cluster_code'] ?? '',
       schoolNamePrefix: json['school_name_prefix'] ?? '',
@@ -189,16 +226,27 @@ class AscSectionAModel {
       adjacentSchools: List<String>.from(json['adjacent_schools'] ?? []),
       noOfSEFSchool: json['no_of_sef_school'] ?? '',
       noOfPrivateSchool: json['no_of_private_school'] ?? '',
+      schoolDuration: json['school_duration'] ?? '',
+      majorReason: json['major_reason'] ?? '',
+      semisMainCode: json['semis_main_code'] ?? '',
+      noOfMergeSchool: json['no_of_merge_school'] ?? '',
+      whoIsAdopted: json['who_is_adopted'] ?? '',
+      adoptedName: json['adopted_name'] ?? '',
+      adoptedPhone: json['adopted_phone'] ?? '',
+      adoptedDate: json['adopted_date'] ?? '',
+      nameOfCHT: json['name_of_cht'] ?? '',
+      chtGazzetedOfficer: json['cht_gazzeted_officer'] ?? '',
+      noOfFeederSchool: json['no_of_feeder_school'] ?? '',
     );
   }
 
-  GIEntity toEntity() {
-    return GIEntity(
-      id: id,
+  AscSectionAEntity toEntity() {
+    return AscSectionAEntity(
       ascId: ascId,
       visitDate: visitDate,
       year: year,
-      coordinates: coordinates,
+      longitude: longitude,
+      latitude: latitude,
       semisCode: semisCode,
       clusterCode: clusterCode,
       schoolNamePrefix: schoolNamePrefix,
@@ -229,16 +277,28 @@ class AscSectionAModel {
       adjacentSchools: adjacentSchools.join(','),
       noOfSEFSchool: noOfSEFSchool,
       noOfPrivateSchool: noOfPrivateSchool,
+      schoolDuration: schoolDuration,
+      majorReason: majorReason,
+      semisMainCode: semisMainCode,
+      noOfMergeSchool: noOfMergeSchool,
+      whoIsAdopted: whoIsAdopted,
+      adoptedName: adoptedName,
+      adoptedPhone: adoptedPhone,
+      adoptedDate: adoptedDate,
+      nameOfCHT: nameOfCHT,
+      chtGazzetedOfficer: chtGazzetedOfficer,
+      noOfFeederSchool: noOfFeederSchool,
     );
   }
 
-  factory AscSectionAModel.fromEntity(GIEntity entity){
+  factory AscSectionAModel.fromEntity(AscSectionAEntity entity){
     return AscSectionAModel.nammed(
       id: entity.id,
       ascId: entity.ascId,
       visitDate: entity.visitDate,
       year: entity.year,
-      coordinates: entity.coordinates,
+      latitude: entity.latitude,
+      longitude: entity.longitude,
       semisCode: entity.semisCode,
       clusterCode: entity.clusterCode,
       schoolNamePrefix: entity.schoolNamePrefix,
@@ -269,6 +329,18 @@ class AscSectionAModel {
       adjacentSchools: entity.adjacentSchools.split(',').where((e) => e.isNotEmpty).toList(),
       noOfSEFSchool: entity.noOfSEFSchool,
       noOfPrivateSchool: entity.noOfPrivateSchool,
+      schoolDuration: entity.schoolDuration,
+      majorReason: entity.majorReason,
+      semisMainCode: entity.semisMainCode,
+      noOfMergeSchool: entity.noOfMergeSchool,
+      whoIsAdopted: entity.whoIsAdopted,
+      adoptedName: entity.adoptedName,
+      adoptedPhone: entity.adoptedPhone,
+      adoptedDate: entity.adoptedDate,
+      nameOfCHT: entity.nameOfCHT,
+      chtGazzetedOfficer: entity.chtGazzetedOfficer,
+      noOfFeederSchool: entity.noOfFeederSchool,
+
     );
   }
 }
