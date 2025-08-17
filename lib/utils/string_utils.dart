@@ -115,6 +115,12 @@ extension StringUtils on String {
     }
   }
 
+  String toTitleCase() {
+    if (length <= 1) return toUpperCase();
+    return split(' ')
+        .map((word) => word[0].toUpperCase() + word.substring(1).toLowerCase())
+        .join(' ');
+  }
   int get calculateAge {
     DateTime?  dob = parseToDateTime;
     if(dob == null) return 0;

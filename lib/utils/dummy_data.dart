@@ -364,5 +364,115 @@ class DummyData {
     });
   }
 
+  ///_____________Section C_________________
+
+  static List<ItemModel> get getAvailableNotAvailable => [
+    ItemModel('01', 'Not Available'),
+    ItemModel('02', 'Functional'),
+    ItemModel('03', 'Non-functional'),
+  ];
+
+  static List<ItemModel> get statusOfElectrificationDetails => [
+    ItemModel('01', 'Functional'),
+    ItemModel('02', 'Partially Functional'),
+    ItemModel('03', 'Non-functional'),
+  ];
+
+  static List<ItemModel> get getElectricitySourceItems => [
+    ItemModel('01', 'KE/HESCO/SEPCO'),
+    ItemModel('02', 'Solar System'),
+    ItemModel('03', 'No Electricity Connection'),
+  ];
+
+  static List<ItemModel> get reasonForNoElectricConnectionItems => [
+    ItemModel('01', 'Connection Disconnected'),
+    ItemModel('02', 'No Electricity in the area'),
+  ];
+
+  static List<ItemModel> get functionalToiletConditionItems => [
+    ItemModel('01', 'Satisfactory'),
+    ItemModel('02', 'Needs Repair'),
+  ];
+
+  static List<ItemModel> get nonFunctionalToiletReasonsItems => [
+    ItemModel('01', 'No Water'),
+    ItemModel('02', 'No Drainage'),
+    ItemModel('03', 'Damaged Condition'),
+  ];
+
+  static List<ItemModel> get getMeterDetails => [
+    ItemModel('01', 'Meter Installed in School'),
+    ItemModel('02', 'Not Installed'),
+  ];
+
+  static List<ItemModel> get heightOfBoundaryWallDetails => [
+    ItemModel('01', 'Height of wall 6 ft'),
+    ItemModel('02', 'less than 6 ft'),
+  ];
+
+  static List<ItemModel> get conditionOfBoundaryWallDetails => [
+    ItemModel('01', 'Complete'),
+    ItemModel('02', 'Incomplete'),
+    ItemModel('03', 'Needs Repair'),
+  ];
+
+  static List<ItemModel> get waterDrinkingSourceDetails => [
+    ItemModel('01', 'Hand Pump'),
+    ItemModel('02', 'Bore/Machine'),
+    ItemModel('03', 'Piped Water Supply'),
+    ItemModel('04', 'Water Tanker'),
+  ];
+
+  static List<ItemModel> get drinkingWaterProvisionModeDetails => [
+    ItemModel("01", 'Simple water cooler',),
+    ItemModel("02", 'Electric water cooler',),
+    ItemModel("03", 'Overhead water tank',),
+    ItemModel("04", 'Pot/Matka'),
+  ];
+
+  static List<ItemModel> get getMobileServices => [
+    ItemModel('01', 'Zong'),
+    ItemModel('02', 'Telenor'),
+    ItemModel('03', 'Jazz'),
+    ItemModel('04', 'Ufone'),
+    ItemModel('05', 'No Service'),
+  ];
+
+  static List<ItemModel> get firstAidItemsDetails => [
+    ItemModel('01', 'Bandage'),
+    ItemModel('02', 'Cotton'),
+    ItemModel('03', 'Sanplastic'),
+    ItemModel('04', 'Pyodine'),
+    ItemModel('05', 'Other Medical Items'),
+  ];
+
+  static List<ItemModel> get sportsEquipmentDetails => [
+    ItemModel('01', 'Basketball'),
+    ItemModel('02', 'Thrownball'),
+    ItemModel('03', 'Netball'),
+    ItemModel('04', 'Table Tennis'),
+    ItemModel('05', 'Handball'),
+    ItemModel('06', 'Hockey'),
+    ItemModel('07', 'Volleyball'),
+    ItemModel('08', 'Football'),
+    ItemModel('09', 'Badminton'),
+    ItemModel('10', 'Cricket'),
+    ItemModel('11', 'Others'),
+  ];
+
+  static List<ItemModel> get internetConnectionDetails => [
+    ItemModel('01', 'Cable'),
+    ItemModel('02', 'Wireless'),
+  ];
+  static List<ItemModel> get internetSignalCoverageOptions => [
+    ItemModel('01', '2G'),
+    ItemModel('02', '3G'),
+    ItemModel('03', '4G'),
+  ];
+
+  static List<ItemModel> get getCanteenAdministrationOptions  => [
+  ItemModel('01', 'Own by School'),
+  ItemModel('02', 'By Third Party'),
+  ];
 
 }

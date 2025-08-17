@@ -44,3 +44,4 @@ app.*.map.json
 /android/app/profile
 /android/app/release
 /pubspec.lock
+/rsu_mobile_17_aug_2025.zip

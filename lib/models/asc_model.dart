@@ -9,12 +9,14 @@ import 'asc_form/asc_section_b_model.dart';
 import 'asc_form/asc_section_g_model.dart';
 import 'asc_form/asc_section_h_model.dart';
 
+import 'asc_form/asc_section_c_model.dart';
 class ASCModel {
   int? id;
   bool isSynced = false;
   int currentSectionId = 0;
   AscSectionAModel ascSectionA = AscSectionAModel();
   AscSectionBModel ascSectionB = AscSectionBModel();
+  AscSectionCModel sectionCModel = AscSectionCModel();
   AscSectionGModel ascSectionG = AscSectionGModel();
   AscSectionDModel ascSectionDModel = AscSectionDModel();
   AscSectionEModel ascSectionEModel = AscSectionEModel();
@@ -27,6 +29,7 @@ class ASCModel {
     id = ascId;
     ascSectionA.ascId = ascId;
     ascSectionB.ascId = ascId;
+    sectionCModel.ascId = ascId;
     ascSectionG.ascId = ascId;
     sectionHModel.ascId = ascId;
     ascSectionI.ascId = ascId;
@@ -40,6 +43,7 @@ class ASCModel {
     'id': id,
     'asc_section_a': ascSectionA.toJson(),
     'asc_section_b': ascSectionB.toJson(),
+    'asc_section_c':sectionCModel.toJson(),
     'asc_section_i': ascSectionI.toJson(),
   };
 

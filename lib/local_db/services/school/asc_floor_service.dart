@@ -2,7 +2,9 @@ import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_section_b_floor_service.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_section_d_floor_service.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_section_e_floor_service.dart';
+import 'package:rsu_mobile/local_db/services/school/asc_section_c_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_c_model.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
@@ -46,6 +48,11 @@ class ASCFloorService {
         final ascSectionBModel = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
         if (ascSectionBModel != null) {
           ascObject.ascSectionB = ascSectionBModel;
+        }
+
+        final ascSectionCEntity = await AscSectionCFloorService().getSectionCModelByASCId(ascId: ascEntity.id!);
+        if (ascSectionCEntity != null) {
+          ascObject.sectionCModel = ascSectionCEntity;
         }
 
         // Load Section G
@@ -122,12 +129,14 @@ class ASCFloorService {
 
     final ascSectionA = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
     final ascSectionB = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
+    final ascSectionCModel = await AscSectionCFloorService().getSectionCModelByASCId(ascId: ascEntity.id!);
     final ascSectionG = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!);
     final ascSectionH = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
     final ascSectionI = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
 
     ascModel.ascSectionA = ascSectionA ?? AscSectionAModel();
     ascModel.ascSectionB = ascSectionB ?? AscSectionBModel();
+    ascModel.sectionCModel = ascSectionCModel ?? AscSectionCModel();
     ascModel.ascSectionG = ascSectionG ?? AscSectionGModel();
     ascModel.sectionHModel = ascSectionH ?? SectionHModel();
     ascModel.ascSectionI = ascSectionI ?? AscSectionIModel();

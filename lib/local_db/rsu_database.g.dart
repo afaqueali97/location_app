@@ -80,6 +80,8 @@ class _$RSUDatabase extends RSUDatabase {
 
   AscSectionBDao? _ascSectionBDaoInstance;
 
+  AscSectionCDao? _ascSectionCDaoInstance;
+
   AscSectionDDao? _ascSectionDDaoInstance;
 
   AscSectionEDao? _ascSectionEDaoInstance;
@@ -136,6 +138,8 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `ImageEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `imageId` TEXT NOT NULL, `path` TEXT NOT NULL, `imageData` TEXT NOT NULL, `createdBy` TEXT NOT NULL, `name` TEXT NOT NULL, `mediaType` TEXT NOT NULL, `createdAt` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
+            'CREATE TABLE IF NOT EXISTS `SectionCEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `electricityAvailable` TEXT NOT NULL, `reasonForNoElectricity` TEXT NOT NULL, `statusOfElectrification` TEXT NOT NULL, `electricitySource` TEXT NOT NULL, `meterDetails` TEXT NOT NULL, `noOfSolarPlates` INTEGER NOT NULL, `boundaryWallAvailable` TEXT NOT NULL, `heightOfBoundaryWall` TEXT NOT NULL, `conditionOfBoundaryWall` TEXT NOT NULL, `waterAvailable` TEXT NOT NULL, `studentToiletFacility` TEXT NOT NULL, `staffToiletFacility` TEXT NOT NULL, `functionalToiletConditions` TEXT NOT NULL, `nonFunctionalToiletReasons` TEXT NOT NULL, `rampAvailable` TEXT NOT NULL, `handWashFacility` TEXT NOT NULL, `drinkingWaterSource` TEXT NOT NULL, `drinkingWaterProvisionMode` TEXT NOT NULL, `toiletLockSystemAvailable` TEXT NOT NULL, `specialNeedsToiletAvailable` TEXT NOT NULL, `studentsCanLockToilet` TEXT NOT NULL, `soapAvailableAtHandWash` TEXT NOT NULL, `functionalStudentToilets` INTEGER NOT NULL, `nonFunctionalStudentToilets` INTEGER NOT NULL, `functionalStaffToilets` INTEGER NOT NULL, `nonFunctionalStaffToilets` INTEGER NOT NULL, `firstAidItemsAvailable` TEXT NOT NULL, `libraryBooksCount` INTEGER NOT NULL, `sportsEquipmentAvailable` TEXT NOT NULL, `treePlantationCount` INTEGER NOT NULL, `internetConnectionType` TEXT NOT NULL, `internetSignalCoverage` TEXT NOT NULL, `playGroundArea` INTEGER NOT NULL, `computerLabAvailable` TEXT NOT NULL, `computerLabAttendantAvailable` TEXT NOT NULL, `chemistryLabAvailable` TEXT NOT NULL, `chemistryLabAttendantAvailable` TEXT NOT NULL, `biologyLabAvailable` TEXT NOT NULL, `biologyLabAttendantAvailable` TEXT NOT NULL, `scienceLabAvailable` TEXT NOT NULL, `scienceLabAttendantAvailable` TEXT NOT NULL, `physicsLabAvailable` TEXT NOT NULL, `physicsLabAttendantAvailable` TEXT NOT NULL, `homeEconomicsLabAvailable` TEXT NOT NULL, `homeEconomicsLabAttendantAvailable` TEXT NOT NULL, `ictFacilityAvailable` TEXT NOT NULL, `digitalFacilityForOnlineTeaching` TEXT NOT NULL, `medicalFirstAidBox` TEXT NOT NULL, `playGround` TEXT NOT NULL, `library` TEXT NOT NULL, `sportsEquipment` TEXT NOT NULL, `treePlantation` TEXT NOT NULL, `internetConnection` TEXT NOT NULL, `mobileServiceAvailable` TEXT NOT NULL, `hostel` TEXT NOT NULL, `canteen` TEXT NOT NULL, `auditorium` TEXT NOT NULL, `noOfHostelRooms` TEXT NOT NULL, `canteenAdministratedBy` TEXT NOT NULL, `auditoriumScreenSoundSystem` TEXT NOT NULL, `blackboardsWorking` INTEGER NOT NULL, `whiteBoardsWorking` INTEGER NOT NULL, `smartBoardWorking` INTEGER NOT NULL, `noticeBoardWorking` INTEGER NOT NULL, `studentChairsSingleDeskWorking` INTEGER NOT NULL, `twoSeaterStudentDeskWorking` INTEGER NOT NULL, `threeSeaterStudentDeskWorking` INTEGER NOT NULL, `studentBenchesWorking` INTEGER NOT NULL, `teacherChairsWorking` INTEGER NOT NULL, `teacherTablesWorking` INTEGER NOT NULL, `almirahsWorking` INTEGER NOT NULL, `computersForLabWorking` INTEGER NOT NULL, `computersForOfficeWorking` INTEGER NOT NULL, `tabletSmartPhoneWorking` INTEGER NOT NULL, `laptopChromebookWorking` INTEGER NOT NULL, `fireExtinguisherWorking` INTEGER NOT NULL, `scannerWorking` INTEGER NOT NULL, `printerWorking` INTEGER NOT NULL, `multiMediaProjectorWorking` INTEGER NOT NULL, `ledTvForStudentWorking` INTEGER NOT NULL, `blackboardsRepairable` INTEGER NOT NULL, `whiteBoardsRepairable` INTEGER NOT NULL, `smartBoardRepairable` INTEGER NOT NULL, `noticeBoardRepairable` INTEGER NOT NULL, `studentChairsSingleDeskRepairable` INTEGER NOT NULL, `twoSeaterStudentDeskRepairable` INTEGER NOT NULL, `threeSeaterStudentDeskRepairable` INTEGER NOT NULL, `studentBenchesRepairable` INTEGER NOT NULL, `teacherChairsRepairable` INTEGER NOT NULL, `teacherTablesRepairable` INTEGER NOT NULL, `almirahsRepairable` INTEGER NOT NULL, `computersForLabRepairable` INTEGER NOT NULL, `computersForOfficeRepairable` INTEGER NOT NULL, `tabletSmartPhoneRepairable` INTEGER NOT NULL, `laptopChromebookRepairable` INTEGER NOT NULL, `fireExtinguisherRepairable` INTEGER NOT NULL, `scannerRepairable` INTEGER NOT NULL, `printerRepairable` INTEGER NOT NULL, `multiMediaProjectorRepairable` INTEGER NOT NULL, `ledTvForStudentRepairable` INTEGER NOT NULL, `blackboardsTotal` INTEGER NOT NULL, `whiteBoardsTotal` INTEGER NOT NULL, `smartBoardTotal` INTEGER NOT NULL, `noticeBoardTotal` INTEGER NOT NULL, `studentChairsSingleDeskTotal` INTEGER NOT NULL, `twoSeaterStudentDeskTotal` INTEGER NOT NULL, `threeSeaterStudentDeskTotal` INTEGER NOT NULL, `studentBenchesTotal` INTEGER NOT NULL, `teacherChairsTotal` INTEGER NOT NULL, `teacherTablesTotal` INTEGER NOT NULL, `almirahsTotal` INTEGER NOT NULL, `computersForLabTotal` INTEGER NOT NULL, `computersForOfficeTotal` INTEGER NOT NULL, `tabletSmartPhoneTotal` INTEGER NOT NULL, `laptopChromebookTotal` INTEGER NOT NULL, `fireExtinguisherTotal` INTEGER NOT NULL, `scannerTotal` INTEGER NOT NULL, `printerTotal` INTEGER NOT NULL, `multiMediaProjectorTotal` INTEGER NOT NULL, `ledTvForStudentTotal` INTEGER NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
             'CREATE TABLE IF NOT EXISTS `SectionHEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `governmentMaleTeachers` TEXT NOT NULL, `governmentFemaleTeachers` TEXT NOT NULL, `nonGovernmentMaleTeachers` TEXT NOT NULL, `nonGovernmentFemaleTeachers` TEXT NOT NULL, `totalTeachers` TEXT NOT NULL, `nonTeachingMaleStaff` TEXT NOT NULL, `nonTeachingFemaleStaff` TEXT NOT NULL, `totalNonTeachingStaff` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_a_entity_asc_id` ON `asc_section_a_entity` (`asc_id`)');
@@ -151,6 +155,8 @@ class _$RSUDatabase extends RSUDatabase {
             'CREATE UNIQUE INDEX `index_AscSectionGEntity_asc_id` ON `AscSectionGEntity` (`asc_id`)');
         await database.execute(
             'CREATE INDEX `index_ImageEntity_asc_id` ON `ImageEntity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_SectionCEntity_asc_id` ON `SectionCEntity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
 
@@ -180,6 +186,12 @@ class _$RSUDatabase extends RSUDatabase {
   AscSectionBDao get ascSectionBDao {
     return _ascSectionBDaoInstance ??=
         _$AscSectionBDao(database, changeListener);
+  }
+
+  @override
+  AscSectionCDao get ascSectionCDao {
+    return _ascSectionCDaoInstance ??=
+        _$AscSectionCDao(database, changeListener);
   }
 
   @override
@@ -913,6 +925,938 @@ class _$AscSectionBDao extends AscSectionBDao {
   @override
   Future<void> deleteAscSectionB(AscSectionBEntity ascSectionB) async {
     await _ascSectionBEntityDeletionAdapter.delete(ascSectionB);
+  }
+}
+
+class _$AscSectionCDao extends AscSectionCDao {
+  _$AscSectionCDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _ascSectionCEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'SectionCEntity',
+            (AscSectionCEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'electricityAvailable': item.electricityAvailable,
+                  'reasonForNoElectricity': item.reasonForNoElectricity,
+                  'statusOfElectrification': item.statusOfElectrification,
+                  'electricitySource': item.electricitySource,
+                  'meterDetails': item.meterDetails,
+                  'noOfSolarPlates': item.noOfSolarPlates,
+                  'boundaryWallAvailable': item.boundaryWallAvailable,
+                  'heightOfBoundaryWall': item.heightOfBoundaryWall,
+                  'conditionOfBoundaryWall': item.conditionOfBoundaryWall,
+                  'waterAvailable': item.waterAvailable,
+                  'studentToiletFacility': item.studentToiletFacility,
+                  'staffToiletFacility': item.staffToiletFacility,
+                  'functionalToiletConditions': item.functionalToiletConditions,
+                  'nonFunctionalToiletReasons': item.nonFunctionalToiletReasons,
+                  'rampAvailable': item.rampAvailable,
+                  'handWashFacility': item.handWashFacility,
+                  'drinkingWaterSource': item.drinkingWaterSource,
+                  'drinkingWaterProvisionMode': item.drinkingWaterProvisionMode,
+                  'toiletLockSystemAvailable': item.toiletLockSystemAvailable,
+                  'specialNeedsToiletAvailable':
+                      item.specialNeedsToiletAvailable,
+                  'studentsCanLockToilet': item.studentsCanLockToilet,
+                  'soapAvailableAtHandWash': item.soapAvailableAtHandWash,
+                  'functionalStudentToilets': item.functionalStudentToilets,
+                  'nonFunctionalStudentToilets':
+                      item.nonFunctionalStudentToilets,
+                  'functionalStaffToilets': item.functionalStaffToilets,
+                  'nonFunctionalStaffToilets': item.nonFunctionalStaffToilets,
+                  'firstAidItemsAvailable': item.firstAidItemsAvailable,
+                  'libraryBooksCount': item.libraryBooksCount,
+                  'sportsEquipmentAvailable': item.sportsEquipmentAvailable,
+                  'treePlantationCount': item.treePlantationCount,
+                  'internetConnectionType': item.internetConnectionType,
+                  'internetSignalCoverage': item.internetSignalCoverage,
+                  'playGroundArea': item.playGroundArea,
+                  'computerLabAvailable': item.computerLabAvailable,
+                  'computerLabAttendantAvailable':
+                      item.computerLabAttendantAvailable,
+                  'chemistryLabAvailable': item.chemistryLabAvailable,
+                  'chemistryLabAttendantAvailable':
+                      item.chemistryLabAttendantAvailable,
+                  'biologyLabAvailable': item.biologyLabAvailable,
+                  'biologyLabAttendantAvailable':
+                      item.biologyLabAttendantAvailable,
+                  'scienceLabAvailable': item.scienceLabAvailable,
+                  'scienceLabAttendantAvailable':
+                      item.scienceLabAttendantAvailable,
+                  'physicsLabAvailable': item.physicsLabAvailable,
+                  'physicsLabAttendantAvailable':
+                      item.physicsLabAttendantAvailable,
+                  'homeEconomicsLabAvailable': item.homeEconomicsLabAvailable,
+                  'homeEconomicsLabAttendantAvailable':
+                      item.homeEconomicsLabAttendantAvailable,
+                  'ictFacilityAvailable': item.ictFacilityAvailable,
+                  'digitalFacilityForOnlineTeaching':
+                      item.digitalFacilityForOnlineTeaching,
+                  'medicalFirstAidBox': item.medicalFirstAidBox,
+                  'playGround': item.playGround,
+                  'library': item.library,
+                  'sportsEquipment': item.sportsEquipment,
+                  'treePlantation': item.treePlantation,
+                  'internetConnection': item.internetConnection,
+                  'mobileServiceAvailable': item.mobileServiceAvailable,
+                  'hostel': item.hostel,
+                  'canteen': item.canteen,
+                  'auditorium': item.auditorium,
+                  'noOfHostelRooms': item.noOfHostelRooms,
+                  'canteenAdministratedBy': item.canteenAdministratedBy,
+                  'auditoriumScreenSoundSystem':
+                      item.auditoriumScreenSoundSystem,
+                  'blackboardsWorking': item.blackboardsWorking,
+                  'whiteBoardsWorking': item.whiteBoardsWorking,
+                  'smartBoardWorking': item.smartBoardWorking,
+                  'noticeBoardWorking': item.noticeBoardWorking,
+                  'studentChairsSingleDeskWorking':
+                      item.studentChairsSingleDeskWorking,
+                  'twoSeaterStudentDeskWorking':
+                      item.twoSeaterStudentDeskWorking,
+                  'threeSeaterStudentDeskWorking':
+                      item.threeSeaterStudentDeskWorking,
+                  'studentBenchesWorking': item.studentBenchesWorking,
+                  'teacherChairsWorking': item.teacherChairsWorking,
+                  'teacherTablesWorking': item.teacherTablesWorking,
+                  'almirahsWorking': item.almirahsWorking,
+                  'computersForLabWorking': item.computersForLabWorking,
+                  'computersForOfficeWorking': item.computersForOfficeWorking,
+                  'tabletSmartPhoneWorking': item.tabletSmartPhoneWorking,
+                  'laptopChromebookWorking': item.laptopChromebookWorking,
+                  'fireExtinguisherWorking': item.fireExtinguisherWorking,
+                  'scannerWorking': item.scannerWorking,
+                  'printerWorking': item.printerWorking,
+                  'multiMediaProjectorWorking': item.multiMediaProjectorWorking,
+                  'ledTvForStudentWorking': item.ledTvForStudentWorking,
+                  'blackboardsRepairable': item.blackboardsRepairable,
+                  'whiteBoardsRepairable': item.whiteBoardsRepairable,
+                  'smartBoardRepairable': item.smartBoardRepairable,
+                  'noticeBoardRepairable': item.noticeBoardRepairable,
+                  'studentChairsSingleDeskRepairable':
+                      item.studentChairsSingleDeskRepairable,
+                  'twoSeaterStudentDeskRepairable':
+                      item.twoSeaterStudentDeskRepairable,
+                  'threeSeaterStudentDeskRepairable':
+                      item.threeSeaterStudentDeskRepairable,
+                  'studentBenchesRepairable': item.studentBenchesRepairable,
+                  'teacherChairsRepairable': item.teacherChairsRepairable,
+                  'teacherTablesRepairable': item.teacherTablesRepairable,
+                  'almirahsRepairable': item.almirahsRepairable,
+                  'computersForLabRepairable': item.computersForLabRepairable,
+                  'computersForOfficeRepairable':
+                      item.computersForOfficeRepairable,
+                  'tabletSmartPhoneRepairable': item.tabletSmartPhoneRepairable,
+                  'laptopChromebookRepairable': item.laptopChromebookRepairable,
+                  'fireExtinguisherRepairable': item.fireExtinguisherRepairable,
+                  'scannerRepairable': item.scannerRepairable,
+                  'printerRepairable': item.printerRepairable,
+                  'multiMediaProjectorRepairable':
+                      item.multiMediaProjectorRepairable,
+                  'ledTvForStudentRepairable': item.ledTvForStudentRepairable,
+                  'blackboardsTotal': item.blackboardsTotal,
+                  'whiteBoardsTotal': item.whiteBoardsTotal,
+                  'smartBoardTotal': item.smartBoardTotal,
+                  'noticeBoardTotal': item.noticeBoardTotal,
+                  'studentChairsSingleDeskTotal':
+                      item.studentChairsSingleDeskTotal,
+                  'twoSeaterStudentDeskTotal': item.twoSeaterStudentDeskTotal,
+                  'threeSeaterStudentDeskTotal':
+                      item.threeSeaterStudentDeskTotal,
+                  'studentBenchesTotal': item.studentBenchesTotal,
+                  'teacherChairsTotal': item.teacherChairsTotal,
+                  'teacherTablesTotal': item.teacherTablesTotal,
+                  'almirahsTotal': item.almirahsTotal,
+                  'computersForLabTotal': item.computersForLabTotal,
+                  'computersForOfficeTotal': item.computersForOfficeTotal,
+                  'tabletSmartPhoneTotal': item.tabletSmartPhoneTotal,
+                  'laptopChromebookTotal': item.laptopChromebookTotal,
+                  'fireExtinguisherTotal': item.fireExtinguisherTotal,
+                  'scannerTotal': item.scannerTotal,
+                  'printerTotal': item.printerTotal,
+                  'multiMediaProjectorTotal': item.multiMediaProjectorTotal,
+                  'ledTvForStudentTotal': item.ledTvForStudentTotal
+                }),
+        _ascSectionCEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'SectionCEntity',
+            ['id'],
+            (AscSectionCEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'electricityAvailable': item.electricityAvailable,
+                  'reasonForNoElectricity': item.reasonForNoElectricity,
+                  'statusOfElectrification': item.statusOfElectrification,
+                  'electricitySource': item.electricitySource,
+                  'meterDetails': item.meterDetails,
+                  'noOfSolarPlates': item.noOfSolarPlates,
+                  'boundaryWallAvailable': item.boundaryWallAvailable,
+                  'heightOfBoundaryWall': item.heightOfBoundaryWall,
+                  'conditionOfBoundaryWall': item.conditionOfBoundaryWall,
+                  'waterAvailable': item.waterAvailable,
+                  'studentToiletFacility': item.studentToiletFacility,
+                  'staffToiletFacility': item.staffToiletFacility,
+                  'functionalToiletConditions': item.functionalToiletConditions,
+                  'nonFunctionalToiletReasons': item.nonFunctionalToiletReasons,
+                  'rampAvailable': item.rampAvailable,
+                  'handWashFacility': item.handWashFacility,
+                  'drinkingWaterSource': item.drinkingWaterSource,
+                  'drinkingWaterProvisionMode': item.drinkingWaterProvisionMode,
+                  'toiletLockSystemAvailable': item.toiletLockSystemAvailable,
+                  'specialNeedsToiletAvailable':
+                      item.specialNeedsToiletAvailable,
+                  'studentsCanLockToilet': item.studentsCanLockToilet,
+                  'soapAvailableAtHandWash': item.soapAvailableAtHandWash,
+                  'functionalStudentToilets': item.functionalStudentToilets,
+                  'nonFunctionalStudentToilets':
+                      item.nonFunctionalStudentToilets,
+                  'functionalStaffToilets': item.functionalStaffToilets,
+                  'nonFunctionalStaffToilets': item.nonFunctionalStaffToilets,
+                  'firstAidItemsAvailable': item.firstAidItemsAvailable,
+                  'libraryBooksCount': item.libraryBooksCount,
+                  'sportsEquipmentAvailable': item.sportsEquipmentAvailable,
+                  'treePlantationCount': item.treePlantationCount,
+                  'internetConnectionType': item.internetConnectionType,
+                  'internetSignalCoverage': item.internetSignalCoverage,
+                  'playGroundArea': item.playGroundArea,
+                  'computerLabAvailable': item.computerLabAvailable,
+                  'computerLabAttendantAvailable':
+                      item.computerLabAttendantAvailable,
+                  'chemistryLabAvailable': item.chemistryLabAvailable,
+                  'chemistryLabAttendantAvailable':
+                      item.chemistryLabAttendantAvailable,
+                  'biologyLabAvailable': item.biologyLabAvailable,
+                  'biologyLabAttendantAvailable':
+                      item.biologyLabAttendantAvailable,
+                  'scienceLabAvailable': item.scienceLabAvailable,
+                  'scienceLabAttendantAvailable':
+                      item.scienceLabAttendantAvailable,
+                  'physicsLabAvailable': item.physicsLabAvailable,
+                  'physicsLabAttendantAvailable':
+                      item.physicsLabAttendantAvailable,
+                  'homeEconomicsLabAvailable': item.homeEconomicsLabAvailable,
+                  'homeEconomicsLabAttendantAvailable':
+                      item.homeEconomicsLabAttendantAvailable,
+                  'ictFacilityAvailable': item.ictFacilityAvailable,
+                  'digitalFacilityForOnlineTeaching':
+                      item.digitalFacilityForOnlineTeaching,
+                  'medicalFirstAidBox': item.medicalFirstAidBox,
+                  'playGround': item.playGround,
+                  'library': item.library,
+                  'sportsEquipment': item.sportsEquipment,
+                  'treePlantation': item.treePlantation,
+                  'internetConnection': item.internetConnection,
+                  'mobileServiceAvailable': item.mobileServiceAvailable,
+                  'hostel': item.hostel,
+                  'canteen': item.canteen,
+                  'auditorium': item.auditorium,
+                  'noOfHostelRooms': item.noOfHostelRooms,
+                  'canteenAdministratedBy': item.canteenAdministratedBy,
+                  'auditoriumScreenSoundSystem':
+                      item.auditoriumScreenSoundSystem,
+                  'blackboardsWorking': item.blackboardsWorking,
+                  'whiteBoardsWorking': item.whiteBoardsWorking,
+                  'smartBoardWorking': item.smartBoardWorking,
+                  'noticeBoardWorking': item.noticeBoardWorking,
+                  'studentChairsSingleDeskWorking':
+                      item.studentChairsSingleDeskWorking,
+                  'twoSeaterStudentDeskWorking':
+                      item.twoSeaterStudentDeskWorking,
+                  'threeSeaterStudentDeskWorking':
+                      item.threeSeaterStudentDeskWorking,
+                  'studentBenchesWorking': item.studentBenchesWorking,
+                  'teacherChairsWorking': item.teacherChairsWorking,
+                  'teacherTablesWorking': item.teacherTablesWorking,
+                  'almirahsWorking': item.almirahsWorking,
+                  'computersForLabWorking': item.computersForLabWorking,
+                  'computersForOfficeWorking': item.computersForOfficeWorking,
+                  'tabletSmartPhoneWorking': item.tabletSmartPhoneWorking,
+                  'laptopChromebookWorking': item.laptopChromebookWorking,
+                  'fireExtinguisherWorking': item.fireExtinguisherWorking,
+                  'scannerWorking': item.scannerWorking,
+                  'printerWorking': item.printerWorking,
+                  'multiMediaProjectorWorking': item.multiMediaProjectorWorking,
+                  'ledTvForStudentWorking': item.ledTvForStudentWorking,
+                  'blackboardsRepairable': item.blackboardsRepairable,
+                  'whiteBoardsRepairable': item.whiteBoardsRepairable,
+                  'smartBoardRepairable': item.smartBoardRepairable,
+                  'noticeBoardRepairable': item.noticeBoardRepairable,
+                  'studentChairsSingleDeskRepairable':
+                      item.studentChairsSingleDeskRepairable,
+                  'twoSeaterStudentDeskRepairable':
+                      item.twoSeaterStudentDeskRepairable,
+                  'threeSeaterStudentDeskRepairable':
+                      item.threeSeaterStudentDeskRepairable,
+                  'studentBenchesRepairable': item.studentBenchesRepairable,
+                  'teacherChairsRepairable': item.teacherChairsRepairable,
+                  'teacherTablesRepairable': item.teacherTablesRepairable,
+                  'almirahsRepairable': item.almirahsRepairable,
+                  'computersForLabRepairable': item.computersForLabRepairable,
+                  'computersForOfficeRepairable':
+                      item.computersForOfficeRepairable,
+                  'tabletSmartPhoneRepairable': item.tabletSmartPhoneRepairable,
+                  'laptopChromebookRepairable': item.laptopChromebookRepairable,
+                  'fireExtinguisherRepairable': item.fireExtinguisherRepairable,
+                  'scannerRepairable': item.scannerRepairable,
+                  'printerRepairable': item.printerRepairable,
+                  'multiMediaProjectorRepairable':
+                      item.multiMediaProjectorRepairable,
+                  'ledTvForStudentRepairable': item.ledTvForStudentRepairable,
+                  'blackboardsTotal': item.blackboardsTotal,
+                  'whiteBoardsTotal': item.whiteBoardsTotal,
+                  'smartBoardTotal': item.smartBoardTotal,
+                  'noticeBoardTotal': item.noticeBoardTotal,
+                  'studentChairsSingleDeskTotal':
+                      item.studentChairsSingleDeskTotal,
+                  'twoSeaterStudentDeskTotal': item.twoSeaterStudentDeskTotal,
+                  'threeSeaterStudentDeskTotal':
+                      item.threeSeaterStudentDeskTotal,
+                  'studentBenchesTotal': item.studentBenchesTotal,
+                  'teacherChairsTotal': item.teacherChairsTotal,
+                  'teacherTablesTotal': item.teacherTablesTotal,
+                  'almirahsTotal': item.almirahsTotal,
+                  'computersForLabTotal': item.computersForLabTotal,
+                  'computersForOfficeTotal': item.computersForOfficeTotal,
+                  'tabletSmartPhoneTotal': item.tabletSmartPhoneTotal,
+                  'laptopChromebookTotal': item.laptopChromebookTotal,
+                  'fireExtinguisherTotal': item.fireExtinguisherTotal,
+                  'scannerTotal': item.scannerTotal,
+                  'printerTotal': item.printerTotal,
+                  'multiMediaProjectorTotal': item.multiMediaProjectorTotal,
+                  'ledTvForStudentTotal': item.ledTvForStudentTotal
+                }),
+        _ascSectionCEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'SectionCEntity',
+            ['id'],
+            (AscSectionCEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'electricityAvailable': item.electricityAvailable,
+                  'reasonForNoElectricity': item.reasonForNoElectricity,
+                  'statusOfElectrification': item.statusOfElectrification,
+                  'electricitySource': item.electricitySource,
+                  'meterDetails': item.meterDetails,
+                  'noOfSolarPlates': item.noOfSolarPlates,
+                  'boundaryWallAvailable': item.boundaryWallAvailable,
+                  'heightOfBoundaryWall': item.heightOfBoundaryWall,
+                  'conditionOfBoundaryWall': item.conditionOfBoundaryWall,
+                  'waterAvailable': item.waterAvailable,
+                  'studentToiletFacility': item.studentToiletFacility,
+                  'staffToiletFacility': item.staffToiletFacility,
+                  'functionalToiletConditions': item.functionalToiletConditions,
+                  'nonFunctionalToiletReasons': item.nonFunctionalToiletReasons,
+                  'rampAvailable': item.rampAvailable,
+                  'handWashFacility': item.handWashFacility,
+                  'drinkingWaterSource': item.drinkingWaterSource,
+                  'drinkingWaterProvisionMode': item.drinkingWaterProvisionMode,
+                  'toiletLockSystemAvailable': item.toiletLockSystemAvailable,
+                  'specialNeedsToiletAvailable':
+                      item.specialNeedsToiletAvailable,
+                  'studentsCanLockToilet': item.studentsCanLockToilet,
+                  'soapAvailableAtHandWash': item.soapAvailableAtHandWash,
+                  'functionalStudentToilets': item.functionalStudentToilets,
+                  'nonFunctionalStudentToilets':
+                      item.nonFunctionalStudentToilets,
+                  'functionalStaffToilets': item.functionalStaffToilets,
+                  'nonFunctionalStaffToilets': item.nonFunctionalStaffToilets,
+                  'firstAidItemsAvailable': item.firstAidItemsAvailable,
+                  'libraryBooksCount': item.libraryBooksCount,
+                  'sportsEquipmentAvailable': item.sportsEquipmentAvailable,
+                  'treePlantationCount': item.treePlantationCount,
+                  'internetConnectionType': item.internetConnectionType,
+                  'internetSignalCoverage': item.internetSignalCoverage,
+                  'playGroundArea': item.playGroundArea,
+                  'computerLabAvailable': item.computerLabAvailable,
+                  'computerLabAttendantAvailable':
+                      item.computerLabAttendantAvailable,
+                  'chemistryLabAvailable': item.chemistryLabAvailable,
+                  'chemistryLabAttendantAvailable':
+                      item.chemistryLabAttendantAvailable,
+                  'biologyLabAvailable': item.biologyLabAvailable,
+                  'biologyLabAttendantAvailable':
+                      item.biologyLabAttendantAvailable,
+                  'scienceLabAvailable': item.scienceLabAvailable,
+                  'scienceLabAttendantAvailable':
+                      item.scienceLabAttendantAvailable,
+                  'physicsLabAvailable': item.physicsLabAvailable,
+                  'physicsLabAttendantAvailable':
+                      item.physicsLabAttendantAvailable,
+                  'homeEconomicsLabAvailable': item.homeEconomicsLabAvailable,
+                  'homeEconomicsLabAttendantAvailable':
+                      item.homeEconomicsLabAttendantAvailable,
+                  'ictFacilityAvailable': item.ictFacilityAvailable,
+                  'digitalFacilityForOnlineTeaching':
+                      item.digitalFacilityForOnlineTeaching,
+                  'medicalFirstAidBox': item.medicalFirstAidBox,
+                  'playGround': item.playGround,
+                  'library': item.library,
+                  'sportsEquipment': item.sportsEquipment,
+                  'treePlantation': item.treePlantation,
+                  'internetConnection': item.internetConnection,
+                  'mobileServiceAvailable': item.mobileServiceAvailable,
+                  'hostel': item.hostel,
+                  'canteen': item.canteen,
+                  'auditorium': item.auditorium,
+                  'noOfHostelRooms': item.noOfHostelRooms,
+                  'canteenAdministratedBy': item.canteenAdministratedBy,
+                  'auditoriumScreenSoundSystem':
+                      item.auditoriumScreenSoundSystem,
+                  'blackboardsWorking': item.blackboardsWorking,
+                  'whiteBoardsWorking': item.whiteBoardsWorking,
+                  'smartBoardWorking': item.smartBoardWorking,
+                  'noticeBoardWorking': item.noticeBoardWorking,
+                  'studentChairsSingleDeskWorking':
+                      item.studentChairsSingleDeskWorking,
+                  'twoSeaterStudentDeskWorking':
+                      item.twoSeaterStudentDeskWorking,
+                  'threeSeaterStudentDeskWorking':
+                      item.threeSeaterStudentDeskWorking,
+                  'studentBenchesWorking': item.studentBenchesWorking,
+                  'teacherChairsWorking': item.teacherChairsWorking,
+                  'teacherTablesWorking': item.teacherTablesWorking,
+                  'almirahsWorking': item.almirahsWorking,
+                  'computersForLabWorking': item.computersForLabWorking,
+                  'computersForOfficeWorking': item.computersForOfficeWorking,
+                  'tabletSmartPhoneWorking': item.tabletSmartPhoneWorking,
+                  'laptopChromebookWorking': item.laptopChromebookWorking,
+                  'fireExtinguisherWorking': item.fireExtinguisherWorking,
+                  'scannerWorking': item.scannerWorking,
+                  'printerWorking': item.printerWorking,
+                  'multiMediaProjectorWorking': item.multiMediaProjectorWorking,
+                  'ledTvForStudentWorking': item.ledTvForStudentWorking,
+                  'blackboardsRepairable': item.blackboardsRepairable,
+                  'whiteBoardsRepairable': item.whiteBoardsRepairable,
+                  'smartBoardRepairable': item.smartBoardRepairable,
+                  'noticeBoardRepairable': item.noticeBoardRepairable,
+                  'studentChairsSingleDeskRepairable':
+                      item.studentChairsSingleDeskRepairable,
+                  'twoSeaterStudentDeskRepairable':
+                      item.twoSeaterStudentDeskRepairable,
+                  'threeSeaterStudentDeskRepairable':
+                      item.threeSeaterStudentDeskRepairable,
+                  'studentBenchesRepairable': item.studentBenchesRepairable,
+                  'teacherChairsRepairable': item.teacherChairsRepairable,
+                  'teacherTablesRepairable': item.teacherTablesRepairable,
+                  'almirahsRepairable': item.almirahsRepairable,
+                  'computersForLabRepairable': item.computersForLabRepairable,
+                  'computersForOfficeRepairable':
+                      item.computersForOfficeRepairable,
+                  'tabletSmartPhoneRepairable': item.tabletSmartPhoneRepairable,
+                  'laptopChromebookRepairable': item.laptopChromebookRepairable,
+                  'fireExtinguisherRepairable': item.fireExtinguisherRepairable,
+                  'scannerRepairable': item.scannerRepairable,
+                  'printerRepairable': item.printerRepairable,
+                  'multiMediaProjectorRepairable':
+                      item.multiMediaProjectorRepairable,
+                  'ledTvForStudentRepairable': item.ledTvForStudentRepairable,
+                  'blackboardsTotal': item.blackboardsTotal,
+                  'whiteBoardsTotal': item.whiteBoardsTotal,
+                  'smartBoardTotal': item.smartBoardTotal,
+                  'noticeBoardTotal': item.noticeBoardTotal,
+                  'studentChairsSingleDeskTotal':
+                      item.studentChairsSingleDeskTotal,
+                  'twoSeaterStudentDeskTotal': item.twoSeaterStudentDeskTotal,
+                  'threeSeaterStudentDeskTotal':
+                      item.threeSeaterStudentDeskTotal,
+                  'studentBenchesTotal': item.studentBenchesTotal,
+                  'teacherChairsTotal': item.teacherChairsTotal,
+                  'teacherTablesTotal': item.teacherTablesTotal,
+                  'almirahsTotal': item.almirahsTotal,
+                  'computersForLabTotal': item.computersForLabTotal,
+                  'computersForOfficeTotal': item.computersForOfficeTotal,
+                  'tabletSmartPhoneTotal': item.tabletSmartPhoneTotal,
+                  'laptopChromebookTotal': item.laptopChromebookTotal,
+                  'fireExtinguisherTotal': item.fireExtinguisherTotal,
+                  'scannerTotal': item.scannerTotal,
+                  'printerTotal': item.printerTotal,
+                  'multiMediaProjectorTotal': item.multiMediaProjectorTotal,
+                  'ledTvForStudentTotal': item.ledTvForStudentTotal
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<AscSectionCEntity> _ascSectionCEntityInsertionAdapter;
+
+  final UpdateAdapter<AscSectionCEntity> _ascSectionCEntityUpdateAdapter;
+
+  final DeletionAdapter<AscSectionCEntity> _ascSectionCEntityDeletionAdapter;
+
+  @override
+  Future<List<AscSectionCEntity>> findAllSectionCEntitiesList() async {
+    return _queryAdapter.queryList('SELECT * FROM SectionCEntity',
+        mapper: (Map<String, Object?> row) => AscSectionCEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            electricityAvailable: row['electricityAvailable'] as String,
+            reasonForNoElectricity: row['reasonForNoElectricity'] as String,
+            statusOfElectrification: row['statusOfElectrification'] as String,
+            electricitySource: row['electricitySource'] as String,
+            meterDetails: row['meterDetails'] as String,
+            noOfSolarPlates: row['noOfSolarPlates'] as int,
+            boundaryWallAvailable: row['boundaryWallAvailable'] as String,
+            heightOfBoundaryWall: row['heightOfBoundaryWall'] as String,
+            conditionOfBoundaryWall: row['conditionOfBoundaryWall'] as String,
+            waterAvailable: row['waterAvailable'] as String,
+            studentToiletFacility: row['studentToiletFacility'] as String,
+            staffToiletFacility: row['staffToiletFacility'] as String,
+            functionalToiletConditions:
+                row['functionalToiletConditions'] as String,
+            nonFunctionalToiletReasons:
+                row['nonFunctionalToiletReasons'] as String,
+            rampAvailable: row['rampAvailable'] as String,
+            handWashFacility: row['handWashFacility'] as String,
+            drinkingWaterSource: row['drinkingWaterSource'] as String,
+            drinkingWaterProvisionMode:
+                row['drinkingWaterProvisionMode'] as String,
+            toiletLockSystemAvailable:
+                row['toiletLockSystemAvailable'] as String,
+            specialNeedsToiletAvailable:
+                row['specialNeedsToiletAvailable'] as String,
+            studentsCanLockToilet: row['studentsCanLockToilet'] as String,
+            soapAvailableAtHandWash: row['soapAvailableAtHandWash'] as String,
+            functionalStudentToilets: row['functionalStudentToilets'] as int,
+            nonFunctionalStudentToilets:
+                row['nonFunctionalStudentToilets'] as int,
+            functionalStaffToilets: row['functionalStaffToilets'] as int,
+            nonFunctionalStaffToilets: row['nonFunctionalStaffToilets'] as int,
+            firstAidItemsAvailable: row['firstAidItemsAvailable'] as String,
+            libraryBooksCount: row['libraryBooksCount'] as int,
+            sportsEquipmentAvailable: row['sportsEquipmentAvailable'] as String,
+            treePlantationCount: row['treePlantationCount'] as int,
+            internetConnectionType: row['internetConnectionType'] as String,
+            internetSignalCoverage: row['internetSignalCoverage'] as String,
+            playGroundArea: row['playGroundArea'] as int,
+            computerLabAvailable: row['computerLabAvailable'] as String,
+            computerLabAttendantAvailable:
+                row['computerLabAttendantAvailable'] as String,
+            chemistryLabAvailable: row['chemistryLabAvailable'] as String,
+            chemistryLabAttendantAvailable:
+                row['chemistryLabAttendantAvailable'] as String,
+            biologyLabAvailable: row['biologyLabAvailable'] as String,
+            biologyLabAttendantAvailable:
+                row['biologyLabAttendantAvailable'] as String,
+            scienceLabAvailable: row['scienceLabAvailable'] as String,
+            scienceLabAttendantAvailable:
+                row['scienceLabAttendantAvailable'] as String,
+            physicsLabAvailable: row['physicsLabAvailable'] as String,
+            physicsLabAttendantAvailable:
+                row['physicsLabAttendantAvailable'] as String,
+            homeEconomicsLabAvailable:
+                row['homeEconomicsLabAvailable'] as String,
+            homeEconomicsLabAttendantAvailable:
+                row['homeEconomicsLabAttendantAvailable'] as String,
+            ictFacilityAvailable: row['ictFacilityAvailable'] as String,
+            digitalFacilityForOnlineTeaching:
+                row['digitalFacilityForOnlineTeaching'] as String,
+            medicalFirstAidBox: row['medicalFirstAidBox'] as String,
+            playGround: row['playGround'] as String,
+            library: row['library'] as String,
+            sportsEquipment: row['sportsEquipment'] as String,
+            treePlantation: row['treePlantation'] as String,
+            internetConnection: row['internetConnection'] as String,
+            mobileServiceAvailable: row['mobileServiceAvailable'] as String,
+            hostel: row['hostel'] as String,
+            canteen: row['canteen'] as String,
+            auditorium: row['auditorium'] as String,
+            noOfHostelRooms: row['noOfHostelRooms'] as String,
+            canteenAdministratedBy: row['canteenAdministratedBy'] as String,
+            auditoriumScreenSoundSystem:
+                row['auditoriumScreenSoundSystem'] as String,
+            blackboardsWorking: row['blackboardsWorking'] as int,
+            whiteBoardsWorking: row['whiteBoardsWorking'] as int,
+            smartBoardWorking: row['smartBoardWorking'] as int,
+            noticeBoardWorking: row['noticeBoardWorking'] as int,
+            studentChairsSingleDeskWorking:
+                row['studentChairsSingleDeskWorking'] as int,
+            twoSeaterStudentDeskWorking:
+                row['twoSeaterStudentDeskWorking'] as int,
+            threeSeaterStudentDeskWorking:
+                row['threeSeaterStudentDeskWorking'] as int,
+            studentBenchesWorking: row['studentBenchesWorking'] as int,
+            teacherChairsWorking: row['teacherChairsWorking'] as int,
+            teacherTablesWorking: row['teacherTablesWorking'] as int,
+            almirahsWorking: row['almirahsWorking'] as int,
+            computersForLabWorking: row['computersForLabWorking'] as int,
+            computersForOfficeWorking: row['computersForOfficeWorking'] as int,
+            tabletSmartPhoneWorking: row['tabletSmartPhoneWorking'] as int,
+            laptopChromebookWorking: row['laptopChromebookWorking'] as int,
+            fireExtinguisherWorking: row['fireExtinguisherWorking'] as int,
+            scannerWorking: row['scannerWorking'] as int,
+            printerWorking: row['printerWorking'] as int,
+            multiMediaProjectorWorking:
+                row['multiMediaProjectorWorking'] as int,
+            ledTvForStudentWorking: row['ledTvForStudentWorking'] as int,
+            blackboardsRepairable: row['blackboardsRepairable'] as int,
+            whiteBoardsRepairable: row['whiteBoardsRepairable'] as int,
+            smartBoardRepairable: row['smartBoardRepairable'] as int,
+            noticeBoardRepairable: row['noticeBoardRepairable'] as int,
+            studentChairsSingleDeskRepairable: row['studentChairsSingleDeskRepairable'] as int,
+            twoSeaterStudentDeskRepairable: row['twoSeaterStudentDeskRepairable'] as int,
+            threeSeaterStudentDeskRepairable: row['threeSeaterStudentDeskRepairable'] as int,
+            studentBenchesRepairable: row['studentBenchesRepairable'] as int,
+            teacherChairsRepairable: row['teacherChairsRepairable'] as int,
+            teacherTablesRepairable: row['teacherTablesRepairable'] as int,
+            almirahsRepairable: row['almirahsRepairable'] as int,
+            computersForLabRepairable: row['computersForLabRepairable'] as int,
+            computersForOfficeRepairable: row['computersForOfficeRepairable'] as int,
+            tabletSmartPhoneRepairable: row['tabletSmartPhoneRepairable'] as int,
+            laptopChromebookRepairable: row['laptopChromebookRepairable'] as int,
+            fireExtinguisherRepairable: row['fireExtinguisherRepairable'] as int,
+            scannerRepairable: row['scannerRepairable'] as int,
+            printerRepairable: row['printerRepairable'] as int,
+            multiMediaProjectorRepairable: row['multiMediaProjectorRepairable'] as int,
+            ledTvForStudentRepairable: row['ledTvForStudentRepairable'] as int,
+            blackboardsTotal: row['blackboardsTotal'] as int,
+            whiteBoardsTotal: row['whiteBoardsTotal'] as int,
+            smartBoardTotal: row['smartBoardTotal'] as int,
+            noticeBoardTotal: row['noticeBoardTotal'] as int,
+            studentChairsSingleDeskTotal: row['studentChairsSingleDeskTotal'] as int,
+            twoSeaterStudentDeskTotal: row['twoSeaterStudentDeskTotal'] as int,
+            threeSeaterStudentDeskTotal: row['threeSeaterStudentDeskTotal'] as int,
+            studentBenchesTotal: row['studentBenchesTotal'] as int,
+            teacherChairsTotal: row['teacherChairsTotal'] as int,
+            teacherTablesTotal: row['teacherTablesTotal'] as int,
+            almirahsTotal: row['almirahsTotal'] as int,
+            computersForLabTotal: row['computersForLabTotal'] as int,
+            computersForOfficeTotal: row['computersForOfficeTotal'] as int,
+            tabletSmartPhoneTotal: row['tabletSmartPhoneTotal'] as int,
+            laptopChromebookTotal: row['laptopChromebookTotal'] as int,
+            fireExtinguisherTotal: row['fireExtinguisherTotal'] as int,
+            scannerTotal: row['scannerTotal'] as int,
+            printerTotal: row['printerTotal'] as int,
+            multiMediaProjectorTotal: row['multiMediaProjectorTotal'] as int,
+            ledTvForStudentTotal: row['ledTvForStudentTotal'] as int));
+  }
+
+  @override
+  Future<AscSectionCEntity?> findSectionCEntityById(int id) async {
+    return _queryAdapter.query('SELECT * FROM SectionCEntity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionCEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            electricityAvailable: row['electricityAvailable'] as String,
+            reasonForNoElectricity: row['reasonForNoElectricity'] as String,
+            statusOfElectrification: row['statusOfElectrification'] as String,
+            electricitySource: row['electricitySource'] as String,
+            meterDetails: row['meterDetails'] as String,
+            noOfSolarPlates: row['noOfSolarPlates'] as int,
+            boundaryWallAvailable: row['boundaryWallAvailable'] as String,
+            heightOfBoundaryWall: row['heightOfBoundaryWall'] as String,
+            conditionOfBoundaryWall: row['conditionOfBoundaryWall'] as String,
+            waterAvailable: row['waterAvailable'] as String,
+            studentToiletFacility: row['studentToiletFacility'] as String,
+            staffToiletFacility: row['staffToiletFacility'] as String,
+            functionalToiletConditions:
+                row['functionalToiletConditions'] as String,
+            nonFunctionalToiletReasons:
+                row['nonFunctionalToiletReasons'] as String,
+            rampAvailable: row['rampAvailable'] as String,
+            handWashFacility: row['handWashFacility'] as String,
+            drinkingWaterSource: row['drinkingWaterSource'] as String,
+            drinkingWaterProvisionMode:
+                row['drinkingWaterProvisionMode'] as String,
+            toiletLockSystemAvailable:
+                row['toiletLockSystemAvailable'] as String,
+            specialNeedsToiletAvailable:
+                row['specialNeedsToiletAvailable'] as String,
+            studentsCanLockToilet: row['studentsCanLockToilet'] as String,
+            soapAvailableAtHandWash: row['soapAvailableAtHandWash'] as String,
+            functionalStudentToilets: row['functionalStudentToilets'] as int,
+            nonFunctionalStudentToilets:
+                row['nonFunctionalStudentToilets'] as int,
+            functionalStaffToilets: row['functionalStaffToilets'] as int,
+            nonFunctionalStaffToilets: row['nonFunctionalStaffToilets'] as int,
+            firstAidItemsAvailable: row['firstAidItemsAvailable'] as String,
+            libraryBooksCount: row['libraryBooksCount'] as int,
+            sportsEquipmentAvailable: row['sportsEquipmentAvailable'] as String,
+            treePlantationCount: row['treePlantationCount'] as int,
+            internetConnectionType: row['internetConnectionType'] as String,
+            internetSignalCoverage: row['internetSignalCoverage'] as String,
+            playGroundArea: row['playGroundArea'] as int,
+            computerLabAvailable: row['computerLabAvailable'] as String,
+            computerLabAttendantAvailable:
+                row['computerLabAttendantAvailable'] as String,
+            chemistryLabAvailable: row['chemistryLabAvailable'] as String,
+            chemistryLabAttendantAvailable:
+                row['chemistryLabAttendantAvailable'] as String,
+            biologyLabAvailable: row['biologyLabAvailable'] as String,
+            biologyLabAttendantAvailable:
+                row['biologyLabAttendantAvailable'] as String,
+            scienceLabAvailable: row['scienceLabAvailable'] as String,
+            scienceLabAttendantAvailable:
+                row['scienceLabAttendantAvailable'] as String,
+            physicsLabAvailable: row['physicsLabAvailable'] as String,
+            physicsLabAttendantAvailable:
+                row['physicsLabAttendantAvailable'] as String,
+            homeEconomicsLabAvailable:
+                row['homeEconomicsLabAvailable'] as String,
+            homeEconomicsLabAttendantAvailable:
+                row['homeEconomicsLabAttendantAvailable'] as String,
+            ictFacilityAvailable: row['ictFacilityAvailable'] as String,
+            digitalFacilityForOnlineTeaching:
+                row['digitalFacilityForOnlineTeaching'] as String,
+            medicalFirstAidBox: row['medicalFirstAidBox'] as String,
+            playGround: row['playGround'] as String,
+            library: row['library'] as String,
+            sportsEquipment: row['sportsEquipment'] as String,
+            treePlantation: row['treePlantation'] as String,
+            internetConnection: row['internetConnection'] as String,
+            mobileServiceAvailable: row['mobileServiceAvailable'] as String,
+            hostel: row['hostel'] as String,
+            canteen: row['canteen'] as String,
+            auditorium: row['auditorium'] as String,
+            noOfHostelRooms: row['noOfHostelRooms'] as String,
+            canteenAdministratedBy: row['canteenAdministratedBy'] as String,
+            auditoriumScreenSoundSystem:
+                row['auditoriumScreenSoundSystem'] as String,
+            blackboardsWorking: row['blackboardsWorking'] as int,
+            whiteBoardsWorking: row['whiteBoardsWorking'] as int,
+            smartBoardWorking: row['smartBoardWorking'] as int,
+            noticeBoardWorking: row['noticeBoardWorking'] as int,
+            studentChairsSingleDeskWorking:
+                row['studentChairsSingleDeskWorking'] as int,
+            twoSeaterStudentDeskWorking:
+                row['twoSeaterStudentDeskWorking'] as int,
+            threeSeaterStudentDeskWorking:
+                row['threeSeaterStudentDeskWorking'] as int,
+            studentBenchesWorking: row['studentBenchesWorking'] as int,
+            teacherChairsWorking: row['teacherChairsWorking'] as int,
+            teacherTablesWorking: row['teacherTablesWorking'] as int,
+            almirahsWorking: row['almirahsWorking'] as int,
+            computersForLabWorking: row['computersForLabWorking'] as int,
+            computersForOfficeWorking: row['computersForOfficeWorking'] as int,
+            tabletSmartPhoneWorking: row['tabletSmartPhoneWorking'] as int,
+            laptopChromebookWorking: row['laptopChromebookWorking'] as int,
+            fireExtinguisherWorking: row['fireExtinguisherWorking'] as int,
+            scannerWorking: row['scannerWorking'] as int,
+            printerWorking: row['printerWorking'] as int,
+            multiMediaProjectorWorking:
+                row['multiMediaProjectorWorking'] as int,
+            ledTvForStudentWorking: row['ledTvForStudentWorking'] as int,
+            blackboardsRepairable: row['blackboardsRepairable'] as int,
+            whiteBoardsRepairable: row['whiteBoardsRepairable'] as int,
+            smartBoardRepairable: row['smartBoardRepairable'] as int,
+            noticeBoardRepairable: row['noticeBoardRepairable'] as int,
+            studentChairsSingleDeskRepairable:
+                row['studentChairsSingleDeskRepairable'] as int,
+            twoSeaterStudentDeskRepairable:
+                row['twoSeaterStudentDeskRepairable'] as int,
+            threeSeaterStudentDeskRepairable: row['threeSeaterStudentDeskRepairable'] as int,
+            studentBenchesRepairable: row['studentBenchesRepairable'] as int,
+            teacherChairsRepairable: row['teacherChairsRepairable'] as int,
+            teacherTablesRepairable: row['teacherTablesRepairable'] as int,
+            almirahsRepairable: row['almirahsRepairable'] as int,
+            computersForLabRepairable: row['computersForLabRepairable'] as int,
+            computersForOfficeRepairable: row['computersForOfficeRepairable'] as int,
+            tabletSmartPhoneRepairable: row['tabletSmartPhoneRepairable'] as int,
+            laptopChromebookRepairable: row['laptopChromebookRepairable'] as int,
+            fireExtinguisherRepairable: row['fireExtinguisherRepairable'] as int,
+            scannerRepairable: row['scannerRepairable'] as int,
+            printerRepairable: row['printerRepairable'] as int,
+            multiMediaProjectorRepairable: row['multiMediaProjectorRepairable'] as int,
+            ledTvForStudentRepairable: row['ledTvForStudentRepairable'] as int,
+            blackboardsTotal: row['blackboardsTotal'] as int,
+            whiteBoardsTotal: row['whiteBoardsTotal'] as int,
+            smartBoardTotal: row['smartBoardTotal'] as int,
+            noticeBoardTotal: row['noticeBoardTotal'] as int,
+            studentChairsSingleDeskTotal: row['studentChairsSingleDeskTotal'] as int,
+            twoSeaterStudentDeskTotal: row['twoSeaterStudentDeskTotal'] as int,
+            threeSeaterStudentDeskTotal: row['threeSeaterStudentDeskTotal'] as int,
+            studentBenchesTotal: row['studentBenchesTotal'] as int,
+            teacherChairsTotal: row['teacherChairsTotal'] as int,
+            teacherTablesTotal: row['teacherTablesTotal'] as int,
+            almirahsTotal: row['almirahsTotal'] as int,
+            computersForLabTotal: row['computersForLabTotal'] as int,
+            computersForOfficeTotal: row['computersForOfficeTotal'] as int,
+            tabletSmartPhoneTotal: row['tabletSmartPhoneTotal'] as int,
+            laptopChromebookTotal: row['laptopChromebookTotal'] as int,
+            fireExtinguisherTotal: row['fireExtinguisherTotal'] as int,
+            scannerTotal: row['scannerTotal'] as int,
+            printerTotal: row['printerTotal'] as int,
+            multiMediaProjectorTotal: row['multiMediaProjectorTotal'] as int,
+            ledTvForStudentTotal: row['ledTvForStudentTotal'] as int),
+        arguments: [id]);
+  }
+
+  @override
+  Future<AscSectionCEntity?> findSectionCEntityByASCId(int ascId) async {
+    return _queryAdapter.query('SELECT * FROM SectionCEntity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionCEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            electricityAvailable: row['electricityAvailable'] as String,
+            reasonForNoElectricity: row['reasonForNoElectricity'] as String,
+            statusOfElectrification: row['statusOfElectrification'] as String,
+            electricitySource: row['electricitySource'] as String,
+            meterDetails: row['meterDetails'] as String,
+            noOfSolarPlates: row['noOfSolarPlates'] as int,
+            boundaryWallAvailable: row['boundaryWallAvailable'] as String,
+            heightOfBoundaryWall: row['heightOfBoundaryWall'] as String,
+            conditionOfBoundaryWall: row['conditionOfBoundaryWall'] as String,
+            waterAvailable: row['waterAvailable'] as String,
+            studentToiletFacility: row['studentToiletFacility'] as String,
+            staffToiletFacility: row['staffToiletFacility'] as String,
+            functionalToiletConditions:
+                row['functionalToiletConditions'] as String,
+            nonFunctionalToiletReasons:
+                row['nonFunctionalToiletReasons'] as String,
+            rampAvailable: row['rampAvailable'] as String,
+            handWashFacility: row['handWashFacility'] as String,
+            drinkingWaterSource: row['drinkingWaterSource'] as String,
+            drinkingWaterProvisionMode:
+                row['drinkingWaterProvisionMode'] as String,
+            toiletLockSystemAvailable:
+                row['toiletLockSystemAvailable'] as String,
+            specialNeedsToiletAvailable:
+                row['specialNeedsToiletAvailable'] as String,
+            studentsCanLockToilet: row['studentsCanLockToilet'] as String,
+            soapAvailableAtHandWash: row['soapAvailableAtHandWash'] as String,
+            functionalStudentToilets: row['functionalStudentToilets'] as int,
+            nonFunctionalStudentToilets:
+                row['nonFunctionalStudentToilets'] as int,
+            functionalStaffToilets: row['functionalStaffToilets'] as int,
+            nonFunctionalStaffToilets: row['nonFunctionalStaffToilets'] as int,
+            firstAidItemsAvailable: row['firstAidItemsAvailable'] as String,
+            libraryBooksCount: row['libraryBooksCount'] as int,
+            sportsEquipmentAvailable: row['sportsEquipmentAvailable'] as String,
+            treePlantationCount: row['treePlantationCount'] as int,
+            internetConnectionType: row['internetConnectionType'] as String,
+            internetSignalCoverage: row['internetSignalCoverage'] as String,
+            playGroundArea: row['playGroundArea'] as int,
+            computerLabAvailable: row['computerLabAvailable'] as String,
+            computerLabAttendantAvailable:
+                row['computerLabAttendantAvailable'] as String,
+            chemistryLabAvailable: row['chemistryLabAvailable'] as String,
+            chemistryLabAttendantAvailable:
+                row['chemistryLabAttendantAvailable'] as String,
+            biologyLabAvailable: row['biologyLabAvailable'] as String,
+            biologyLabAttendantAvailable:
+                row['biologyLabAttendantAvailable'] as String,
+            scienceLabAvailable: row['scienceLabAvailable'] as String,
+            scienceLabAttendantAvailable:
+                row['scienceLabAttendantAvailable'] as String,
+            physicsLabAvailable: row['physicsLabAvailable'] as String,
+            physicsLabAttendantAvailable:
+                row['physicsLabAttendantAvailable'] as String,
+            homeEconomicsLabAvailable:
+                row['homeEconomicsLabAvailable'] as String,
+            homeEconomicsLabAttendantAvailable:
+                row['homeEconomicsLabAttendantAvailable'] as String,
+            ictFacilityAvailable: row['ictFacilityAvailable'] as String,
+            digitalFacilityForOnlineTeaching:
+                row['digitalFacilityForOnlineTeaching'] as String,
+            medicalFirstAidBox: row['medicalFirstAidBox'] as String,
+            playGround: row['playGround'] as String,
+            library: row['library'] as String,
+            sportsEquipment: row['sportsEquipment'] as String,
+            treePlantation: row['treePlantation'] as String,
+            internetConnection: row['internetConnection'] as String,
+            mobileServiceAvailable: row['mobileServiceAvailable'] as String,
+            hostel: row['hostel'] as String,
+            canteen: row['canteen'] as String,
+            auditorium: row['auditorium'] as String,
+            noOfHostelRooms: row['noOfHostelRooms'] as String,
+            canteenAdministratedBy: row['canteenAdministratedBy'] as String,
+            auditoriumScreenSoundSystem:
+                row['auditoriumScreenSoundSystem'] as String,
+            blackboardsWorking: row['blackboardsWorking'] as int,
+            whiteBoardsWorking: row['whiteBoardsWorking'] as int,
+            smartBoardWorking: row['smartBoardWorking'] as int,
+            noticeBoardWorking: row['noticeBoardWorking'] as int,
+            studentChairsSingleDeskWorking:
+                row['studentChairsSingleDeskWorking'] as int,
+            twoSeaterStudentDeskWorking:
+                row['twoSeaterStudentDeskWorking'] as int,
+            threeSeaterStudentDeskWorking:
+                row['threeSeaterStudentDeskWorking'] as int,
+            studentBenchesWorking: row['studentBenchesWorking'] as int,
+            teacherChairsWorking: row['teacherChairsWorking'] as int,
+            teacherTablesWorking: row['teacherTablesWorking'] as int,
+            almirahsWorking: row['almirahsWorking'] as int,
+            computersForLabWorking: row['computersForLabWorking'] as int,
+            computersForOfficeWorking: row['computersForOfficeWorking'] as int,
+            tabletSmartPhoneWorking: row['tabletSmartPhoneWorking'] as int,
+            laptopChromebookWorking: row['laptopChromebookWorking'] as int,
+            fireExtinguisherWorking: row['fireExtinguisherWorking'] as int,
+            scannerWorking: row['scannerWorking'] as int,
+            printerWorking: row['printerWorking'] as int,
+            multiMediaProjectorWorking:
+                row['multiMediaProjectorWorking'] as int,
+            ledTvForStudentWorking: row['ledTvForStudentWorking'] as int,
+            blackboardsRepairable: row['blackboardsRepairable'] as int,
+            whiteBoardsRepairable: row['whiteBoardsRepairable'] as int,
+            smartBoardRepairable: row['smartBoardRepairable'] as int,
+            noticeBoardRepairable: row['noticeBoardRepairable'] as int,
+            studentChairsSingleDeskRepairable:
+                row['studentChairsSingleDeskRepairable'] as int,
+            twoSeaterStudentDeskRepairable:
+                row['twoSeaterStudentDeskRepairable'] as int,
+            threeSeaterStudentDeskRepairable: row['threeSeaterStudentDeskRepairable'] as int,
+            studentBenchesRepairable: row['studentBenchesRepairable'] as int,
+            teacherChairsRepairable: row['teacherChairsRepairable'] as int,
+            teacherTablesRepairable: row['teacherTablesRepairable'] as int,
+            almirahsRepairable: row['almirahsRepairable'] as int,
+            computersForLabRepairable: row['computersForLabRepairable'] as int,
+            computersForOfficeRepairable: row['computersForOfficeRepairable'] as int,
+            tabletSmartPhoneRepairable: row['tabletSmartPhoneRepairable'] as int,
+            laptopChromebookRepairable: row['laptopChromebookRepairable'] as int,
+            fireExtinguisherRepairable: row['fireExtinguisherRepairable'] as int,
+            scannerRepairable: row['scannerRepairable'] as int,
+            printerRepairable: row['printerRepairable'] as int,
+            multiMediaProjectorRepairable: row['multiMediaProjectorRepairable'] as int,
+            ledTvForStudentRepairable: row['ledTvForStudentRepairable'] as int,
+            blackboardsTotal: row['blackboardsTotal'] as int,
+            whiteBoardsTotal: row['whiteBoardsTotal'] as int,
+            smartBoardTotal: row['smartBoardTotal'] as int,
+            noticeBoardTotal: row['noticeBoardTotal'] as int,
+            studentChairsSingleDeskTotal: row['studentChairsSingleDeskTotal'] as int,
+            twoSeaterStudentDeskTotal: row['twoSeaterStudentDeskTotal'] as int,
+            threeSeaterStudentDeskTotal: row['threeSeaterStudentDeskTotal'] as int,
+            studentBenchesTotal: row['studentBenchesTotal'] as int,
+            teacherChairsTotal: row['teacherChairsTotal'] as int,
+            teacherTablesTotal: row['teacherTablesTotal'] as int,
+            almirahsTotal: row['almirahsTotal'] as int,
+            computersForLabTotal: row['computersForLabTotal'] as int,
+            computersForOfficeTotal: row['computersForOfficeTotal'] as int,
+            tabletSmartPhoneTotal: row['tabletSmartPhoneTotal'] as int,
+            laptopChromebookTotal: row['laptopChromebookTotal'] as int,
+            fireExtinguisherTotal: row['fireExtinguisherTotal'] as int,
+            scannerTotal: row['scannerTotal'] as int,
+            printerTotal: row['printerTotal'] as int,
+            multiMediaProjectorTotal: row['multiMediaProjectorTotal'] as int,
+            ledTvForStudentTotal: row['ledTvForStudentTotal'] as int),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteCFById(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM SectionCEntity WHERE id = ?1',
+        arguments: [id]);
+  }
+
+  @override
+  Future<int> insertCF(AscSectionCEntity cf) {
+    return _ascSectionCEntityInsertionAdapter.insertAndReturnId(
+        cf, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> updateCF(AscSectionCEntity cf) async {
+    await _ascSectionCEntityUpdateAdapter.update(cf, OnConflictStrategy.abort);
+  }
+
+  @override
+  Future<void> deleteCF(AscSectionCEntity cf) async {
+    await _ascSectionCEntityDeletionAdapter.delete(cf);
   }
 }
 

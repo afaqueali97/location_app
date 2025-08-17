@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_b_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_d_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_e_controller.dart';
+import 'package:rsu_mobile/controllers/screens/school/asc_section_c_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_d_model.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_e_model.dart';
@@ -27,9 +28,10 @@ class ASCFormMainScreenController extends GetxController {
   //TODO: Initialize your section controllers here
   ASCSectionAController ascSectionAController = ASCSectionAController();
   AscSectionBController ascSectionBController = AscSectionBController();
-  AscSectionGController ascSectionGController = AscSectionGController();
+  AscSectionCController ascSectionCController = AscSectionCController();
   AscSectionDController ascSectionDController = AscSectionDController();
   AscSectionEController ascSectionEController = AscSectionEController();
+  AscSectionGController ascSectionGController = AscSectionGController();
   AscSectionHController ascSectionHController = AscSectionHController();
   AscSectionIController ascSectionIController = AscSectionIController();
 
@@ -49,8 +51,8 @@ class ASCFormMainScreenController extends GetxController {
     if (Get.arguments != null && Get.arguments is List) {
       await resumeProgress(ascId: Get.arguments[0], sectionIndex: Get.arguments[1]);
     }
-    ascForm.currentSectionId = 4;
-    currentSection.value = 4;
+    // ascForm.currentSectionId = 1;
+    // currentSection.value = 1;
     UserSession.isDataChanged.value = false;
     super.onInit();
   }
@@ -126,7 +128,7 @@ class ASCFormMainScreenController extends GetxController {
     final populateFunctions = <void Function()>[
       () => ascSectionAController.populateSectionAData(ascForm.ascSectionA),
       () => ascSectionBController.populateSectionBData(ascForm.ascSectionB),
-      () {},
+      () => ascSectionCController.populateSectionCData(ascForm.sectionCModel),
       () => ascSectionDController.populateData(ascForm.ascSectionDModel),
       () => ascSectionEController.populateSectionE(ascForm.ascSectionEModel),
       () {},
@@ -151,6 +153,8 @@ class ASCFormMainScreenController extends GetxController {
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
       case 6:
         ascForm.ascSectionG = await ascSectionGController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionG.isEmpty) return false;
+      case 2:
+        ascForm.sectionCModel = await ascSectionCController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.sectionCModel.isEmpty) return false;
       case 3:
         AscSectionDModel d = await ascSectionDController.onSubmitPressed(ascId: ascForm.id??0);
         if(d.isEmpty) {
@@ -166,6 +170,8 @@ class ASCFormMainScreenController extends GetxController {
         } else {
           ascForm.ascSectionEModel = e;
         }
+      case 6:
+        ascForm.ascSectionG = await ascSectionGController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionG.isEmpty) return false;
       case 7:
         ascForm.sectionHModel = await ascSectionHController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.sectionHModel.isEmpty) return false;
       case 8:
@@ -197,7 +203,7 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0: ascSectionAController.removeFocus(); break;
       case 1: ascSectionBController.removeFocus(); break;
-      // case 2: ascSectionCController.removeFocus(); break;
+      case 2: ascSectionCController.removeFocus(); break;
       case 3: ascSectionDController.removeFocus(); break;
       case 4: ascSectionEController.removeFocus(); break;
       // case 5: ascSectionFController.removeFocus(); break;

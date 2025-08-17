@@ -68,13 +68,14 @@ class MultiSelectionCheckbox extends StatelessWidget {
             if (!isSelected) {
               if(controller.maxSelection==1) {
                 controller.selectedItems.value = [item];
-                if(onChange != null)onChange!(item);
+                // if(onChange != null)onChange!(item);
               } else if(controller.selectedItems.length<controller.maxSelection){
                 controller.selectedItems.add((item));
               }
             } else if(controller.maxSelection!=1){
               controller.selectedItems.remove(item);
             }
+            if (onChange != null) {onChange!(item);}
             controller.validate();
           }
         },

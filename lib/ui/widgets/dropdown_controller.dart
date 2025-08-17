@@ -4,6 +4,7 @@ import 'package:rsu_mobile/utils/user_session.dart';
 
 import '../../controllers/widgets/text_field_manager.dart';
 import '../../utils/text_filter.dart';
+import '../../models/item_model.dart';
 
 /// Created By: Amjad Jamali Created on 13-Aug-2025
 class DropdownController {
@@ -47,6 +48,10 @@ class DropdownController {
   void clear(){
     items.clear();
     selectedItem.value = null;
+  }
+
+  void selectItemByTitle(String title) {
+    selectedItem.value = items.firstWhereOrNull((item) => item is ItemModel && item.title == title);
   }
 
   bool get isOtherSpecifySelected => selectedItem.value.toString() == 'Other';

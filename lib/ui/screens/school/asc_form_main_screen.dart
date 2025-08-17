@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_main_screen_controller.dart';
+import 'package:rsu_mobile/ui/screens/school/asc_section_c.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_section_a.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_section_d.dart';
 import 'package:rsu_mobile/ui/screens/school/asc_section_e.dart';
@@ -127,13 +128,14 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
     switch(controller.currentSection.value){
       case 0: return ASCSectionA(controller: controller.ascSectionAController);
       case 1: return AscSectionB(controller: controller.ascSectionBController);
-      case 6: return AscSectionG(controller: controller.ascSectionGController);
+      case 2: return ASCSectionC(controller: controller.ascSectionCController);
       case 3: return AscSectionD(controller: controller.ascSectionDController);
       case 4: return AscSectionE(controller: controller.ascSectionEController);
+      case 6: return AscSectionG(controller: controller.ascSectionGController);
       case 7: return AscSectionH(controller: controller.ascSectionHController);
       case 8: return AscSectionI(controller: controller.ascSectionIController);
       default:
-        return Text('ASC${controller.sections[controller.currentSection.value].id}Section is Not Created');
+        return Text('ASC ${controller.sections[controller.currentSection.value].id} Section is Not Created');
     }
   }
 
