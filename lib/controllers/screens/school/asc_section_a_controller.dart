@@ -229,7 +229,7 @@ class ASCSectionAController {
         ..adoptedPhone = numberOfAdopterTFM.controller.text
         ..schoolDuration = schoolCLoseDurationDDC.selectedItem.value?.title ?? ''
         ..majorReason = schoolReasonCloseDDC.selectedItem.value?.title ?? ''
-        ..adoptedDate = dateOfAdopterDTM.dateTime.toString()
+        ..adoptedDate = dateOfAdopterDTM.dateTime.toString().split(" ").first
         ..chtGazzetedOfficer = isCHTGazzetedOfficerMSC.selectedItem.title
         ..noOfFeederSchool = noOfFeedersTFM.controller.text
         ..nameOfCHT = nameOfCHTTFM.controller.text
@@ -300,7 +300,6 @@ class ASCSectionAController {
       isValid &= nameOfAdopterTFM.validate();
       isValid &= numberOfAdopterTFM.validate();
     }
-    Log.debug('ASC Section A Validation: $isValid', tag: "ASC_SECTION_A_CONTROLLER");
     return isValid;
   }
 
@@ -312,14 +311,12 @@ class ASCSectionAController {
       isValid &= school.type.isNotEmpty;
       isValid &= school.distance.isNotEmpty;
     }
-    Log.debug('ASC Section A Adjacent School Validation: $isValid', tag: "ASC_SECTION_A_CONTROLLER");
     return isValid;
   }
 
   void populateSectionAData(AscSectionAModel ascSectionA) async{
+    // Log.debug('Populate ASC Section A Data: ${ascSectionA.toJson()}', tag: "ASC_SECTION_A_CONTROLLER");
     generalInfoModel = ascSectionA;
-    visitDateTFM.controller.text = ascSectionA.visitDate;
-    yearTFM.controller.text = ascSectionA.year;
     latitudeTFM.controller.text = ascSectionA.latitude;
     longitudeTFM.controller.text = ascSectionA.longitude;
     clusterCodeTFM.controller.text = ascSectionA.clusterCode;
@@ -339,10 +336,12 @@ class ASCSectionAController {
     numberOfAdopterTFM.controller.text = ascSectionA.adoptedPhone;
 
     // Set the date format
-    visitDateTFM.controller.text = ascSectionA.visitDate;
-    yearTFM.controller.text = ascSectionA.year;
+    if(ascSectionA.visitDate.isNotEmpty){
+      visitDateTFM.controller.text = ascSectionA.visitDate.formatDateWithDays;
+      yearTFM.controller.text = ascSectionA.year;
+    }
     dateOfAdopterDTM.formattedDateTime.value =  ascSectionA.adoptedDate.formatDate;
-
+    dateOfAdopterDTM.dateTime = ascSectionA.adoptedDate.parseToDateTime;
 
     // Populate dropdowns with existing data
     districtDDC.selectedItem.value = districtDDC.items.firstWhereOrNull((item) => item.title == ascSectionA.district);
@@ -355,8 +354,11 @@ class ASCSectionAController {
     schoolAdministrationDDC.selectedItem.value = schoolAdministrationDDC.items.firstWhereOrNull((item) => item.title == ascSectionA.schoolAdministration);
     semisCodeDDC.selectedItem.value = semisCodeDDC.items.firstWhereOrNull((item) => item.title == ascSectionA.semisCode);
     schoolStatusDetailDDC.selectedItem.value = DummyData.getSchoolStatus.firstWhereOrNull((item) => item.title == ascSectionA.schoolDetail);
+    if(schoolStatusDetailDDC.selectedItem.value?.id == '2') {
+      schoolCLoseDurationDDC.selectedItem.value = DummyData.getDurationClose.firstWhereOrNull((item) => item.title == ascSectionA.schoolDuration);
+      schoolReasonCloseDDC.selectedItem.value = DummyData.getMajorReasonClose.firstWhereOrNull((item) => item.title == ascSectionA.majorReason);
+    }
     isBranchSchoolDDC.selectedItem.value = DummyData.getYesNoChoices.firstWhereOrNull((item) => item.title == ascSectionA.isBranchSchool);
-    schoolCLoseDurationDDC.selectedItem.value = DummyData.getDurationClose.firstWhereOrNull((item) => item.title == ascSectionA.schoolDuration);
     isCampusSchoolDDC.selectedItem.value = DummyData.getYesNoChoices.firstWhereOrNull((item) => item.title == ascSectionA.isCampusSchool);
 
     // Populate multi-select checkboxes with existing data

@@ -23,7 +23,6 @@ class ImageEntity {
 
   final String imageId;
   final String path;
-
   final String imageData;
   final String createdBy;
   final String name;

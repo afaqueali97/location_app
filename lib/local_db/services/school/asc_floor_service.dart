@@ -8,6 +8,7 @@ import 'package:rsu_mobile/models/asc_form/asc_section_c_model.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
+import '../../../models/asc_form/asc_section_f_model.dart';
 import '../../../models/asc_form/asc_section_g_model.dart';
 import '../../../models/asc_form/asc_section_h_model.dart';
 import '../../../models/asc_form/asc_section_b_model.dart';
@@ -15,6 +16,7 @@ import '../../../utils/log.dart';
 import '../../app_db_client.dart';
 import '../../rsu_database.dart';
 import 'asc_g_section_floor_service.dart';
+import 'asc_section_f_floor_service.dart';
 import 'asc_section_floor_service.dart';
 import 'asc_section_a_floor_service.dart';
 import 'asc_section_i_floor_service.dart';
@@ -53,6 +55,12 @@ class ASCFloorService {
         final ascSectionCEntity = await AscSectionCFloorService().getSectionCModelByASCId(ascId: ascEntity.id!);
         if (ascSectionCEntity != null) {
           ascObject.sectionCModel = ascSectionCEntity;
+        }
+
+        // Load Section F
+        final ascSectionFModel = await AscSectionFFloorService().getAscSectionFByASCId(ascId: ascEntity.id!);
+        if (ascSectionFModel != null) {
+          ascObject.ascSectionF = ascSectionFModel;
         }
 
         // Load Section G
@@ -104,7 +112,6 @@ class ASCFloorService {
   Future<int> _saveASC({required ASCModel asc}) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
 
-    //TODO First save all related entities
     // asc.generalInformation.id = await database.giDao.insertGI(asc.generalInformation.toEntity());
 
     final ascEntity = ASCEntity(
@@ -131,6 +138,7 @@ class ASCFloorService {
     final ascSectionB = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
     final ascSectionCModel = await AscSectionCFloorService().getSectionCModelByASCId(ascId: ascEntity.id!);
     final ascSectionG = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!);
+    final ascSectionF = await AscSectionFFloorService().getAscSectionFByASCId(ascId: ascEntity.id!);
     final ascSectionH = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
     final ascSectionI = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
 
@@ -138,6 +146,7 @@ class ASCFloorService {
     ascModel.ascSectionB = ascSectionB ?? AscSectionBModel();
     ascModel.sectionCModel = ascSectionCModel ?? AscSectionCModel();
     ascModel.ascSectionG = ascSectionG ?? AscSectionGModel();
+    ascModel.ascSectionF = ascSectionF ?? AscSectionFModel();
     ascModel.sectionHModel = ascSectionH ?? SectionHModel();
     ascModel.ascSectionI = ascSectionI ?? AscSectionIModel();
 
@@ -171,9 +180,18 @@ class ASCFloorService {
     } catch (_) {}
   }
 
+  //Todo : Delete ASC Section here
   Future<void> deleteASCById(int ascId) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     await database.ascDao.deleteASCById(ascId);
+    // Delete related sections
+    await database.ascSectionADao.deleteASCSectionAById(ascId);
+    await database.ascSectionBDao.deleteAscSectionBById(ascId);
+    await database.ascSectionCDao.deleteCFById(ascId);
     await database.ascSectionDDao.deleteAscSectionDByAscId(ascId);
+    await database.ascSectionEDao.deleteAscSectionEByAscId(ascId);
+    await database.ascSectionFDao.deleteAscSectionFById(ascId);
+    await database.ascSectionGDao.deleteAscSectionGById(ascId);
+    await database.ascSectionIDao.deleteAscSectionIById(ascId);
   }
 }

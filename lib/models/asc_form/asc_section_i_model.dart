@@ -14,6 +14,7 @@ class AscSectionIModel{
   String date = '';
   List<ImageModel> ascImage = [];
   String dataEnumerator = '';
+  String isAddEnumerator = '';
   String dataEnumName = '';
   String dataEnumCnic = '';
   String dataEnumPhone = '';
@@ -35,6 +36,7 @@ class AscSectionIModel{
     this.designationOtherSpecify = '',
     this.date = '',
     this.dataEnumerator = '',
+    this.isAddEnumerator = '',
     this.dataEnumName = '',
     this.dataEnumCnic = '',
     this.dataEnumPhone = '',
@@ -61,6 +63,7 @@ class AscSectionIModel{
       'designation_other_specify': designationOtherSpecify,
       'date': date,
       'dataEnumerator': dataEnumerator,
+      'isAddEnumerator': isAddEnumerator,
       'dataEnumName': dataEnumName,
       'dataEnumCnic': dataEnumCnic,
       'dataEnumPhone': dataEnumPhone,
@@ -82,6 +85,7 @@ class AscSectionIModel{
       designationOtherSpecify: json['designation_other_specify'] ?? '',
       date: json['date'] ?? '',
       dataEnumerator: json['dataEnumerator'] ?? '',
+      isAddEnumerator: json['isAddEnumerator'] ?? '',
       dataEnumName: json['dataEnumName'] ?? '',
       dataEnumCnic: json['dataEnumCnic'] ?? '',
       dataEnumPhone: json['dataEnumPhone'] ?? '',
@@ -103,6 +107,7 @@ class AscSectionIModel{
       designationOtherSpecify: entity.designationOtherSpecify,
       date: entity.date,
       dataEnumerator: entity.dataEnumerator,
+      isAddEnumerator: entity.isAddEnumerator,
       dataEnumName: entity.dataEnumName,
       dataEnumCnic: entity.dataEnumCnic,
       dataEnumPhone: entity.dataEnumPhone,
@@ -113,6 +118,7 @@ class AscSectionIModel{
 
   AscSectionIEntity toEntity() {
     return AscSectionIEntity(
+      id: id,
       ascId: ascId,
       name: name,
       cnic: cnic,
@@ -123,6 +129,7 @@ class AscSectionIModel{
       designationOtherSpecify: designationOtherSpecify,
       date: date,
       dataEnumerator: dataEnumerator,
+      isAddEnumerator: isAddEnumerator,
       dataEnumName: dataEnumName,
       dataEnumCnic: dataEnumCnic,
       dataEnumPhone: dataEnumPhone,

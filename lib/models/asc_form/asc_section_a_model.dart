@@ -249,6 +249,7 @@ class AscSectionAModel {
 
   AscSectionAEntity toEntity() {
     return AscSectionAEntity(
+      id: id,
       ascId: ascId,
       visitDate: visitDate,
       year: year,

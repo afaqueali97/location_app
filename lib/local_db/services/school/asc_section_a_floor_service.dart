@@ -2,6 +2,7 @@ import 'package:rsu_mobile/local_db/entities/school/asc_section_a_entity.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
 import '../../../models/asc_form/asc_section_a_model.dart';
+import '../../../utils/log.dart';
 import '../../app_db_client.dart';
 import '../../rsu_database.dart';
 

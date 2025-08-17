@@ -12,6 +12,7 @@ import '../../widgets/custom_scaffold.dart';
 import '../../widgets/custom_steps_widget.dart';
 import '../../widgets/general_button.dart';
 import 'asc_section_b.dart';
+import 'asc_section_f.dart';
 import 'asc_section_g.dart';
 import 'asc_section_h.dart';
 import 'asc_section_i.dart';
@@ -132,6 +133,7 @@ class ASCFormMainScreen extends GetView<ASCFormMainScreenController> {
       case 3: return AscSectionD(controller: controller.ascSectionDController);
       case 4: return AscSectionE(controller: controller.ascSectionEController);
       case 6: return AscSectionG(controller: controller.ascSectionGController);
+      case 5: return AscSectionF(controller: controller.ascSectionFController);
       case 7: return AscSectionH(controller: controller.ascSectionHController);
       case 8: return AscSectionI(controller: controller.ascSectionIController);
       default:

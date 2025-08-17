@@ -199,7 +199,7 @@ class CustomBrowseImageWidget extends StatelessWidget {
             // pd.dismissDialog();
             // var compressedImage = await CommonCode().compressImage(file, quality: 70);
             String imageData = base64Encode(compressImage.readAsBytesSync());
-            controller.urls.add(ImageModel(id: '', filePath: compressImage.path,imageData: imageData));
+            controller.urls.add(ImageModel(imageId: '', filePath: compressImage.path,imageData: imageData));
 
           }
         }
@@ -211,7 +211,7 @@ class CustomBrowseImageWidget extends StatelessWidget {
           if (uri.isNotEmpty) {
             compressImage = await CommonCode().compressImage(File(uri));
             if (compressImage.existsSync()) {
-              controller.urls.add(ImageModel(id: '', filePath: compressImage.path));
+              controller.urls.add(ImageModel(imageId: '', filePath: compressImage.path));
             }
           }
         }

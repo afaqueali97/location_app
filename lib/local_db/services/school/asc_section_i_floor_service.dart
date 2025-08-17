@@ -29,9 +29,8 @@ class AscSectionIFloorService {
     int id = await database.ascSectionIDao.insertAscSectionI(ascSectionI.toEntity());
     if(id > 0) {
       for(var image in ascSectionI.ascImage){
-        image.id = DateTime.now().millisecondsSinceEpoch.toString(); // Generate a unique ID for the image
-        image.ascId= id; // Ensure unique ID for the image
-        await ImagesFloorService().saveImage(image);
+        image.ascId= id;
+        image.id = await ImagesFloorService().saveImage(image);
       }
     }
     return id;
@@ -44,7 +43,7 @@ class AscSectionIFloorService {
     AscSectionIEntity? entity = await database.ascSectionIDao.findAscSectionIByASCId(ascId);
     if(entity != null){
       AscSectionIModel ascSectionI =AscSectionIModel.fromEntity(entity);
-      ascSectionI.ascImage = await ImagesFloorService().getImagesList(ascId: ascSectionI.id!.toString());
+      ascSectionI.ascImage = await ImagesFloorService().getImagesList(ascId: ascSectionI.id!);
       return ascSectionI;
     }
     return null;

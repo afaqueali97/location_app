@@ -86,15 +86,17 @@ class _$RSUDatabase extends RSUDatabase {
 
   AscSectionEDao? _ascSectionEDaoInstance;
 
+  AscSectionFDao? _ascSectionFDaoInstance;
+
+  AscSectionGDao? _ascSectionGDaoInstance;
+
+  SectionHDao? _sectionHDaoInstance;
+
   AscSectionIDao? _ascSectionIDaoInstance;
 
   MetadataDao? _metadataDaoInstance;
 
-  AscSectionGDao? _ascSectionGDaoInstance;
-
   ImageDao? _imageDaoInstance;
-
-  SectionHDao? _sectionHDaoInstance;
 
   Future<sqflite.Database> open(
     String path,
@@ -126,39 +128,43 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `asc_section_b_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `totalArea` TEXT NOT NULL, `totalRooms` TEXT NOT NULL, `totalClassRooms` TEXT NOT NULL, `primary` TEXT NOT NULL, `postPrimary` TEXT NOT NULL, `sharedBuildingSemisId` TEXT NOT NULL, `buildingAvailability` TEXT NOT NULL, `buildingOwnership` TEXT NOT NULL, `buildingOwnershipOtherSpecify` TEXT NOT NULL, `isSchoolSecurityType` TEXT NOT NULL, `typeOfBuilding` TEXT NOT NULL, `buildingCondition` TEXT NOT NULL, `isSchoolMainGate` TEXT NOT NULL, `ifHasSecurity` TEXT NOT NULL, `ifHasSecurityOtherSpecify` TEXT NOT NULL, `hasRoomFacilities` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `asc_section_i_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `name` TEXT NOT NULL, `cnic` TEXT NOT NULL, `phone` TEXT NOT NULL, `email` TEXT NOT NULL, `gender` TEXT NOT NULL, `designation` TEXT NOT NULL, `designationOtherSpecify` TEXT NOT NULL, `date` TEXT NOT NULL, `dataEnumerator` TEXT NOT NULL, `dataEnumName` TEXT NOT NULL, `dataEnumCnic` TEXT NOT NULL, `dataEnumPhone` TEXT NOT NULL, `remarks` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+            'CREATE TABLE IF NOT EXISTS `SectionCEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `electricityAvailable` TEXT NOT NULL, `reasonForNoElectricity` TEXT NOT NULL, `statusOfElectrification` TEXT NOT NULL, `electricitySource` TEXT NOT NULL, `meterDetails` TEXT NOT NULL, `noOfSolarPlates` INTEGER NOT NULL, `boundaryWallAvailable` TEXT NOT NULL, `heightOfBoundaryWall` TEXT NOT NULL, `conditionOfBoundaryWall` TEXT NOT NULL, `waterAvailable` TEXT NOT NULL, `studentToiletFacility` TEXT NOT NULL, `staffToiletFacility` TEXT NOT NULL, `functionalToiletConditions` TEXT NOT NULL, `nonFunctionalToiletReasons` TEXT NOT NULL, `rampAvailable` TEXT NOT NULL, `handWashFacility` TEXT NOT NULL, `drinkingWaterSource` TEXT NOT NULL, `drinkingWaterProvisionMode` TEXT NOT NULL, `toiletLockSystemAvailable` TEXT NOT NULL, `specialNeedsToiletAvailable` TEXT NOT NULL, `studentsCanLockToilet` TEXT NOT NULL, `soapAvailableAtHandWash` TEXT NOT NULL, `functionalStudentToilets` INTEGER NOT NULL, `nonFunctionalStudentToilets` INTEGER NOT NULL, `functionalStaffToilets` INTEGER NOT NULL, `nonFunctionalStaffToilets` INTEGER NOT NULL, `firstAidItemsAvailable` TEXT NOT NULL, `libraryBooksCount` INTEGER NOT NULL, `sportsEquipmentAvailable` TEXT NOT NULL, `treePlantationCount` INTEGER NOT NULL, `internetConnectionType` TEXT NOT NULL, `internetSignalCoverage` TEXT NOT NULL, `playGroundArea` INTEGER NOT NULL, `computerLabAvailable` TEXT NOT NULL, `computerLabAttendantAvailable` TEXT NOT NULL, `chemistryLabAvailable` TEXT NOT NULL, `chemistryLabAttendantAvailable` TEXT NOT NULL, `biologyLabAvailable` TEXT NOT NULL, `biologyLabAttendantAvailable` TEXT NOT NULL, `scienceLabAvailable` TEXT NOT NULL, `scienceLabAttendantAvailable` TEXT NOT NULL, `physicsLabAvailable` TEXT NOT NULL, `physicsLabAttendantAvailable` TEXT NOT NULL, `homeEconomicsLabAvailable` TEXT NOT NULL, `homeEconomicsLabAttendantAvailable` TEXT NOT NULL, `ictFacilityAvailable` TEXT NOT NULL, `digitalFacilityForOnlineTeaching` TEXT NOT NULL, `medicalFirstAidBox` TEXT NOT NULL, `playGround` TEXT NOT NULL, `library` TEXT NOT NULL, `sportsEquipment` TEXT NOT NULL, `treePlantation` TEXT NOT NULL, `internetConnection` TEXT NOT NULL, `mobileServiceAvailable` TEXT NOT NULL, `hostel` TEXT NOT NULL, `canteen` TEXT NOT NULL, `auditorium` TEXT NOT NULL, `noOfHostelRooms` TEXT NOT NULL, `canteenAdministratedBy` TEXT NOT NULL, `auditoriumScreenSoundSystem` TEXT NOT NULL, `blackboardsWorking` INTEGER NOT NULL, `whiteBoardsWorking` INTEGER NOT NULL, `smartBoardWorking` INTEGER NOT NULL, `noticeBoardWorking` INTEGER NOT NULL, `studentChairsSingleDeskWorking` INTEGER NOT NULL, `twoSeaterStudentDeskWorking` INTEGER NOT NULL, `threeSeaterStudentDeskWorking` INTEGER NOT NULL, `studentBenchesWorking` INTEGER NOT NULL, `teacherChairsWorking` INTEGER NOT NULL, `teacherTablesWorking` INTEGER NOT NULL, `almirahsWorking` INTEGER NOT NULL, `computersForLabWorking` INTEGER NOT NULL, `computersForOfficeWorking` INTEGER NOT NULL, `tabletSmartPhoneWorking` INTEGER NOT NULL, `laptopChromebookWorking` INTEGER NOT NULL, `fireExtinguisherWorking` INTEGER NOT NULL, `scannerWorking` INTEGER NOT NULL, `printerWorking` INTEGER NOT NULL, `multiMediaProjectorWorking` INTEGER NOT NULL, `ledTvForStudentWorking` INTEGER NOT NULL, `blackboardsRepairable` INTEGER NOT NULL, `whiteBoardsRepairable` INTEGER NOT NULL, `smartBoardRepairable` INTEGER NOT NULL, `noticeBoardRepairable` INTEGER NOT NULL, `studentChairsSingleDeskRepairable` INTEGER NOT NULL, `twoSeaterStudentDeskRepairable` INTEGER NOT NULL, `threeSeaterStudentDeskRepairable` INTEGER NOT NULL, `studentBenchesRepairable` INTEGER NOT NULL, `teacherChairsRepairable` INTEGER NOT NULL, `teacherTablesRepairable` INTEGER NOT NULL, `almirahsRepairable` INTEGER NOT NULL, `computersForLabRepairable` INTEGER NOT NULL, `computersForOfficeRepairable` INTEGER NOT NULL, `tabletSmartPhoneRepairable` INTEGER NOT NULL, `laptopChromebookRepairable` INTEGER NOT NULL, `fireExtinguisherRepairable` INTEGER NOT NULL, `scannerRepairable` INTEGER NOT NULL, `printerRepairable` INTEGER NOT NULL, `multiMediaProjectorRepairable` INTEGER NOT NULL, `ledTvForStudentRepairable` INTEGER NOT NULL, `blackboardsTotal` INTEGER NOT NULL, `whiteBoardsTotal` INTEGER NOT NULL, `smartBoardTotal` INTEGER NOT NULL, `noticeBoardTotal` INTEGER NOT NULL, `studentChairsSingleDeskTotal` INTEGER NOT NULL, `twoSeaterStudentDeskTotal` INTEGER NOT NULL, `threeSeaterStudentDeskTotal` INTEGER NOT NULL, `studentBenchesTotal` INTEGER NOT NULL, `teacherChairsTotal` INTEGER NOT NULL, `teacherTablesTotal` INTEGER NOT NULL, `almirahsTotal` INTEGER NOT NULL, `computersForLabTotal` INTEGER NOT NULL, `computersForOfficeTotal` INTEGER NOT NULL, `tabletSmartPhoneTotal` INTEGER NOT NULL, `laptopChromebookTotal` INTEGER NOT NULL, `fireExtinguisherTotal` INTEGER NOT NULL, `scannerTotal` INTEGER NOT NULL, `printerTotal` INTEGER NOT NULL, `multiMediaProjectorTotal` INTEGER NOT NULL, `ledTvForStudentTotal` INTEGER NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `asc_section_d_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `studentsWithBirthCertificate` TEXT NOT NULL, `studentsWithBForm` TEXT NOT NULL, `classOneWithEceLastYear` TEXT NOT NULL, `classOneWithKachiLastYear` TEXT NOT NULL, `sindhiMediumEnrollment` TEXT NOT NULL, `urduMediumEnrollment` TEXT NOT NULL, `englishMediumEnrollment` TEXT NOT NULL, `boysSindhi` TEXT NOT NULL, `girlsSindhi` TEXT NOT NULL, `totalSindhi` TEXT NOT NULL, `muslimSindhi` TEXT NOT NULL, `nonMuslimSindhi` TEXT NOT NULL, `boysUrdu` TEXT NOT NULL, `girlsUrdu` TEXT NOT NULL, `totalUrdu` TEXT NOT NULL, `muslimUrdu` TEXT NOT NULL, `nonMuslimUrdu` TEXT NOT NULL, `boysEnglish` TEXT NOT NULL, `girlsEnglish` TEXT NOT NULL, `totalEnglish` TEXT NOT NULL, `muslimEnglish` TEXT NOT NULL, `nonMuslimEnglish` TEXT NOT NULL, `urduMotherTongue` TEXT NOT NULL, `sindhiMotherTongue` TEXT NOT NULL, `repeaterBoys` TEXT NOT NULL, `repeaterGirls` TEXT NOT NULL, `totalRepeaters` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `asc_section_e_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `isMinorityStudentsEnrolled` TEXT NOT NULL, `minorityBoysEnrolled` TEXT NOT NULL, `minorityGirlsEnrolled` TEXT NOT NULL, `hasStudentsWithRefugee` TEXT NOT NULL, `studentsWithRefugee` TEXT NOT NULL, `hasStudentWithSeeingDifficulty` TEXT NOT NULL, `studentsWithSeeingDifficultySome` TEXT NOT NULL, `studentsWithSeeingDifficultyLot` TEXT NOT NULL, `studentsWithSeeingDifficultyAll` TEXT NOT NULL, `hasStudentsWithHearingDifficulty` TEXT NOT NULL, `studentsWithHearingDifficultySome` TEXT NOT NULL, `studentsWithHearingDifficultyLot` TEXT NOT NULL, `studentsWithHearingDifficultyAll` TEXT NOT NULL, `hasStudentsWithWalkingDifficulty` TEXT NOT NULL, `studentsWithWalkingDifficultySome` TEXT NOT NULL, `studentsWithWalkingDifficultyLot` TEXT NOT NULL, `studentsWithWalkingDifficultyAll` TEXT NOT NULL, `hasStudentsWithRememberingDifficulty` TEXT NOT NULL, `studentsWithRememberingDifficultySome` TEXT NOT NULL, `studentsWithRememberingDifficultyLot` TEXT NOT NULL, `studentsWithRememberingDifficultyAll` TEXT NOT NULL, `hasTeachersTrainedForSpecialChildren` TEXT NOT NULL, `receivedSpecialChildrenLearningMaterial` TEXT NOT NULL, `specialChildrenLearningMaterialSpecify` TEXT NOT NULL, `studentsWithAgeThree` TEXT NOT NULL, `studentsWithAgeFour` TEXT NOT NULL, `studentsWithAgeFive` TEXT NOT NULL, `studentsWithAgeSix` TEXT NOT NULL, `studentsWithAgeSeven` TEXT NOT NULL, `studentsWithAgeEight` TEXT NOT NULL, `studentsWithAgeNine` TEXT NOT NULL, `studentsWithAgeTen` TEXT NOT NULL, `studentsWithAgeEleven` TEXT NOT NULL, `studentsWithAgeTwelve` TEXT NOT NULL, `studentsWithAgeThirteen` TEXT NOT NULL, `studentsWithAgeFourteen` TEXT NOT NULL, `studentsWithAgeFifteen` TEXT NOT NULL, `studentsWithAgeSixteen` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
+            'CREATE TABLE IF NOT EXISTS `asc_section_f_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `costCenter` TEXT NOT NULL, `isSMCReceived` TEXT NOT NULL, `totalSMCFundPrice` TEXT NOT NULL, `infrastructurePrice` TEXT NOT NULL, `learningMTPrice` TEXT NOT NULL, `cleanEnvironment` TEXT NOT NULL, `totalUtilized` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `AscSectionGEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `schoolAttackedDuringYear` TEXT NOT NULL, `noOfAttacks` TEXT NOT NULL, `victimOfAttack` TEXT NOT NULL, `incidentRegisteredWithPolice` TEXT NOT NULL, `anyIncidenceOfCorporalPunishment` TEXT NOT NULL, `noOfComplaints` TEXT NOT NULL, `corporalPunishmentReported` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `ImageEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `imageId` TEXT NOT NULL, `path` TEXT NOT NULL, `imageData` TEXT NOT NULL, `createdBy` TEXT NOT NULL, `name` TEXT NOT NULL, `mediaType` TEXT NOT NULL, `createdAt` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
-        await database.execute(
-            'CREATE TABLE IF NOT EXISTS `SectionCEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `electricityAvailable` TEXT NOT NULL, `reasonForNoElectricity` TEXT NOT NULL, `statusOfElectrification` TEXT NOT NULL, `electricitySource` TEXT NOT NULL, `meterDetails` TEXT NOT NULL, `noOfSolarPlates` INTEGER NOT NULL, `boundaryWallAvailable` TEXT NOT NULL, `heightOfBoundaryWall` TEXT NOT NULL, `conditionOfBoundaryWall` TEXT NOT NULL, `waterAvailable` TEXT NOT NULL, `studentToiletFacility` TEXT NOT NULL, `staffToiletFacility` TEXT NOT NULL, `functionalToiletConditions` TEXT NOT NULL, `nonFunctionalToiletReasons` TEXT NOT NULL, `rampAvailable` TEXT NOT NULL, `handWashFacility` TEXT NOT NULL, `drinkingWaterSource` TEXT NOT NULL, `drinkingWaterProvisionMode` TEXT NOT NULL, `toiletLockSystemAvailable` TEXT NOT NULL, `specialNeedsToiletAvailable` TEXT NOT NULL, `studentsCanLockToilet` TEXT NOT NULL, `soapAvailableAtHandWash` TEXT NOT NULL, `functionalStudentToilets` INTEGER NOT NULL, `nonFunctionalStudentToilets` INTEGER NOT NULL, `functionalStaffToilets` INTEGER NOT NULL, `nonFunctionalStaffToilets` INTEGER NOT NULL, `firstAidItemsAvailable` TEXT NOT NULL, `libraryBooksCount` INTEGER NOT NULL, `sportsEquipmentAvailable` TEXT NOT NULL, `treePlantationCount` INTEGER NOT NULL, `internetConnectionType` TEXT NOT NULL, `internetSignalCoverage` TEXT NOT NULL, `playGroundArea` INTEGER NOT NULL, `computerLabAvailable` TEXT NOT NULL, `computerLabAttendantAvailable` TEXT NOT NULL, `chemistryLabAvailable` TEXT NOT NULL, `chemistryLabAttendantAvailable` TEXT NOT NULL, `biologyLabAvailable` TEXT NOT NULL, `biologyLabAttendantAvailable` TEXT NOT NULL, `scienceLabAvailable` TEXT NOT NULL, `scienceLabAttendantAvailable` TEXT NOT NULL, `physicsLabAvailable` TEXT NOT NULL, `physicsLabAttendantAvailable` TEXT NOT NULL, `homeEconomicsLabAvailable` TEXT NOT NULL, `homeEconomicsLabAttendantAvailable` TEXT NOT NULL, `ictFacilityAvailable` TEXT NOT NULL, `digitalFacilityForOnlineTeaching` TEXT NOT NULL, `medicalFirstAidBox` TEXT NOT NULL, `playGround` TEXT NOT NULL, `library` TEXT NOT NULL, `sportsEquipment` TEXT NOT NULL, `treePlantation` TEXT NOT NULL, `internetConnection` TEXT NOT NULL, `mobileServiceAvailable` TEXT NOT NULL, `hostel` TEXT NOT NULL, `canteen` TEXT NOT NULL, `auditorium` TEXT NOT NULL, `noOfHostelRooms` TEXT NOT NULL, `canteenAdministratedBy` TEXT NOT NULL, `auditoriumScreenSoundSystem` TEXT NOT NULL, `blackboardsWorking` INTEGER NOT NULL, `whiteBoardsWorking` INTEGER NOT NULL, `smartBoardWorking` INTEGER NOT NULL, `noticeBoardWorking` INTEGER NOT NULL, `studentChairsSingleDeskWorking` INTEGER NOT NULL, `twoSeaterStudentDeskWorking` INTEGER NOT NULL, `threeSeaterStudentDeskWorking` INTEGER NOT NULL, `studentBenchesWorking` INTEGER NOT NULL, `teacherChairsWorking` INTEGER NOT NULL, `teacherTablesWorking` INTEGER NOT NULL, `almirahsWorking` INTEGER NOT NULL, `computersForLabWorking` INTEGER NOT NULL, `computersForOfficeWorking` INTEGER NOT NULL, `tabletSmartPhoneWorking` INTEGER NOT NULL, `laptopChromebookWorking` INTEGER NOT NULL, `fireExtinguisherWorking` INTEGER NOT NULL, `scannerWorking` INTEGER NOT NULL, `printerWorking` INTEGER NOT NULL, `multiMediaProjectorWorking` INTEGER NOT NULL, `ledTvForStudentWorking` INTEGER NOT NULL, `blackboardsRepairable` INTEGER NOT NULL, `whiteBoardsRepairable` INTEGER NOT NULL, `smartBoardRepairable` INTEGER NOT NULL, `noticeBoardRepairable` INTEGER NOT NULL, `studentChairsSingleDeskRepairable` INTEGER NOT NULL, `twoSeaterStudentDeskRepairable` INTEGER NOT NULL, `threeSeaterStudentDeskRepairable` INTEGER NOT NULL, `studentBenchesRepairable` INTEGER NOT NULL, `teacherChairsRepairable` INTEGER NOT NULL, `teacherTablesRepairable` INTEGER NOT NULL, `almirahsRepairable` INTEGER NOT NULL, `computersForLabRepairable` INTEGER NOT NULL, `computersForOfficeRepairable` INTEGER NOT NULL, `tabletSmartPhoneRepairable` INTEGER NOT NULL, `laptopChromebookRepairable` INTEGER NOT NULL, `fireExtinguisherRepairable` INTEGER NOT NULL, `scannerRepairable` INTEGER NOT NULL, `printerRepairable` INTEGER NOT NULL, `multiMediaProjectorRepairable` INTEGER NOT NULL, `ledTvForStudentRepairable` INTEGER NOT NULL, `blackboardsTotal` INTEGER NOT NULL, `whiteBoardsTotal` INTEGER NOT NULL, `smartBoardTotal` INTEGER NOT NULL, `noticeBoardTotal` INTEGER NOT NULL, `studentChairsSingleDeskTotal` INTEGER NOT NULL, `twoSeaterStudentDeskTotal` INTEGER NOT NULL, `threeSeaterStudentDeskTotal` INTEGER NOT NULL, `studentBenchesTotal` INTEGER NOT NULL, `teacherChairsTotal` INTEGER NOT NULL, `teacherTablesTotal` INTEGER NOT NULL, `almirahsTotal` INTEGER NOT NULL, `computersForLabTotal` INTEGER NOT NULL, `computersForOfficeTotal` INTEGER NOT NULL, `tabletSmartPhoneTotal` INTEGER NOT NULL, `laptopChromebookTotal` INTEGER NOT NULL, `fireExtinguisherTotal` INTEGER NOT NULL, `scannerTotal` INTEGER NOT NULL, `printerTotal` INTEGER NOT NULL, `multiMediaProjectorTotal` INTEGER NOT NULL, `ledTvForStudentTotal` INTEGER NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
-        await database.execute(
             'CREATE TABLE IF NOT EXISTS `SectionHEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `governmentMaleTeachers` TEXT NOT NULL, `governmentFemaleTeachers` TEXT NOT NULL, `nonGovernmentMaleTeachers` TEXT NOT NULL, `nonGovernmentFemaleTeachers` TEXT NOT NULL, `totalTeachers` TEXT NOT NULL, `nonTeachingMaleStaff` TEXT NOT NULL, `nonTeachingFemaleStaff` TEXT NOT NULL, `totalNonTeachingStaff` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `asc_section_i_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `name` TEXT NOT NULL, `cnic` TEXT NOT NULL, `phone` TEXT NOT NULL, `email` TEXT NOT NULL, `gender` TEXT NOT NULL, `designation` TEXT NOT NULL, `designationOtherSpecify` TEXT NOT NULL, `date` TEXT NOT NULL, `dataEnumerator` TEXT NOT NULL, `isAddEnumerator` TEXT NOT NULL, `dataEnumName` TEXT NOT NULL, `dataEnumCnic` TEXT NOT NULL, `dataEnumPhone` TEXT NOT NULL, `remarks` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `ImageEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `imageId` TEXT NOT NULL, `path` TEXT NOT NULL, `imageData` TEXT NOT NULL, `createdBy` TEXT NOT NULL, `name` TEXT NOT NULL, `mediaType` TEXT NOT NULL, `createdAt` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_a_entity_asc_id` ON `asc_section_a_entity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
         await database.execute(
-            'CREATE UNIQUE INDEX `index_asc_section_i_entity_asc_id` ON `asc_section_i_entity` (`asc_id`)');
+            'CREATE UNIQUE INDEX `index_SectionCEntity_asc_id` ON `SectionCEntity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_d_entity_asc_id` ON `asc_section_d_entity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_e_entity_asc_id` ON `asc_section_e_entity` (`asc_id`)');
         await database.execute(
+            'CREATE UNIQUE INDEX `index_asc_section_f_entity_asc_id` ON `asc_section_f_entity` (`asc_id`)');
+        await database.execute(
             'CREATE UNIQUE INDEX `index_AscSectionGEntity_asc_id` ON `AscSectionGEntity` (`asc_id`)');
         await database.execute(
-            'CREATE INDEX `index_ImageEntity_asc_id` ON `ImageEntity` (`asc_id`)');
-        await database.execute(
-            'CREATE UNIQUE INDEX `index_SectionCEntity_asc_id` ON `SectionCEntity` (`asc_id`)');
-        await database.execute(
             'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_asc_section_i_entity_asc_id` ON `asc_section_i_entity` (`asc_id`)');
+        await database.execute(
+            'CREATE INDEX `index_ImageEntity_asc_id` ON `ImageEntity` (`asc_id`)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -207,6 +213,23 @@ class _$RSUDatabase extends RSUDatabase {
   }
 
   @override
+  AscSectionFDao get ascSectionFDao {
+    return _ascSectionFDaoInstance ??=
+        _$AscSectionFDao(database, changeListener);
+  }
+
+  @override
+  AscSectionGDao get ascSectionGDao {
+    return _ascSectionGDaoInstance ??=
+        _$AscSectionGDao(database, changeListener);
+  }
+
+  @override
+  SectionHDao get sectionHDao {
+    return _sectionHDaoInstance ??= _$SectionHDao(database, changeListener);
+  }
+
+  @override
   AscSectionIDao get ascSectionIDao {
     return _ascSectionIDaoInstance ??=
         _$AscSectionIDao(database, changeListener);
@@ -218,19 +241,8 @@ class _$RSUDatabase extends RSUDatabase {
   }
 
   @override
-  AscSectionGDao get ascSectionGDao {
-    return _ascSectionGDaoInstance ??=
-        _$AscSectionGDao(database, changeListener);
-  }
-
-  @override
   ImageDao get imageDao {
     return _imageDaoInstance ??= _$ImageDao(database, changeListener);
-  }
-
-  @override
-  SectionHDao get sectionHDao {
-    return _sectionHDaoInstance ??= _$SectionHDao(database, changeListener);
   }
 }
 
@@ -2239,72 +2251,54 @@ class _$AscSectionEDao extends AscSectionEDao {
   }
 }
 
-class _$AscSectionIDao extends AscSectionIDao {
-  _$AscSectionIDao(
+class _$AscSectionFDao extends AscSectionFDao {
+  _$AscSectionFDao(
     this.database,
     this.changeListener,
   )   : _queryAdapter = QueryAdapter(database),
-        _ascSectionIEntityInsertionAdapter = InsertionAdapter(
+        _ascSectionFEntityInsertionAdapter = InsertionAdapter(
             database,
-            'asc_section_i_entity',
-            (AscSectionIEntity item) => <String, Object?>{
+            'asc_section_f_entity',
+            (AscSectionFEntity item) => <String, Object?>{
                   'id': item.id,
                   'asc_id': item.ascId,
-                  'name': item.name,
-                  'cnic': item.cnic,
-                  'phone': item.phone,
-                  'email': item.email,
-                  'gender': item.gender,
-                  'designation': item.designation,
-                  'designationOtherSpecify': item.designationOtherSpecify,
-                  'date': item.date,
-                  'dataEnumerator': item.dataEnumerator,
-                  'dataEnumName': item.dataEnumName,
-                  'dataEnumCnic': item.dataEnumCnic,
-                  'dataEnumPhone': item.dataEnumPhone,
-                  'remarks': item.remarks
+                  'costCenter': item.costCenter,
+                  'isSMCReceived': item.isSMCReceived,
+                  'totalSMCFundPrice': item.totalSMCFundPrice,
+                  'infrastructurePrice': item.infrastructurePrice,
+                  'learningMTPrice': item.learningMTPrice,
+                  'cleanEnvironment': item.cleanEnvironment,
+                  'totalUtilized': item.totalUtilized
                 }),
-        _ascSectionIEntityUpdateAdapter = UpdateAdapter(
+        _ascSectionFEntityUpdateAdapter = UpdateAdapter(
             database,
-            'asc_section_i_entity',
+            'asc_section_f_entity',
             ['id'],
-            (AscSectionIEntity item) => <String, Object?>{
+            (AscSectionFEntity item) => <String, Object?>{
                   'id': item.id,
                   'asc_id': item.ascId,
-                  'name': item.name,
-                  'cnic': item.cnic,
-                  'phone': item.phone,
-                  'email': item.email,
-                  'gender': item.gender,
-                  'designation': item.designation,
-                  'designationOtherSpecify': item.designationOtherSpecify,
-                  'date': item.date,
-                  'dataEnumerator': item.dataEnumerator,
-                  'dataEnumName': item.dataEnumName,
-                  'dataEnumCnic': item.dataEnumCnic,
-                  'dataEnumPhone': item.dataEnumPhone,
-                  'remarks': item.remarks
+                  'costCenter': item.costCenter,
+                  'isSMCReceived': item.isSMCReceived,
+                  'totalSMCFundPrice': item.totalSMCFundPrice,
+                  'infrastructurePrice': item.infrastructurePrice,
+                  'learningMTPrice': item.learningMTPrice,
+                  'cleanEnvironment': item.cleanEnvironment,
+                  'totalUtilized': item.totalUtilized
                 }),
-        _ascSectionIEntityDeletionAdapter = DeletionAdapter(
+        _ascSectionFEntityDeletionAdapter = DeletionAdapter(
             database,
-            'asc_section_i_entity',
+            'asc_section_f_entity',
             ['id'],
-            (AscSectionIEntity item) => <String, Object?>{
+            (AscSectionFEntity item) => <String, Object?>{
                   'id': item.id,
                   'asc_id': item.ascId,
-                  'name': item.name,
-                  'cnic': item.cnic,
-                  'phone': item.phone,
-                  'email': item.email,
-                  'gender': item.gender,
-                  'designation': item.designation,
-                  'designationOtherSpecify': item.designationOtherSpecify,
-                  'date': item.date,
-                  'dataEnumerator': item.dataEnumerator,
-                  'dataEnumName': item.dataEnumName,
-                  'dataEnumCnic': item.dataEnumCnic,
-                  'dataEnumPhone': item.dataEnumPhone,
-                  'remarks': item.remarks
+                  'costCenter': item.costCenter,
+                  'isSMCReceived': item.isSMCReceived,
+                  'totalSMCFundPrice': item.totalSMCFundPrice,
+                  'infrastructurePrice': item.infrastructurePrice,
+                  'learningMTPrice': item.learningMTPrice,
+                  'cleanEnvironment': item.cleanEnvironment,
+                  'totalUtilized': item.totalUtilized
                 });
 
   final sqflite.DatabaseExecutor database;
@@ -2313,197 +2307,83 @@ class _$AscSectionIDao extends AscSectionIDao {
 
   final QueryAdapter _queryAdapter;
 
-  final InsertionAdapter<AscSectionIEntity> _ascSectionIEntityInsertionAdapter;
+  final InsertionAdapter<AscSectionFEntity> _ascSectionFEntityInsertionAdapter;
 
-  final UpdateAdapter<AscSectionIEntity> _ascSectionIEntityUpdateAdapter;
+  final UpdateAdapter<AscSectionFEntity> _ascSectionFEntityUpdateAdapter;
 
-  final DeletionAdapter<AscSectionIEntity> _ascSectionIEntityDeletionAdapter;
+  final DeletionAdapter<AscSectionFEntity> _ascSectionFEntityDeletionAdapter;
 
   @override
-  Future<List<AscSectionIEntity>> findAllAscSectionIList() async {
-    return _queryAdapter.queryList('SELECT * FROM asc_section_i_entity',
-        mapper: (Map<String, Object?> row) => AscSectionIEntity(
+  Future<List<AscSectionFEntity>> findAllAscSectionFList() async {
+    return _queryAdapter.queryList('SELECT * FROM asc_section_f_entity',
+        mapper: (Map<String, Object?> row) => AscSectionFEntity(
             id: row['id'] as int?,
             ascId: row['asc_id'] as int?,
-            name: row['name'] as String,
-            cnic: row['cnic'] as String,
-            phone: row['phone'] as String,
-            email: row['email'] as String,
-            gender: row['gender'] as String,
-            designation: row['designation'] as String,
-            designationOtherSpecify: row['designationOtherSpecify'] as String,
-            date: row['date'] as String,
-            dataEnumerator: row['dataEnumerator'] as String,
-            dataEnumName: row['dataEnumName'] as String,
-            dataEnumCnic: row['dataEnumCnic'] as String,
-            dataEnumPhone: row['dataEnumPhone'] as String,
-            remarks: row['remarks'] as String));
+            costCenter: row['costCenter'] as String,
+            isSMCReceived: row['isSMCReceived'] as String,
+            totalSMCFundPrice: row['totalSMCFundPrice'] as String,
+            infrastructurePrice: row['infrastructurePrice'] as String,
+            learningMTPrice: row['learningMTPrice'] as String,
+            cleanEnvironment: row['cleanEnvironment'] as String,
+            totalUtilized: row['totalUtilized'] as String));
   }
 
   @override
-  Future<AscSectionIEntity?> findAscSectionIById(int id) async {
+  Future<AscSectionFEntity?> findAscSectionFById(int id) async {
     return _queryAdapter.query(
-        'SELECT * FROM asc_section_i_entity WHERE id = ?1',
-        mapper: (Map<String, Object?> row) => AscSectionIEntity(
+        'SELECT * FROM asc_section_f_entity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionFEntity(
             id: row['id'] as int?,
             ascId: row['asc_id'] as int?,
-            name: row['name'] as String,
-            cnic: row['cnic'] as String,
-            phone: row['phone'] as String,
-            email: row['email'] as String,
-            gender: row['gender'] as String,
-            designation: row['designation'] as String,
-            designationOtherSpecify: row['designationOtherSpecify'] as String,
-            date: row['date'] as String,
-            dataEnumerator: row['dataEnumerator'] as String,
-            dataEnumName: row['dataEnumName'] as String,
-            dataEnumCnic: row['dataEnumCnic'] as String,
-            dataEnumPhone: row['dataEnumPhone'] as String,
-            remarks: row['remarks'] as String),
+            costCenter: row['costCenter'] as String,
+            isSMCReceived: row['isSMCReceived'] as String,
+            totalSMCFundPrice: row['totalSMCFundPrice'] as String,
+            infrastructurePrice: row['infrastructurePrice'] as String,
+            learningMTPrice: row['learningMTPrice'] as String,
+            cleanEnvironment: row['cleanEnvironment'] as String,
+            totalUtilized: row['totalUtilized'] as String),
         arguments: [id]);
   }
 
   @override
-  Future<AscSectionIEntity?> findAscSectionIByASCId(int ascId) async {
+  Future<AscSectionFEntity?> findAscSectionFByASCId(int ascId) async {
     return _queryAdapter.query(
-        'SELECT * FROM asc_section_i_entity WHERE asc_id = ?1',
-        mapper: (Map<String, Object?> row) => AscSectionIEntity(
+        'SELECT * FROM asc_section_f_entity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionFEntity(
             id: row['id'] as int?,
             ascId: row['asc_id'] as int?,
-            name: row['name'] as String,
-            cnic: row['cnic'] as String,
-            phone: row['phone'] as String,
-            email: row['email'] as String,
-            gender: row['gender'] as String,
-            designation: row['designation'] as String,
-            designationOtherSpecify: row['designationOtherSpecify'] as String,
-            date: row['date'] as String,
-            dataEnumerator: row['dataEnumerator'] as String,
-            dataEnumName: row['dataEnumName'] as String,
-            dataEnumCnic: row['dataEnumCnic'] as String,
-            dataEnumPhone: row['dataEnumPhone'] as String,
-            remarks: row['remarks'] as String),
+            costCenter: row['costCenter'] as String,
+            isSMCReceived: row['isSMCReceived'] as String,
+            totalSMCFundPrice: row['totalSMCFundPrice'] as String,
+            infrastructurePrice: row['infrastructurePrice'] as String,
+            learningMTPrice: row['learningMTPrice'] as String,
+            cleanEnvironment: row['cleanEnvironment'] as String,
+            totalUtilized: row['totalUtilized'] as String),
         arguments: [ascId]);
   }
 
   @override
-  Future<void> deleteAscSectionIById(int id) async {
+  Future<void> deleteAscSectionFById(int id) async {
     await _queryAdapter.queryNoReturn(
-        'DELETE FROM asc_section_i_entity WHERE id = ?1',
+        'DELETE FROM asc_section_f_entity WHERE id = ?1',
         arguments: [id]);
   }
 
   @override
-  Future<int> insertAscSectionI(AscSectionIEntity ascSectionI) {
-    return _ascSectionIEntityInsertionAdapter.insertAndReturnId(
-        ascSectionI, OnConflictStrategy.replace);
+  Future<int> insertAscSectionF(AscSectionFEntity ascSectionF) {
+    return _ascSectionFEntityInsertionAdapter.insertAndReturnId(
+        ascSectionF, OnConflictStrategy.replace);
   }
 
   @override
-  Future<void> updateAscSectionI(AscSectionIEntity ascSectionI) async {
-    await _ascSectionIEntityUpdateAdapter.update(
-        ascSectionI, OnConflictStrategy.replace);
+  Future<void> updateAscSectionF(AscSectionFEntity ascSectionF) async {
+    await _ascSectionFEntityUpdateAdapter.update(
+        ascSectionF, OnConflictStrategy.replace);
   }
 
   @override
-  Future<void> deleteAscSectionI(AscSectionIEntity ascSectionI) async {
-    await _ascSectionIEntityDeletionAdapter.delete(ascSectionI);
-  }
-}
-
-class _$MetadataDao extends MetadataDao {
-  _$MetadataDao(
-    this.database,
-    this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database),
-        _metadataEntityInsertionAdapter = InsertionAdapter(
-            database,
-            'MetadataEntity',
-            (MetadataEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'parentId': item.parentId,
-                  'name': item.name,
-                  'type': item.type
-                }),
-        _metadataEntityDeletionAdapter = DeletionAdapter(
-            database,
-            'MetadataEntity',
-            ['id'],
-            (MetadataEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'parentId': item.parentId,
-                  'name': item.name,
-                  'type': item.type
-                });
-
-  final sqflite.DatabaseExecutor database;
-
-  final StreamController<String> changeListener;
-
-  final QueryAdapter _queryAdapter;
-
-  final InsertionAdapter<MetadataEntity> _metadataEntityInsertionAdapter;
-
-  final DeletionAdapter<MetadataEntity> _metadataEntityDeletionAdapter;
-
-  @override
-  Future<List<MetadataEntity>> getAllMetadata(String type) async {
-    return _queryAdapter.queryList(
-        'SELECT * FROM MetadataEntity WHERE type = ?1',
-        mapper: (Map<String, Object?> row) => MetadataEntity(
-            id: row['id'] as String,
-            parentId: row['parentId'] as String,
-            name: row['name'] as String,
-            type: row['type'] as String),
-        arguments: [type]);
-  }
-
-  @override
-  Future<MetadataEntity?> getMetadataById(
-    String type,
-    String id,
-  ) async {
-    return _queryAdapter.query(
-        'SELECT * FROM MetadataEntity WHERE type = ?1 AND id = ?2',
-        mapper: (Map<String, Object?> row) => MetadataEntity(
-            id: row['id'] as String,
-            parentId: row['parentId'] as String,
-            name: row['name'] as String,
-            type: row['type'] as String),
-        arguments: [type, id]);
-  }
-
-  @override
-  Future<List<MetadataEntity>> getAllMetadataByParentId(
-    String type,
-    String parentId,
-  ) async {
-    return _queryAdapter.queryList(
-        'SELECT * FROM MetadataEntity WHERE type = ?1 AND parentId = ?2',
-        mapper: (Map<String, Object?> row) => MetadataEntity(
-            id: row['id'] as String,
-            parentId: row['parentId'] as String,
-            name: row['name'] as String,
-            type: row['type'] as String),
-        arguments: [type, parentId]);
-  }
-
-  @override
-  Future<int?> deleteAllMetadata(String type) async {
-    return _queryAdapter.query('DELETE FROM MetadataEntity WHERE type = ?1',
-        mapper: (Map<String, Object?> row) => row.values.first as int,
-        arguments: [type]);
-  }
-
-  @override
-  Future<int> insertMetadata(MetadataEntity metadata) {
-    return _metadataEntityInsertionAdapter.insertAndReturnId(
-        metadata, OnConflictStrategy.replace);
-  }
-
-  @override
-  Future<int> deleteMetadata(MetadataEntity metadata) {
-    return _metadataEntityDeletionAdapter.deleteAndReturnChangedRows(metadata);
+  Future<void> deleteAscSectionF(AscSectionFEntity ascSectionF) async {
+    await _ascSectionFEntityDeletionAdapter.delete(ascSectionF);
   }
 }
 
@@ -2662,149 +2542,6 @@ class _$AscSectionGDao extends AscSectionGDao {
   }
 }
 
-class _$ImageDao extends ImageDao {
-  _$ImageDao(
-    this.database,
-    this.changeListener,
-  )   : _queryAdapter = QueryAdapter(database),
-        _imageEntityInsertionAdapter = InsertionAdapter(
-            database,
-            'ImageEntity',
-            (ImageEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'asc_id': item.ascId,
-                  'imageId': item.imageId,
-                  'path': item.path,
-                  'imageData': item.imageData,
-                  'createdBy': item.createdBy,
-                  'name': item.name,
-                  'mediaType': item.mediaType,
-                  'createdAt': item.createdAt
-                }),
-        _imageEntityUpdateAdapter = UpdateAdapter(
-            database,
-            'ImageEntity',
-            ['id'],
-            (ImageEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'asc_id': item.ascId,
-                  'imageId': item.imageId,
-                  'path': item.path,
-                  'imageData': item.imageData,
-                  'createdBy': item.createdBy,
-                  'name': item.name,
-                  'mediaType': item.mediaType,
-                  'createdAt': item.createdAt
-                }),
-        _imageEntityDeletionAdapter = DeletionAdapter(
-            database,
-            'ImageEntity',
-            ['id'],
-            (ImageEntity item) => <String, Object?>{
-                  'id': item.id,
-                  'asc_id': item.ascId,
-                  'imageId': item.imageId,
-                  'path': item.path,
-                  'imageData': item.imageData,
-                  'createdBy': item.createdBy,
-                  'name': item.name,
-                  'mediaType': item.mediaType,
-                  'createdAt': item.createdAt
-                });
-
-  final sqflite.DatabaseExecutor database;
-
-  final StreamController<String> changeListener;
-
-  final QueryAdapter _queryAdapter;
-
-  final InsertionAdapter<ImageEntity> _imageEntityInsertionAdapter;
-
-  final UpdateAdapter<ImageEntity> _imageEntityUpdateAdapter;
-
-  final DeletionAdapter<ImageEntity> _imageEntityDeletionAdapter;
-
-  @override
-  Future<List<ImageEntity>> getAllImages() async {
-    return _queryAdapter.queryList('SELECT * FROM ImageEntity',
-        mapper: (Map<String, Object?> row) => ImageEntity(
-            id: row['id'] as int?,
-            ascId: row['asc_id'] as int?,
-            imageId: row['imageId'] as String,
-            path: row['path'] as String,
-            imageData: row['imageData'] as String,
-            createdBy: row['createdBy'] as String,
-            name: row['name'] as String,
-            mediaType: row['mediaType'] as String,
-            createdAt: row['createdAt'] as String));
-  }
-
-  @override
-  Future<ImageEntity?> getImageByPath(String path) async {
-    return _queryAdapter.query(
-        'SELECT * FROM ImageEntity WHERE path = ?1 LIMIT 1',
-        mapper: (Map<String, Object?> row) => ImageEntity(
-            id: row['id'] as int?,
-            ascId: row['asc_id'] as int?,
-            imageId: row['imageId'] as String,
-            path: row['path'] as String,
-            imageData: row['imageData'] as String,
-            createdBy: row['createdBy'] as String,
-            name: row['name'] as String,
-            mediaType: row['mediaType'] as String,
-            createdAt: row['createdAt'] as String),
-        arguments: [path]);
-  }
-
-  @override
-  Future<ImageEntity?> getImageByImageId(String imageId) async {
-    return _queryAdapter.query(
-        'SELECT * FROM ImageEntity WHERE imageId = ?1 LIMIT 1',
-        mapper: (Map<String, Object?> row) => ImageEntity(
-            id: row['id'] as int?,
-            ascId: row['asc_id'] as int?,
-            imageId: row['imageId'] as String,
-            path: row['path'] as String,
-            imageData: row['imageData'] as String,
-            createdBy: row['createdBy'] as String,
-            name: row['name'] as String,
-            mediaType: row['mediaType'] as String,
-            createdAt: row['createdAt'] as String),
-        arguments: [imageId]);
-  }
-
-  @override
-  Future<int?> deleteImageById(String imageId) async {
-    return _queryAdapter.query('DELETE FROM ImageEntity WHERE imageId = ?1',
-        mapper: (Map<String, Object?> row) => row.values.first as int,
-        arguments: [imageId]);
-  }
-
-  @override
-  Future<int?> deleteImageByASCId(int surveyId) async {
-    return _queryAdapter.query('DELETE FROM ImageEntity WHERE asc_id = ?1',
-        mapper: (Map<String, Object?> row) => row.values.first as int,
-        arguments: [surveyId]);
-  }
-
-  @override
-  Future<int> insertImage(ImageEntity image) {
-    return _imageEntityInsertionAdapter.insertAndReturnId(
-        image, OnConflictStrategy.replace);
-  }
-
-  @override
-  Future<int> updateImage(ImageEntity image) {
-    return _imageEntityUpdateAdapter.updateAndReturnChangedRows(
-        image, OnConflictStrategy.abort);
-  }
-
-  @override
-  Future<int> deleteImage(ImageEntity image) {
-    return _imageEntityDeletionAdapter.deleteAndReturnChangedRows(image);
-  }
-}
-
 class _$SectionHDao extends SectionHDao {
   _$SectionHDao(
     this.database,
@@ -2956,5 +2693,422 @@ class _$SectionHDao extends SectionHDao {
   @override
   Future<void> deleteSectionH(SectionHEntity sectionH) async {
     await _sectionHEntityDeletionAdapter.delete(sectionH);
+  }
+}
+
+class _$AscSectionIDao extends AscSectionIDao {
+  _$AscSectionIDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _ascSectionIEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'asc_section_i_entity',
+            (AscSectionIEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'name': item.name,
+                  'cnic': item.cnic,
+                  'phone': item.phone,
+                  'email': item.email,
+                  'gender': item.gender,
+                  'designation': item.designation,
+                  'designationOtherSpecify': item.designationOtherSpecify,
+                  'date': item.date,
+                  'dataEnumerator': item.dataEnumerator,
+                  'isAddEnumerator': item.isAddEnumerator,
+                  'dataEnumName': item.dataEnumName,
+                  'dataEnumCnic': item.dataEnumCnic,
+                  'dataEnumPhone': item.dataEnumPhone,
+                  'remarks': item.remarks
+                }),
+        _ascSectionIEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'asc_section_i_entity',
+            ['id'],
+            (AscSectionIEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'name': item.name,
+                  'cnic': item.cnic,
+                  'phone': item.phone,
+                  'email': item.email,
+                  'gender': item.gender,
+                  'designation': item.designation,
+                  'designationOtherSpecify': item.designationOtherSpecify,
+                  'date': item.date,
+                  'dataEnumerator': item.dataEnumerator,
+                  'isAddEnumerator': item.isAddEnumerator,
+                  'dataEnumName': item.dataEnumName,
+                  'dataEnumCnic': item.dataEnumCnic,
+                  'dataEnumPhone': item.dataEnumPhone,
+                  'remarks': item.remarks
+                }),
+        _ascSectionIEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'asc_section_i_entity',
+            ['id'],
+            (AscSectionIEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'name': item.name,
+                  'cnic': item.cnic,
+                  'phone': item.phone,
+                  'email': item.email,
+                  'gender': item.gender,
+                  'designation': item.designation,
+                  'designationOtherSpecify': item.designationOtherSpecify,
+                  'date': item.date,
+                  'dataEnumerator': item.dataEnumerator,
+                  'isAddEnumerator': item.isAddEnumerator,
+                  'dataEnumName': item.dataEnumName,
+                  'dataEnumCnic': item.dataEnumCnic,
+                  'dataEnumPhone': item.dataEnumPhone,
+                  'remarks': item.remarks
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<AscSectionIEntity> _ascSectionIEntityInsertionAdapter;
+
+  final UpdateAdapter<AscSectionIEntity> _ascSectionIEntityUpdateAdapter;
+
+  final DeletionAdapter<AscSectionIEntity> _ascSectionIEntityDeletionAdapter;
+
+  @override
+  Future<List<AscSectionIEntity>> findAllAscSectionIList() async {
+    return _queryAdapter.queryList('SELECT * FROM asc_section_i_entity',
+        mapper: (Map<String, Object?> row) => AscSectionIEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            name: row['name'] as String,
+            cnic: row['cnic'] as String,
+            phone: row['phone'] as String,
+            email: row['email'] as String,
+            gender: row['gender'] as String,
+            designation: row['designation'] as String,
+            designationOtherSpecify: row['designationOtherSpecify'] as String,
+            date: row['date'] as String,
+            dataEnumerator: row['dataEnumerator'] as String,
+            isAddEnumerator: row['isAddEnumerator'] as String,
+            dataEnumName: row['dataEnumName'] as String,
+            dataEnumCnic: row['dataEnumCnic'] as String,
+            dataEnumPhone: row['dataEnumPhone'] as String,
+            remarks: row['remarks'] as String));
+  }
+
+  @override
+  Future<AscSectionIEntity?> findAscSectionIById(int id) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_i_entity WHERE id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionIEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            name: row['name'] as String,
+            cnic: row['cnic'] as String,
+            phone: row['phone'] as String,
+            email: row['email'] as String,
+            gender: row['gender'] as String,
+            designation: row['designation'] as String,
+            designationOtherSpecify: row['designationOtherSpecify'] as String,
+            date: row['date'] as String,
+            dataEnumerator: row['dataEnumerator'] as String,
+            isAddEnumerator: row['isAddEnumerator'] as String,
+            dataEnumName: row['dataEnumName'] as String,
+            dataEnumCnic: row['dataEnumCnic'] as String,
+            dataEnumPhone: row['dataEnumPhone'] as String,
+            remarks: row['remarks'] as String),
+        arguments: [id]);
+  }
+
+  @override
+  Future<AscSectionIEntity?> findAscSectionIByASCId(int ascId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_i_entity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionIEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            name: row['name'] as String,
+            cnic: row['cnic'] as String,
+            phone: row['phone'] as String,
+            email: row['email'] as String,
+            gender: row['gender'] as String,
+            designation: row['designation'] as String,
+            designationOtherSpecify: row['designationOtherSpecify'] as String,
+            date: row['date'] as String,
+            dataEnumerator: row['dataEnumerator'] as String,
+            isAddEnumerator: row['isAddEnumerator'] as String,
+            dataEnumName: row['dataEnumName'] as String,
+            dataEnumCnic: row['dataEnumCnic'] as String,
+            dataEnumPhone: row['dataEnumPhone'] as String,
+            remarks: row['remarks'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteAscSectionIById(int id) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM asc_section_i_entity WHERE id = ?1',
+        arguments: [id]);
+  }
+
+  @override
+  Future<int> insertAscSectionI(AscSectionIEntity ascSectionI) {
+    return _ascSectionIEntityInsertionAdapter.insertAndReturnId(
+        ascSectionI, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<void> updateAscSectionI(AscSectionIEntity ascSectionI) async {
+    await _ascSectionIEntityUpdateAdapter.update(
+        ascSectionI, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<void> deleteAscSectionI(AscSectionIEntity ascSectionI) async {
+    await _ascSectionIEntityDeletionAdapter.delete(ascSectionI);
+  }
+}
+
+class _$MetadataDao extends MetadataDao {
+  _$MetadataDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _metadataEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'MetadataEntity',
+            (MetadataEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'parentId': item.parentId,
+                  'name': item.name,
+                  'type': item.type
+                }),
+        _metadataEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'MetadataEntity',
+            ['id'],
+            (MetadataEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'parentId': item.parentId,
+                  'name': item.name,
+                  'type': item.type
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<MetadataEntity> _metadataEntityInsertionAdapter;
+
+  final DeletionAdapter<MetadataEntity> _metadataEntityDeletionAdapter;
+
+  @override
+  Future<List<MetadataEntity>> getAllMetadata(String type) async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM MetadataEntity WHERE type = ?1',
+        mapper: (Map<String, Object?> row) => MetadataEntity(
+            id: row['id'] as String,
+            parentId: row['parentId'] as String,
+            name: row['name'] as String,
+            type: row['type'] as String),
+        arguments: [type]);
+  }
+
+  @override
+  Future<MetadataEntity?> getMetadataById(
+    String type,
+    String id,
+  ) async {
+    return _queryAdapter.query(
+        'SELECT * FROM MetadataEntity WHERE type = ?1 AND id = ?2',
+        mapper: (Map<String, Object?> row) => MetadataEntity(
+            id: row['id'] as String,
+            parentId: row['parentId'] as String,
+            name: row['name'] as String,
+            type: row['type'] as String),
+        arguments: [type, id]);
+  }
+
+  @override
+  Future<List<MetadataEntity>> getAllMetadataByParentId(
+    String type,
+    String parentId,
+  ) async {
+    return _queryAdapter.queryList(
+        'SELECT * FROM MetadataEntity WHERE type = ?1 AND parentId = ?2',
+        mapper: (Map<String, Object?> row) => MetadataEntity(
+            id: row['id'] as String,
+            parentId: row['parentId'] as String,
+            name: row['name'] as String,
+            type: row['type'] as String),
+        arguments: [type, parentId]);
+  }
+
+  @override
+  Future<int?> deleteAllMetadata(String type) async {
+    return _queryAdapter.query('DELETE FROM MetadataEntity WHERE type = ?1',
+        mapper: (Map<String, Object?> row) => row.values.first as int,
+        arguments: [type]);
+  }
+
+  @override
+  Future<int> insertMetadata(MetadataEntity metadata) {
+    return _metadataEntityInsertionAdapter.insertAndReturnId(
+        metadata, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<int> deleteMetadata(MetadataEntity metadata) {
+    return _metadataEntityDeletionAdapter.deleteAndReturnChangedRows(metadata);
+  }
+}
+
+class _$ImageDao extends ImageDao {
+  _$ImageDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _imageEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'ImageEntity',
+            (ImageEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'imageId': item.imageId,
+                  'path': item.path,
+                  'imageData': item.imageData,
+                  'createdBy': item.createdBy,
+                  'name': item.name,
+                  'mediaType': item.mediaType,
+                  'createdAt': item.createdAt
+                }),
+        _imageEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'ImageEntity',
+            ['id'],
+            (ImageEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'imageId': item.imageId,
+                  'path': item.path,
+                  'imageData': item.imageData,
+                  'createdBy': item.createdBy,
+                  'name': item.name,
+                  'mediaType': item.mediaType,
+                  'createdAt': item.createdAt
+                }),
+        _imageEntityDeletionAdapter = DeletionAdapter(
+            database,
+            'ImageEntity',
+            ['id'],
+            (ImageEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'imageId': item.imageId,
+                  'path': item.path,
+                  'imageData': item.imageData,
+                  'createdBy': item.createdBy,
+                  'name': item.name,
+                  'mediaType': item.mediaType,
+                  'createdAt': item.createdAt
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<ImageEntity> _imageEntityInsertionAdapter;
+
+  final UpdateAdapter<ImageEntity> _imageEntityUpdateAdapter;
+
+  final DeletionAdapter<ImageEntity> _imageEntityDeletionAdapter;
+
+  @override
+  Future<List<ImageEntity>> getAllImages() async {
+    return _queryAdapter.queryList('SELECT * FROM ImageEntity',
+        mapper: (Map<String, Object?> row) => ImageEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            imageId: row['imageId'] as String,
+            path: row['path'] as String,
+            imageData: row['imageData'] as String,
+            createdBy: row['createdBy'] as String,
+            name: row['name'] as String,
+            mediaType: row['mediaType'] as String,
+            createdAt: row['createdAt'] as String));
+  }
+
+  @override
+  Future<ImageEntity?> getImageByPath(String path) async {
+    return _queryAdapter.query(
+        'SELECT * FROM ImageEntity WHERE path = ?1 LIMIT 1',
+        mapper: (Map<String, Object?> row) => ImageEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            imageId: row['imageId'] as String,
+            path: row['path'] as String,
+            imageData: row['imageData'] as String,
+            createdBy: row['createdBy'] as String,
+            name: row['name'] as String,
+            mediaType: row['mediaType'] as String,
+            createdAt: row['createdAt'] as String),
+        arguments: [path]);
+  }
+
+  @override
+  Future<ImageEntity?> getImageByImageId(String imageId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM ImageEntity WHERE imageId = ?1 LIMIT 1',
+        mapper: (Map<String, Object?> row) => ImageEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            imageId: row['imageId'] as String,
+            path: row['path'] as String,
+            imageData: row['imageData'] as String,
+            createdBy: row['createdBy'] as String,
+            name: row['name'] as String,
+            mediaType: row['mediaType'] as String,
+            createdAt: row['createdAt'] as String),
+        arguments: [imageId]);
+  }
+
+  @override
+  Future<int?> deleteImageById(String imageId) async {
+    return _queryAdapter.query('DELETE FROM ImageEntity WHERE imageId = ?1',
+        mapper: (Map<String, Object?> row) => row.values.first as int,
+        arguments: [imageId]);
+  }
+
+  @override
+  Future<int?> deleteImageByASCId(int surveyId) async {
+    return _queryAdapter.query('DELETE FROM ImageEntity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => row.values.first as int,
+        arguments: [surveyId]);
+  }
+
+  @override
+  Future<int> insertImage(ImageEntity image) {
+    return _imageEntityInsertionAdapter.insertAndReturnId(
+        image, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<int> updateImage(ImageEntity image) {
+    return _imageEntityUpdateAdapter.updateAndReturnChangedRows(
+        image, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<int> deleteImage(ImageEntity image) {
+    return _imageEntityDeletionAdapter.deleteAndReturnChangedRows(image);
   }
 }

@@ -130,6 +130,7 @@ class AscSectionBModel{
 
   AscSectionBEntity toEntity() {
     return AscSectionBEntity(
+      id: id,
       ascId: ascId,
       totalArea: totalArea,
       totalRooms: totalRooms,

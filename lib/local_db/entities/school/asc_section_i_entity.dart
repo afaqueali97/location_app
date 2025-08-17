@@ -29,6 +29,7 @@ class AscSectionIEntity {
   final String designationOtherSpecify;
   final String date;
   final String dataEnumerator;
+  final String isAddEnumerator;
   final String dataEnumName;
   final String dataEnumCnic;
   final String dataEnumPhone;
@@ -46,6 +47,7 @@ class AscSectionIEntity {
     this.designationOtherSpecify = '',
     required this.date,
     required this.dataEnumerator,
+    required this.isAddEnumerator,
     required this.dataEnumName,
     required this.dataEnumCnic,
     required this.dataEnumPhone,

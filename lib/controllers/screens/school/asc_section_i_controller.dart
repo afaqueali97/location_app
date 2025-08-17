@@ -2,6 +2,7 @@ import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/widgets/browse_image_controller.dart';
 import 'package:rsu_mobile/models/data_enumerator_model.dart';
 import 'package:rsu_mobile/ui/widgets/custom_progress_dialog.dart';
+import 'package:rsu_mobile/utils/string_utils.dart';
 
 import '../../../local_db/services/school/asc_section_i_floor_service.dart';
 import '../../../local_db/services/school/image_floor_service.dart';
@@ -34,7 +35,7 @@ class AscSectionIController {
   final MultiSelectionCheckboxController addDataEnumeratorMSC = MultiSelectionCheckboxController(title: 'Data Collector / Enumerator', items: RxList(DummyData.getAddDataEnumerator), selectedItems: RxList(), maxSelection: 1, mandatory: false);
 
   // DDC
-  final DropdownController dataEnumeratorDDC = DropdownController(title: 'Religion', items: RxList(DummyData.getDataEnumerators), mandatory: false);
+  final DropdownController dataEnumeratorDDC = DropdownController(title: 'Data Enumerator', items: RxList(DummyData.getDataEnumerators), mandatory: false);
 
   final DateTimeManager dateDTM = DateTimeManager("Date",mandatory: false,firstDate: DateTime(1900),lastDate: DateTime.now());
   final BrowseImageController ascImagesIMC = BrowseImageController(title: 'ASC Images', hint: 'Please attach at least 4 images');
@@ -66,20 +67,30 @@ class AscSectionIController {
     cnicTFM.controller.text = ascSectionI.cnic;
     phoneTFM.controller.text = ascSectionI.phone;
     emailTFM.controller.text = ascSectionI.email;
+    remarksTFM.controller.text = ascSectionI.remarks;
     ascImagesIMC.urls.value = ascSectionI.ascImage;
     genderMSC.selectItemsFromTitles(ascSectionI.gender);
     designationMSC.selectItemsFromTitles(ascSectionI.designation);
     designationMSC.otherTFController.controller.text = ascSectionI.designationOtherSpecify;
-    dateDTM.formattedDateTime.value = ascSectionI.date;
-
-    DataEnumeratorModel dataEnumeratorModel = DummyData().getDataEnumeratorById(id: ascSectionI.dataEnumerator);
-    if( dataEnumeratorModel.id.isNotEmpty) {
-      dataEnumeratorDDC.selectedItem.value = ItemModel(dataEnumeratorModel.id,dataEnumeratorModel.name);
-      onDataEnumeratorSelected(dataEnumeratorModel);
-    } else {
-      dataEnumeratorDDC.selectedItem.value = null;
-      onDataEnumeratorSelected(null);
+    dateDTM.formattedDateTime.value = ascSectionI.date.formatDate;
+    dateDTM.dateTime = ascSectionI.date.parseToDateTime;
+    addDataEnumeratorMSC.selectItemsFromTitles(ascSectionI.isAddEnumerator);
+    if(addDataEnumeratorMSC.selectedItem.id =="0"){
+      dataEnumNameTFM.controller.text = ascSectionI.dataEnumName;
+      dataEnumCNICTFM.controller.text = ascSectionI.dataEnumCnic;
+      dataEnumPhoneTFM.controller.text = ascSectionI.dataEnumPhone;
+    }else{
+      DataEnumeratorModel dataEnumeratorModel = DummyData().getDataEnumeratorById(id: ascSectionI.dataEnumerator);
+      if( dataEnumeratorModel.id.isNotEmpty) {
+        dataEnumeratorDDC.selectedItem.value = ItemModel(dataEnumeratorModel.id,dataEnumeratorModel.name);
+        onDataEnumeratorSelected(dataEnumeratorModel);
+      } else {
+        dataEnumeratorDDC.selectedItem.value = null;
+        onDataEnumeratorSelected(null);
+      }
     }
+
+    Log.debug("ASC Section I Data Populated: ${ascSectionI.toString()}", tag: 'ASC_SECTION_I');
   }
 
   Future<AscSectionIModel> onSubmitPressed({required int ascId}) async {
@@ -94,14 +105,14 @@ class AscSectionIController {
         ..gender = genderMSC.allSelectedItemTitles
         ..designation = designationMSC.allSelectedItemTitles
         ..designationOtherSpecify = designationMSC.otherTFController.controller.text
-        ..date = dateDTM.dateTime.toString()
-        ..dataEnumerator = dataEnumeratorDDC.selectedItem.value?.title ?? ''
+        ..date = dateDTM.formattedDateTime.toString().split(" ").first
+        ..dataEnumerator = dataEnumeratorDDC.selectedItem.value?.id  ?? ''
+        ..isAddEnumerator = addDataEnumeratorMSC.allSelectedItemTitles
         ..dataEnumName = dataEnumNameTFM.controller.text
         ..dataEnumCnic = dataEnumCNICTFM.controller.text
         ..dataEnumPhone = dataEnumPhoneTFM.controller.text
         ..remarks = remarksTFM.controller.text
         ..ascImage = ascImagesIMC.urls;
-
       ascSectionIModel.id = await saveToLocalDB(ascSectionIModel);
       return ascSectionIModel;
     }

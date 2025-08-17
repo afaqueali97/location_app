@@ -26,19 +26,15 @@ class ImagesFloorService {
     try {
       final RSUDatabase database = await AppDBClient().initializeDB();
       return await database.imageDao.deleteImageById(id) ?? -1;
-    } on Exception catch (e) {
-      //todo remove this
-      // Log.debug(e.toString(),tag: "Delete Image By Id");
-      return -1;
-    }
+    } on Exception catch (_) {return -1;}
   }
 
-  Future<List<ImageModel>> getImagesList({required String ascId}) async {
+  Future<List<ImageModel>> getImagesList({required int ascId}) async {
     List<ImageModel> images = [];
     final RSUDatabase database = await AppDBClient().initializeDB();
     List<ImageEntity> imageEntities = await database.imageDao.getAllImages();
     for (ImageEntity imageEntity in imageEntities) {
-      if (imageEntity.ascId.toString() == ascId) {
+      if (imageEntity.ascId == ascId) {
         images.add(ImageModel.fromEntity(imageEntity));
       }
     }
@@ -63,10 +59,6 @@ class ImagesFloorService {
     try {
       final RSUDatabase database = await AppDBClient().initializeDB();
       return await database.imageDao.deleteImage(image);
-    } on Exception catch (e) {
-      //todo remove this
-      // Log.debug(e.toString(),tag: "Delete Image");
-      return -1;
-    }
+    } on Exception catch (_) {return -1;}
   }
 }

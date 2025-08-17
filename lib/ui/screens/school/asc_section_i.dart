@@ -34,7 +34,7 @@ class AscSectionI extends StatelessWidget {
                 GeneralTextField(tfManager: controller.dataEnumCNICTFM),
                 GeneralTextField(tfManager: controller.dataEnumPhoneTFM),
               ],
-            ):
+            ):controller.addDataEnumeratorMSC.selectedItem.id == "1"?
           Column(
             children: [
               GeneralDropdown(controller: controller.dataEnumeratorDDC, onItemChanged: controller.onDataEnumeratorSelected),
@@ -49,7 +49,7 @@ class AscSectionI extends StatelessWidget {
                   ),
                 ),
             ],
-          ),
+          ):SizedBox(),
         ),
         CustomBrowseImageWidget(controller: controller.ascImagesIMC,withBrows: true),
         CustomSectionHeader(title: 'General Remarks'),

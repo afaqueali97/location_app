@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import '../../../controllers/screens/school/asc_section_h_controller.dart';
+import '../../widgets/custom_section_header.dart';
 import '../../widgets/general_text_field.dart';
 
 class AscSectionH extends StatelessWidget {
@@ -12,14 +13,7 @@ class AscSectionH extends StatelessWidget {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        // teaching staff
-        const Padding(
-          padding: EdgeInsets.symmetric(vertical: 8),
-          child: Text(
-            "Total No. of working Teaching staff",
-            style: TextStyle(fontWeight: FontWeight.bold),
-          ),
-        ),
+        CustomSectionHeader(title: 'Total No. of working Teaching staff'),
         GeneralTextField(
           tfManager: controller.govtMaleTeacher,
           onChange: (_) => controller.calculateTotalTeachers(),

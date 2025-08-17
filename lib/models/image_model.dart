@@ -7,8 +7,9 @@ import '../local_db/entities/school/image_entity.dart';
 
 /// Created By: Amjad Jamali Created on 13-Aug-2025
 class ImageModel {
-   String id='';
+   int? id; // for database primary key
    int? ascId;
+   String imageId = '';
    String filePath='';
    String name='';
    String createdAt='';
@@ -20,8 +21,9 @@ class ImageModel {
    bool isSynced = false;
 
   ImageModel({
-    required this.id,
+    this.id,
     this.ascId,
+    this.imageId = '',
     required this.filePath,
     this.createdAt = '',
     this.name = '',
@@ -34,8 +36,9 @@ class ImageModel {
   ImageModel.empty();
 
    ImageModel copyWith({
-     String? id,
+     int? id,
      int? ascId,
+     String? imageId,
      String? filePath,
      String? name,
      String? createdAt,
@@ -46,6 +49,7 @@ class ImageModel {
      return ImageModel(
        id: id ?? this.id,
        ascId: ascId ?? this.ascId,
+        imageId: imageId ?? this.imageId,
        filePath: filePath ?? this.filePath,
        name: name ?? this.name,
        createdAt: createdAt ?? this.createdAt,
@@ -56,7 +60,7 @@ class ImageModel {
    }
 
   ImageModel.fromJson(Map<String, dynamic> json):
-    id = json['id']??'',
+    id = json['id']?? -1,
     ascId = json['asc_id'] ?? -1,
     filePath = json['file_path'] ?? '',
     createdAt = json['created_at'] ??'',
@@ -67,7 +71,13 @@ class ImageModel {
 
   Map<String, String> toJson(){
     return {
-      'id': id,
+      'id': id?.toString() ?? '',
+      'asc_id': ascId?.toString() ?? '',
+      'image_id': imageId,
+      'file_name': name,
+      'created_at': createdAt,
+      'media_type': mediaType,
+      'created_by': createdBy,
       'file_path':filePath,
       'imageData': imageData,
     };
@@ -124,7 +134,8 @@ class ImageModel {
 
    String toFloor() {
      Map<String, dynamic> file = <String, dynamic>{
-       'imageId': id,
+        'id': id?.toString() ?? '',
+       'image_id': imageId,
        'asc_id': ascId,
        'path': filePath,
        'imageData': imageData,
@@ -143,7 +154,8 @@ class ImageModel {
    // Convert from an entity to a model
    ImageModel.fromFloor(String image) {
      Map<String, dynamic> data = jsonDecode(image);
-     id= data['imageId'] ??'';
+      id = int.tryParse(data['id'] ?? '-1');
+     imageId= data['imageId'] ??'';
      ascId= data['asc_id']??-1;
      filePath= data['path'] ?? '';
      imageData= data['imageData'] ??'';
@@ -156,8 +168,9 @@ class ImageModel {
 
    // Convert from an entity to a model
    ImageModel.fromEntity(ImageEntity entity)  {
-     id= entity.imageId;
+     id= entity.id;
      ascId = entity.ascId;
+     imageId = entity.imageId;
      filePath=  entity.path;
      imageData= entity.imageData;
      createdBy=entity.createdBy;
@@ -170,7 +183,8 @@ class ImageModel {
 
    ImageEntity toEntity() {
      return ImageEntity(
-       imageId: id,
+       id: id ,
+       imageId: imageId,
        ascId: ascId,
        path: filePath,
        imageData: imageData,

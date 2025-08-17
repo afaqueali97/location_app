@@ -17,7 +17,7 @@ abstract class ImageDao {
   @Insert(onConflict: OnConflictStrategy.replace)
   Future<int> insertImage(ImageEntity image);
 
-  @update
+  @Update(onConflict: OnConflictStrategy.replace)
   Future<int> updateImage(ImageEntity image);
 
   @delete

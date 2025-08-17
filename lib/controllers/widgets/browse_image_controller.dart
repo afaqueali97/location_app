@@ -37,10 +37,10 @@ class BrowseImageController {
     try {
       List<String> ids = [];
       for (ImageModel imageModel in deletedUrls) {
-        if (imageModel.filePath.isURL || imageModel.id.isNotEmpty) {
+        if (imageModel.filePath.isURL || imageModel.imageId.isNotEmpty) {
           String result = await deleteFile(imageModel: imageModel);
           if (result == "Success") {
-            ids.add(imageModel.id);
+            ids.add(imageModel.imageId);
             CommonCode().showToast(message: "Image Deleted");
           } else{
             CommonCode().showToast(message: result);

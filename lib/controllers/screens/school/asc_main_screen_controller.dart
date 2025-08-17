@@ -4,6 +4,7 @@ import 'package:rsu_mobile/controllers/screens/school/asc_section_b_controller.d
 import 'package:rsu_mobile/controllers/screens/school/asc_section_d_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_e_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_c_controller.dart';
+import 'package:rsu_mobile/controllers/screens/school/asc_section_f_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_d_model.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_e_model.dart';
@@ -16,7 +17,6 @@ import '../../../utils/constants.dart';
 import '../../../utils/dummy_data.dart';
 import '../../../utils/log.dart';
 import '../../../utils/user_session.dart';
-import '../../../web_services/general_service.dart';
 import 'asc_section_g_controller.dart';
 import 'asc_section_h_controller.dart';
 import 'asc_section_a_controller.dart';
@@ -31,6 +31,7 @@ class ASCFormMainScreenController extends GetxController {
   AscSectionCController ascSectionCController = AscSectionCController();
   AscSectionDController ascSectionDController = AscSectionDController();
   AscSectionEController ascSectionEController = AscSectionEController();
+  AscSectionFController ascSectionFController = AscSectionFController();
   AscSectionGController ascSectionGController = AscSectionGController();
   AscSectionHController ascSectionHController = AscSectionHController();
   AscSectionIController ascSectionIController = AscSectionIController();
@@ -131,7 +132,7 @@ class ASCFormMainScreenController extends GetxController {
       () => ascSectionCController.populateSectionCData(ascForm.sectionCModel),
       () => ascSectionDController.populateData(ascForm.ascSectionDModel),
       () => ascSectionEController.populateSectionE(ascForm.ascSectionEModel),
-      () {},
+      () => ascSectionFController.populateSectionFData(ascForm.ascSectionF),
       () => ascSectionGController.populateSectionGData(ascForm.ascSectionG),
       () => ascSectionHController.populateGeneralInfoData(ascForm.sectionHModel),
       () => ascSectionIController.populateSectionIData(ascForm.ascSectionI),
@@ -151,8 +152,6 @@ class ASCFormMainScreenController extends GetxController {
         ascForm.ascSectionA = await ascSectionAController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionA.isEmpty) return false;
       case 1:
         ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
-      case 6:
-        ascForm.ascSectionG = await ascSectionGController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionG.isEmpty) return false;
       case 2:
         ascForm.sectionCModel = await ascSectionCController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.sectionCModel.isEmpty) return false;
       case 3:
@@ -170,6 +169,8 @@ class ASCFormMainScreenController extends GetxController {
         } else {
           ascForm.ascSectionEModel = e;
         }
+      case 5:
+        ascForm.ascSectionF = await ascSectionFController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionF.isEmpty) return false;
       case 6:
         ascForm.ascSectionG = await ascSectionGController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionG.isEmpty) return false;
       case 7:
@@ -206,7 +207,7 @@ class ASCFormMainScreenController extends GetxController {
       case 2: ascSectionCController.removeFocus(); break;
       case 3: ascSectionDController.removeFocus(); break;
       case 4: ascSectionEController.removeFocus(); break;
-      // case 5: ascSectionFController.removeFocus(); break;
+      case 5: ascSectionFController.removeFocus(); break;
       case 6: ascSectionGController.removeFocus(); break;
       case 7: ascSectionHController.removeFocus(); break;
       case 8: ascSectionIController.removeFocus(); break;

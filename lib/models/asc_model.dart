@@ -6,6 +6,7 @@ import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 import 'asc_form/asc_section_a_model.dart';
 import 'asc_form/asc_section_b_model.dart';
 
+import 'asc_form/asc_section_f_model.dart';
 import 'asc_form/asc_section_g_model.dart';
 import 'asc_form/asc_section_h_model.dart';
 
@@ -20,6 +21,7 @@ class ASCModel {
   AscSectionGModel ascSectionG = AscSectionGModel();
   AscSectionDModel ascSectionDModel = AscSectionDModel();
   AscSectionEModel ascSectionEModel = AscSectionEModel();
+  AscSectionFModel ascSectionF = AscSectionFModel();
   SectionHModel sectionHModel = SectionHModel();
   AscSectionIModel ascSectionI = AscSectionIModel();
 
@@ -35,6 +37,7 @@ class ASCModel {
     ascSectionI.ascId = ascId;
     ascSectionDModel.ascId = ascId;
     ascSectionEModel.ascId = ascId;
+    ascSectionF.ascId = ascId;
   }
 
 
@@ -52,6 +55,8 @@ class ASCModel {
         currentSectionId = json['current_section_id'] ?? 0,
         ascSectionA = AscSectionAModel.fromJson(json['asc_section_a'] ?? {}),
         ascSectionB = AscSectionBModel.fromJson(json['asc_section_b'] ?? {}),
+        sectionCModel = AscSectionCModel.fromJson(json['asc_section_c'] ?? {}),
+        ascSectionF = AscSectionFModel.fromJson(json['asc_section_f'] ?? {}),
         ascSectionG = AscSectionGModel.fromJson(json['asc_section_g'] ?? {}),
         ascSectionI = AscSectionIModel.fromJson(json['asc_section_i'] ?? {}),
         sectionHModel = SectionHModel.fromJson(json['section_h'] ?? {});
