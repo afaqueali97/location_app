@@ -7,7 +7,10 @@ import 'package:rsu_mobile/local_db/dao/metadata/metadata_dao.dart';
 import 'package:rsu_mobile/local_db/dao/person_dao.dart';
 import 'package:rsu_mobile/local_db/dao/school/asc_dao.dart';
 import 'package:rsu_mobile/local_db/dao/school/asc_section_a_dao.dart';
+import 'package:rsu_mobile/local_db/dao/school/asc_section_d_dao.dart';
+import 'package:rsu_mobile/local_db/dao/school/asc_section_e_dao.dart';
 import 'package:rsu_mobile/local_db/entities/person_entity.dart';
+import 'package:rsu_mobile/local_db/entities/school/asc_section_d_entity.dart';
 import 'package:sqflite/sqflite.dart' as sqflite;
 import 'dao/school/asc_section_g_dao.dart';
 import 'dao/school/asc_section_h_dao.dart';
@@ -17,6 +20,7 @@ import 'dao/school/image_dao.dart';
 import 'entities/metadata/metadata_entity.dart';
 import 'entities/school/asc_section_b_entity.dart';
 import 'entities/school/asc_entity.dart';
+import 'entities/school/asc_section_e_entity.dart';
 import 'entities/school/asc_section_g_entity.dart';
 import 'entities/school/asc_section_h_entity.dart';
 import 'entities/school/asc_section_a_entity.dart';
@@ -31,6 +35,8 @@ part 'rsu_database.g.dart'; // the generated code will be there
   AscSectionAEntity,
   AscSectionBEntity,
   AscSectionIEntity,
+  AscSectionDEntity,
+  AscSectionEEntity,
   MetadataEntity,
   AscSectionGEntity,
   ImageEntity,
@@ -41,6 +47,8 @@ abstract class RSUDatabase extends FloorDatabase {
   ASCDao get ascDao;
   ASCSectionADao get ascSectionADao;
   AscSectionBDao get ascSectionBDao;
+  AscSectionDDao get ascSectionDDao;
+  AscSectionEDao get ascSectionEDao;
   AscSectionIDao get ascSectionIDao;
   MetadataDao get metadataDao;
   AscSectionGDao get ascSectionGDao;

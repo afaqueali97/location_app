@@ -1,8 +1,8 @@
 import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
-import 'package:rsu_mobile/local_db/entities/school/asc_section_a_entity.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_d_model.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_e_model.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 
-import '../local_db/entities/school/asc_section_b_entity.dart';
 import 'asc_form/asc_section_a_model.dart';
 import 'asc_form/asc_section_b_model.dart';
 
@@ -16,12 +16,13 @@ class ASCModel {
   AscSectionAModel ascSectionA = AscSectionAModel();
   AscSectionBModel ascSectionB = AscSectionBModel();
   AscSectionGModel ascSectionG = AscSectionGModel();
+  AscSectionDModel ascSectionDModel = AscSectionDModel();
+  AscSectionEModel ascSectionEModel = AscSectionEModel();
   SectionHModel sectionHModel = SectionHModel();
   AscSectionIModel ascSectionI = AscSectionIModel();
 
   ASCModel({this.id});
 
-  //TODO: Add more fields as per requirements
   set saveASCIdToAllNestedModels(int ascId) {
     id = ascId;
     ascSectionA.ascId = ascId;
@@ -29,6 +30,8 @@ class ASCModel {
     ascSectionG.ascId = ascId;
     sectionHModel.ascId = ascId;
     ascSectionI.ascId = ascId;
+    ascSectionDModel.ascId = ascId;
+    ascSectionEModel.ascId = ascId;
   }
 
 
@@ -50,9 +53,7 @@ class ASCModel {
         sectionHModel = SectionHModel.fromJson(json['section_h'] ?? {});
 
 
-  factory ASCModel.fromEntity(ASCEntity entity) {
-    return ASCModel(id: entity.id)..currentSectionId = entity.currentSectionId;
-  }
+  ASCModel.fromEntity(ASCEntity entity) : id = entity.id, currentSectionId = entity.currentSectionId;
 
   ASCEntity toEntity() {
     return ASCEntity(id, currentSectionId);

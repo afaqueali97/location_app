@@ -1,10 +1,8 @@
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/widgets/multi_selection_checkbox_controller.dart';
+import 'package:rsu_mobile/local_db/services/school/asc_section_e_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_e_model.dart';
-import 'package:rsu_mobile/models/asc_form/grades_model.dart';
-import 'package:rsu_mobile/ui/widgets/custom_dialogs.dart';
 import 'package:rsu_mobile/utils/dummy_data.dart';
-import '../../../utils/text_filter.dart';
 import '../../widgets/text_field_manager.dart' show TextFieldManager;
 
 class AscSectionEController {
@@ -43,6 +41,7 @@ class AscSectionEController {
         ..hasStudentsWithWalkingDifficulty = hasStudentsWithWalkingDifficultyMSC.allSelectedItemTitles
         ..hasStudentsWithRememberingDifficulty = hasStudentsWithRememberingDifficultyMSC.allSelectedItemTitles
         ..hasTeachersTrainedForSpecialChildren = hasTeachersTrainedForSpecialChildrenMSC.allSelectedItemTitles
+        ..receivedSpecialChildrenLearningMaterial = receivedSpecialChildrenLearningMaterialMSC.allSelectedItemTitles
         ..specialChildrenLearningMaterialSpecify = specialChildrenLearningMaterialSpecifyTFM.text
       ;
 
@@ -61,7 +60,8 @@ class AscSectionEController {
     isValid &= hasStudentsWithWalkingDifficultyMSC.validate();
     isValid &= hasStudentsWithRememberingDifficultyMSC.validate();
     isValid &= hasTeachersTrainedForSpecialChildrenMSC.validate();
-    if(hasTeachersTrainedForSpecialChildrenMSC.isYesSelected) {
+    isValid &= receivedSpecialChildrenLearningMaterialMSC.validate();
+    if(receivedSpecialChildrenLearningMaterialMSC.isYesSelected) {
       isValid &= specialChildrenLearningMaterialSpecifyTFM.validate();
     }
 
@@ -77,30 +77,17 @@ class AscSectionEController {
     hasStudentsWithWalkingDifficultyMSC.selectItemsFromTitles(sectionEModel.hasStudentsWithWalkingDifficulty);
     hasStudentsWithRememberingDifficultyMSC.selectItemsFromTitles(sectionEModel.hasStudentsWithRememberingDifficulty);
     hasTeachersTrainedForSpecialChildrenMSC.selectItemsFromTitles(sectionEModel.hasTeachersTrainedForSpecialChildren);
+    receivedSpecialChildrenLearningMaterialMSC.selectItemsFromTitles(sectionEModel.receivedSpecialChildrenLearningMaterial);
     specialChildrenLearningMaterialSpecifyTFM.controller.text = sectionEModel.specialChildrenLearningMaterialSpecify;
   }
 
-  Future<int> saveToLocalDB(AscSectionEModel sectionHModel) async {
-    // return await SectionHFloorService().saveOrUpdateSectionH(
-    //   sectionD: sectionHModel,
-    // );
-    return 0;
+  Future<int> saveToLocalDB(AscSectionEModel sectionEModel) async {
+    return await AscSectionEFloorService().saveOrUpdateAscSectionE(ascSectionE: sectionEModel);
   }
 
   void removeFocus() {
     specialChildrenLearningMaterialSpecifyTFM.removeFocus;
   }
-
-  void onTapEditCell(String fieldName, GradesModel grades) {
-    if(fieldName == 'total')return;
-    selectedRow.value = fieldName;
-
-    CustomDialogs().confirmationDialog(value:grades.getValue(fieldName), yesFunction: (value){
-      grades.setValue(fieldName, value);
-      selectedRow.refresh();
-    });
-  }
-
 
 
 }

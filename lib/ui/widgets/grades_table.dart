@@ -9,12 +9,11 @@ class GradesTable extends StatelessWidget {
   final String title;
   final double cellWidth;
   final double titleWidth;
-  final bool forRepeater;
   final RxString _selectedRow = RxString('');
   final Map<String, GradesModel> data;
   final void Function()? onDataChanged;
 
-  GradesTable({super.key, required this.data, this.onDataChanged, this.cellWidth=55, this.titleWidth=55, this.tableName='', this.title='', this.forRepeater = false});
+  GradesTable({super.key, required this.data, this.onDataChanged, this.cellWidth=55, this.titleWidth=55, this.tableName='', this.title=''});
 
   @override
   Widget build(BuildContext context) {
@@ -32,12 +31,7 @@ class GradesTable extends StatelessWidget {
                   borderRadius: BorderRadius.circular(5),
                 ),
                 child: Column(
-                  children: forRepeater ? [
-                    Visibility(visible: _selectedRow.value.isEmpty, child: Container()),
-                    _buildRepeaterHeading(),
-                    for(var e in data.entries)
-                      _buildRepeaterRow(e.key, e.value),
-                  ] : [
+                  children: [
                     Visibility(visible: _selectedRow.value.isEmpty, child: Container()),
                     _buildHeading(),
                     for(var e in data.entries)
@@ -48,25 +42,6 @@ class GradesTable extends StatelessWidget {
           ),
         ),
       ],
-    );
-  }
-
-
-
-  IntrinsicHeight _buildRepeaterHeading() {
-    return IntrinsicHeight(
-      child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildTitle(tableName, '', width: titleWidth),
-            _buildTitle('Class-IV', 'classFour', width: cellWidth),
-            _buildTitle('Class-V', 'classFive', width: cellWidth),
-            _buildTitle('Class-VI', 'classSix', width: cellWidth),
-            _buildTitle('Class-VII', 'classSeven', width: cellWidth),
-            _buildTitle('Class-VIII', 'classEight', width: cellWidth),
-            _buildTitle('Total', 'total', width: cellWidth),
-          ]),
     );
   }
 
@@ -109,24 +84,6 @@ class GradesTable extends StatelessWidget {
       ),
     );
 
-  }
-
-
-  IntrinsicHeight _buildRepeaterRow(String title, GradesModel grades) {
-    return IntrinsicHeight(
-      child: Row(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            _buildTitle(title, '', width: titleWidth),
-            _buildCell('classFour', grades),
-            _buildCell('classFive', grades),
-            _buildCell('classSix', grades),
-            _buildCell('classSeven', grades),
-            _buildCell('classEight', grades),
-            _buildCell('total', grades),
-          ]),
-    );
   }
 
   IntrinsicHeight _buildRow(String title, GradesModel grades) {

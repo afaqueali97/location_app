@@ -35,6 +35,10 @@ class GradesModel {
   String classTwelveCommerce = '0';
   String classTwelveOthers = '0';
 
+  bool readOnly = false;
+
+  GradesModel();
+
   void setValue(String fieldName, String value) {
     switch (fieldName) {
       case 'ece': ece = value; break;
@@ -146,5 +150,78 @@ class GradesModel {
       classTwelveCommerce.toInt +
       classTwelveOthers.toInt;
   }
+
+  GradesModel.fromJson(Map<String, dynamic> json)
+      : ece = json['ece'] ?? '0',
+        kachi = json['kachi'] ?? '0',
+        classOne = json['classOne'] ?? '0',
+        classTwo = json['classTwo'] ?? '0',
+        classThree = json['classThree'] ?? '0',
+        classFour = json['classFour'] ?? '0',
+        classFive = json['classFive'] ?? '0',
+        classSix = json['classSix'] ?? '0',
+        classSeven = json['classSeven'] ?? '0',
+        classEight = json['classEight'] ?? '0',
+        classNineArtsGeneral = json['classNineArtsGeneral'] ?? '0',
+        classNineComputer = json['classNineComputer'] ?? '0',
+        classNineBiology = json['classNineBiology'] ?? '0',
+        classNineCommerce = json['classNineCommerce'] ?? '0',
+        classNineOthers = json['classNineOthers'] ?? '0',
+        classTenArtsGeneral = json['classTenArtsGeneral'] ?? '0',
+        classTenComputer = json['classTenComputer'] ?? '0',
+        classTenBiology = json['classTenBiology'] ?? '0',
+        classTenCommerce = json['classTenCommerce'] ?? '0',
+        classTenOthers = json['classTenOthers'] ?? '0',
+        classElevenArtsGeneral = json['classElevenArtsGeneral'] ?? '0',
+        classElevenComputer = json['classElevenComputer'] ?? '0',
+        classElevenPreMedical = json['classElevenPreMedical'] ?? '0',
+        classElevenPreEngineering = json['classElevenPreEngineering'] ?? '0',
+        classElevenCommerce = json['classElevenCommerce'] ?? '0',
+        classElevenOthers = json['classElevenOthers'] ?? '0',
+        classTwelveArtsGeneral = json['classTwelveArtsGeneral'] ?? '0',
+        classTwelveComputer = json['classTwelveComputer'] ?? '0',
+        classTwelvePreMedical = json['classTwelvePreMedical'] ?? '0',
+        classTwelvePreEngineering = json['classTwelvePreEngineering'] ?? '0',
+        classTwelveCommerce = json['classTwelveCommerce'] ?? '0',
+        classTwelveOthers = json['classTwelveOthers'] ?? '0';
+
+  Map<String, String> toJson(){
+    return {
+    'ece': ece,
+    'kachi': kachi,
+    'classOne': classOne,
+    'classTwo': classTwo,
+    'classThree': classThree,
+    'classFour': classFour,
+    'classFive': classFive,
+    'classSix': classSix,
+    'classSeven': classSeven,
+    'classEight': classEight,
+    'classNineArtsGeneral': classNineArtsGeneral,
+    'classNineComputer': classNineComputer,
+    'classNineBiology': classNineBiology,
+    'classNineCommerce': classNineCommerce,
+    'classNineOthers': classNineOthers,
+    'classTenArtsGeneral': classTenArtsGeneral,
+    'classTenComputer': classTenComputer,
+    'classTenBiology': classTenBiology,
+    'classTenCommerce': classTenCommerce,
+    'classTenOthers': classTenOthers,
+    'classElevenArtsGeneral': classElevenArtsGeneral,
+    'classElevenComputer': classElevenComputer,
+    'classElevenPreMedical': classElevenPreMedical,
+    'classElevenPreEngineering': classElevenPreEngineering,
+    'classElevenCommerce': classElevenCommerce,
+    'classElevenOthers': classElevenOthers,
+    'classTwelveArtsGeneral': classTwelveArtsGeneral,
+    'classTwelveComputer': classTwelveComputer,
+    'classTwelvePreMedical': classTwelvePreMedical,
+    'classTwelvePreEngineering': classTwelvePreEngineering,
+    'classTwelveCommerce': classTwelveCommerce,
+    'classTwelveOthers': classTwelveOthers
+    };
+
+  }
+
 
 }

@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_d_controller.dart';
 import 'package:rsu_mobile/models/asc_form/grades_model.dart';
 import 'package:rsu_mobile/ui/widgets/custom_section_header.dart';
-import 'package:rsu_mobile/ui/widgets/grades_table.dart';
+import 'package:rsu_mobile/ui/widgets/custom_table.dart';
 import 'package:rsu_mobile/utils/colors.dart';
 import '../../widgets/general_text_field.dart';
 
@@ -35,14 +35,24 @@ class AscSectionD extends StatelessWidget {
         _buildEnrollmentTable(),
 
         CustomSectionHeader(title: 'Repeaters'),
-        GradesTable(
-          cellWidth: 80,
+
+
+        CustomTable(
+          cellWidth: 70,
           titleWidth: 70,
-          forRepeater: true,
+          title: 'Repeaters Record',
           tableName: 'Gender',
+          headings: {
+            'Class-IV':'classFour',
+            'Class-V':'classFive',
+            'Class-VI':'classSix',
+            'Class-VII':'classSeven',
+            'Class-III':'classEight',
+            'Total':'total',
+          },
           data: {
-            "Boys": controller.sectionDModel.repeaterBoys,
-            "Girls": controller.sectionDModel.repeaterGirls,
+            'Boys' : controller.sectionDModel.repeaterBoys,
+            'Girls' : controller.sectionDModel.repeaterGirls,
           },
           onDataChanged: (){
             controller.totalRepeatersTFM.controller.text = "${controller.sectionDModel.repeaterBoys.total + controller.sectionDModel.repeaterGirls.total}";

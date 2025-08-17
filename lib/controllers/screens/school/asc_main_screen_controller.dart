@@ -4,6 +4,8 @@ import 'package:rsu_mobile/controllers/screens/school/asc_section_b_controller.d
 import 'package:rsu_mobile/controllers/screens/school/asc_section_d_controller.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_e_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_floor_service.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_d_model.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_e_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
 
 import '../../../models/item_model.dart';
@@ -124,6 +126,10 @@ class ASCFormMainScreenController extends GetxController {
     final populateFunctions = <void Function()>[
       () => ascSectionAController.populateSectionAData(ascForm.ascSectionA),
       () => ascSectionBController.populateSectionBData(ascForm.ascSectionB),
+      () {},
+      () => ascSectionDController.populateData(ascForm.ascSectionDModel),
+      () => ascSectionEController.populateSectionE(ascForm.ascSectionEModel),
+      () {},
       () => ascSectionGController.populateSectionGData(ascForm.ascSectionG),
       () => ascSectionHController.populateGeneralInfoData(ascForm.sectionHModel),
       () => ascSectionIController.populateSectionIData(ascForm.ascSectionI),
@@ -146,9 +152,20 @@ class ASCFormMainScreenController extends GetxController {
       case 6:
         ascForm.ascSectionG = await ascSectionGController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionG.isEmpty) return false;
       case 3:
-        ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
+        AscSectionDModel d = await ascSectionDController.onSubmitPressed(ascId: ascForm.id??0);
+        if(d.isEmpty) {
+          return false;
+        } else {
+          ascForm.ascSectionDModel = d;
+        }
       case 4:
-        ascForm.ascSectionB = await ascSectionBController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.ascSectionB.isEmpty) return false;
+        // await initializeLocalDb();
+        AscSectionEModel e = await ascSectionEController.onSubmitPressed(ascId: ascForm.id??0);
+        if(e.isEmpty) {
+          return false;
+        } else {
+          ascForm.ascSectionEModel = e;
+        }
       case 7:
         ascForm.sectionHModel = await ascSectionHController.onSubmitPressed(ascId: ascForm.id??0); if(ascForm.sectionHModel.isEmpty) return false;
       case 8:
@@ -180,8 +197,11 @@ class ASCFormMainScreenController extends GetxController {
     switch(currentSection.value){
       case 0: ascSectionAController.removeFocus(); break;
       case 1: ascSectionBController.removeFocus(); break;
+      // case 2: ascSectionCController.removeFocus(); break;
+      case 3: ascSectionDController.removeFocus(); break;
+      case 4: ascSectionEController.removeFocus(); break;
+      // case 5: ascSectionFController.removeFocus(); break;
       case 6: ascSectionGController.removeFocus(); break;
-      case 4: ascSectionBController.removeFocus(); break;
       case 7: ascSectionHController.removeFocus(); break;
       case 8: ascSectionIController.removeFocus(); break;
     }

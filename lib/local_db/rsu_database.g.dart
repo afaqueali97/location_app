@@ -80,6 +80,10 @@ class _$RSUDatabase extends RSUDatabase {
 
   AscSectionBDao? _ascSectionBDaoInstance;
 
+  AscSectionDDao? _ascSectionDDaoInstance;
+
+  AscSectionEDao? _ascSectionEDaoInstance;
+
   AscSectionIDao? _ascSectionIDaoInstance;
 
   MetadataDao? _metadataDaoInstance;
@@ -122,6 +126,10 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `asc_section_i_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `name` TEXT NOT NULL, `cnic` TEXT NOT NULL, `phone` TEXT NOT NULL, `email` TEXT NOT NULL, `gender` TEXT NOT NULL, `designation` TEXT NOT NULL, `designationOtherSpecify` TEXT NOT NULL, `date` TEXT NOT NULL, `dataEnumerator` TEXT NOT NULL, `dataEnumName` TEXT NOT NULL, `dataEnumCnic` TEXT NOT NULL, `dataEnumPhone` TEXT NOT NULL, `remarks` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
+            'CREATE TABLE IF NOT EXISTS `asc_section_d_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `studentsWithBirthCertificate` TEXT NOT NULL, `studentsWithBForm` TEXT NOT NULL, `classOneWithEceLastYear` TEXT NOT NULL, `classOneWithKachiLastYear` TEXT NOT NULL, `sindhiMediumEnrollment` TEXT NOT NULL, `urduMediumEnrollment` TEXT NOT NULL, `englishMediumEnrollment` TEXT NOT NULL, `boysSindhi` TEXT NOT NULL, `girlsSindhi` TEXT NOT NULL, `totalSindhi` TEXT NOT NULL, `muslimSindhi` TEXT NOT NULL, `nonMuslimSindhi` TEXT NOT NULL, `boysUrdu` TEXT NOT NULL, `girlsUrdu` TEXT NOT NULL, `totalUrdu` TEXT NOT NULL, `muslimUrdu` TEXT NOT NULL, `nonMuslimUrdu` TEXT NOT NULL, `boysEnglish` TEXT NOT NULL, `girlsEnglish` TEXT NOT NULL, `totalEnglish` TEXT NOT NULL, `muslimEnglish` TEXT NOT NULL, `nonMuslimEnglish` TEXT NOT NULL, `urduMotherTongue` TEXT NOT NULL, `sindhiMotherTongue` TEXT NOT NULL, `repeaterBoys` TEXT NOT NULL, `repeaterGirls` TEXT NOT NULL, `totalRepeaters` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
+            'CREATE TABLE IF NOT EXISTS `asc_section_e_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `isMinorityStudentsEnrolled` TEXT NOT NULL, `minorityBoysEnrolled` TEXT NOT NULL, `minorityGirlsEnrolled` TEXT NOT NULL, `hasStudentsWithRefugee` TEXT NOT NULL, `studentsWithRefugee` TEXT NOT NULL, `hasStudentWithSeeingDifficulty` TEXT NOT NULL, `studentsWithSeeingDifficultySome` TEXT NOT NULL, `studentsWithSeeingDifficultyLot` TEXT NOT NULL, `studentsWithSeeingDifficultyAll` TEXT NOT NULL, `hasStudentsWithHearingDifficulty` TEXT NOT NULL, `studentsWithHearingDifficultySome` TEXT NOT NULL, `studentsWithHearingDifficultyLot` TEXT NOT NULL, `studentsWithHearingDifficultyAll` TEXT NOT NULL, `hasStudentsWithWalkingDifficulty` TEXT NOT NULL, `studentsWithWalkingDifficultySome` TEXT NOT NULL, `studentsWithWalkingDifficultyLot` TEXT NOT NULL, `studentsWithWalkingDifficultyAll` TEXT NOT NULL, `hasStudentsWithRememberingDifficulty` TEXT NOT NULL, `studentsWithRememberingDifficultySome` TEXT NOT NULL, `studentsWithRememberingDifficultyLot` TEXT NOT NULL, `studentsWithRememberingDifficultyAll` TEXT NOT NULL, `hasTeachersTrainedForSpecialChildren` TEXT NOT NULL, `receivedSpecialChildrenLearningMaterial` TEXT NOT NULL, `specialChildrenLearningMaterialSpecify` TEXT NOT NULL, `studentsWithAgeThree` TEXT NOT NULL, `studentsWithAgeFour` TEXT NOT NULL, `studentsWithAgeFive` TEXT NOT NULL, `studentsWithAgeSix` TEXT NOT NULL, `studentsWithAgeSeven` TEXT NOT NULL, `studentsWithAgeEight` TEXT NOT NULL, `studentsWithAgeNine` TEXT NOT NULL, `studentsWithAgeTen` TEXT NOT NULL, `studentsWithAgeEleven` TEXT NOT NULL, `studentsWithAgeTwelve` TEXT NOT NULL, `studentsWithAgeThirteen` TEXT NOT NULL, `studentsWithAgeFourteen` TEXT NOT NULL, `studentsWithAgeFifteen` TEXT NOT NULL, `studentsWithAgeSixteen` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+        await database.execute(
             'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `AscSectionGEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `schoolAttackedDuringYear` TEXT NOT NULL, `noOfAttacks` TEXT NOT NULL, `victimOfAttack` TEXT NOT NULL, `incidentRegisteredWithPolice` TEXT NOT NULL, `anyIncidenceOfCorporalPunishment` TEXT NOT NULL, `noOfComplaints` TEXT NOT NULL, `corporalPunishmentReported` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
@@ -135,6 +143,10 @@ class _$RSUDatabase extends RSUDatabase {
             'CREATE UNIQUE INDEX `index_asc_section_b_entity_asc_id` ON `asc_section_b_entity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_i_entity_asc_id` ON `asc_section_i_entity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_asc_section_d_entity_asc_id` ON `asc_section_d_entity` (`asc_id`)');
+        await database.execute(
+            'CREATE UNIQUE INDEX `index_asc_section_e_entity_asc_id` ON `asc_section_e_entity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_AscSectionGEntity_asc_id` ON `AscSectionGEntity` (`asc_id`)');
         await database.execute(
@@ -168,6 +180,18 @@ class _$RSUDatabase extends RSUDatabase {
   AscSectionBDao get ascSectionBDao {
     return _ascSectionBDaoInstance ??=
         _$AscSectionBDao(database, changeListener);
+  }
+
+  @override
+  AscSectionDDao get ascSectionDDao {
+    return _ascSectionDDaoInstance ??=
+        _$AscSectionDDao(database, changeListener);
+  }
+
+  @override
+  AscSectionEDao get ascSectionEDao {
+    return _ascSectionEDaoInstance ??=
+        _$AscSectionEDao(database, changeListener);
   }
 
   @override
@@ -889,6 +913,385 @@ class _$AscSectionBDao extends AscSectionBDao {
   @override
   Future<void> deleteAscSectionB(AscSectionBEntity ascSectionB) async {
     await _ascSectionBEntityDeletionAdapter.delete(ascSectionB);
+  }
+}
+
+class _$AscSectionDDao extends AscSectionDDao {
+  _$AscSectionDDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _ascSectionDEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'asc_section_d_entity',
+            (AscSectionDEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'studentsWithBirthCertificate':
+                      item.studentsWithBirthCertificate,
+                  'studentsWithBForm': item.studentsWithBForm,
+                  'classOneWithEceLastYear': item.classOneWithEceLastYear,
+                  'classOneWithKachiLastYear': item.classOneWithKachiLastYear,
+                  'sindhiMediumEnrollment': item.sindhiMediumEnrollment,
+                  'urduMediumEnrollment': item.urduMediumEnrollment,
+                  'englishMediumEnrollment': item.englishMediumEnrollment,
+                  'boysSindhi': item.boysSindhi,
+                  'girlsSindhi': item.girlsSindhi,
+                  'totalSindhi': item.totalSindhi,
+                  'muslimSindhi': item.muslimSindhi,
+                  'nonMuslimSindhi': item.nonMuslimSindhi,
+                  'boysUrdu': item.boysUrdu,
+                  'girlsUrdu': item.girlsUrdu,
+                  'totalUrdu': item.totalUrdu,
+                  'muslimUrdu': item.muslimUrdu,
+                  'nonMuslimUrdu': item.nonMuslimUrdu,
+                  'boysEnglish': item.boysEnglish,
+                  'girlsEnglish': item.girlsEnglish,
+                  'totalEnglish': item.totalEnglish,
+                  'muslimEnglish': item.muslimEnglish,
+                  'nonMuslimEnglish': item.nonMuslimEnglish,
+                  'urduMotherTongue': item.urduMotherTongue,
+                  'sindhiMotherTongue': item.sindhiMotherTongue,
+                  'repeaterBoys': item.repeaterBoys,
+                  'repeaterGirls': item.repeaterGirls,
+                  'totalRepeaters': item.totalRepeaters
+                }),
+        _ascSectionDEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'asc_section_d_entity',
+            ['id'],
+            (AscSectionDEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'studentsWithBirthCertificate':
+                      item.studentsWithBirthCertificate,
+                  'studentsWithBForm': item.studentsWithBForm,
+                  'classOneWithEceLastYear': item.classOneWithEceLastYear,
+                  'classOneWithKachiLastYear': item.classOneWithKachiLastYear,
+                  'sindhiMediumEnrollment': item.sindhiMediumEnrollment,
+                  'urduMediumEnrollment': item.urduMediumEnrollment,
+                  'englishMediumEnrollment': item.englishMediumEnrollment,
+                  'boysSindhi': item.boysSindhi,
+                  'girlsSindhi': item.girlsSindhi,
+                  'totalSindhi': item.totalSindhi,
+                  'muslimSindhi': item.muslimSindhi,
+                  'nonMuslimSindhi': item.nonMuslimSindhi,
+                  'boysUrdu': item.boysUrdu,
+                  'girlsUrdu': item.girlsUrdu,
+                  'totalUrdu': item.totalUrdu,
+                  'muslimUrdu': item.muslimUrdu,
+                  'nonMuslimUrdu': item.nonMuslimUrdu,
+                  'boysEnglish': item.boysEnglish,
+                  'girlsEnglish': item.girlsEnglish,
+                  'totalEnglish': item.totalEnglish,
+                  'muslimEnglish': item.muslimEnglish,
+                  'nonMuslimEnglish': item.nonMuslimEnglish,
+                  'urduMotherTongue': item.urduMotherTongue,
+                  'sindhiMotherTongue': item.sindhiMotherTongue,
+                  'repeaterBoys': item.repeaterBoys,
+                  'repeaterGirls': item.repeaterGirls,
+                  'totalRepeaters': item.totalRepeaters
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<AscSectionDEntity> _ascSectionDEntityInsertionAdapter;
+
+  final UpdateAdapter<AscSectionDEntity> _ascSectionDEntityUpdateAdapter;
+
+  @override
+  Future<AscSectionDEntity?> findAscSectionDByASCId(int ascId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_d_entity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionDEntity(
+            id: row['id'] as int?,
+            ascId: row['asc_id'] as int?,
+            studentsWithBirthCertificate:
+                row['studentsWithBirthCertificate'] as String,
+            studentsWithBForm: row['studentsWithBForm'] as String,
+            classOneWithEceLastYear: row['classOneWithEceLastYear'] as String,
+            classOneWithKachiLastYear:
+                row['classOneWithKachiLastYear'] as String,
+            sindhiMediumEnrollment: row['sindhiMediumEnrollment'] as String,
+            urduMediumEnrollment: row['urduMediumEnrollment'] as String,
+            englishMediumEnrollment: row['englishMediumEnrollment'] as String,
+            boysSindhi: row['boysSindhi'] as String,
+            girlsSindhi: row['girlsSindhi'] as String,
+            totalSindhi: row['totalSindhi'] as String,
+            muslimSindhi: row['muslimSindhi'] as String,
+            nonMuslimSindhi: row['nonMuslimSindhi'] as String,
+            boysUrdu: row['boysUrdu'] as String,
+            girlsUrdu: row['girlsUrdu'] as String,
+            totalUrdu: row['totalUrdu'] as String,
+            muslimUrdu: row['muslimUrdu'] as String,
+            nonMuslimUrdu: row['nonMuslimUrdu'] as String,
+            boysEnglish: row['boysEnglish'] as String,
+            girlsEnglish: row['girlsEnglish'] as String,
+            totalEnglish: row['totalEnglish'] as String,
+            muslimEnglish: row['muslimEnglish'] as String,
+            nonMuslimEnglish: row['nonMuslimEnglish'] as String,
+            urduMotherTongue: row['urduMotherTongue'] as String,
+            sindhiMotherTongue: row['sindhiMotherTongue'] as String,
+            repeaterBoys: row['repeaterBoys'] as String,
+            repeaterGirls: row['repeaterGirls'] as String,
+            totalRepeaters: row['totalRepeaters'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteAscSectionDByAscId(int ascId) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM asc_section_d_entity WHERE asc_id = ?1',
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<int> insertAscSectionD(AscSectionDEntity ascSectionD) {
+    return _ascSectionDEntityInsertionAdapter.insertAndReturnId(
+        ascSectionD, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<void> updateAscSectionD(AscSectionDEntity ascSectionD) async {
+    await _ascSectionDEntityUpdateAdapter.update(
+        ascSectionD, OnConflictStrategy.replace);
+  }
+}
+
+class _$AscSectionEDao extends AscSectionEDao {
+  _$AscSectionEDao(
+    this.database,
+    this.changeListener,
+  )   : _queryAdapter = QueryAdapter(database),
+        _ascSectionEEntityInsertionAdapter = InsertionAdapter(
+            database,
+            'asc_section_e_entity',
+            (AscSectionEEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'isMinorityStudentsEnrolled': item.isMinorityStudentsEnrolled,
+                  'minorityBoysEnrolled': item.minorityBoysEnrolled,
+                  'minorityGirlsEnrolled': item.minorityGirlsEnrolled,
+                  'hasStudentsWithRefugee': item.hasStudentsWithRefugee,
+                  'studentsWithRefugee': item.studentsWithRefugee,
+                  'hasStudentWithSeeingDifficulty':
+                      item.hasStudentWithSeeingDifficulty,
+                  'studentsWithSeeingDifficultySome':
+                      item.studentsWithSeeingDifficultySome,
+                  'studentsWithSeeingDifficultyLot':
+                      item.studentsWithSeeingDifficultyLot,
+                  'studentsWithSeeingDifficultyAll':
+                      item.studentsWithSeeingDifficultyAll,
+                  'hasStudentsWithHearingDifficulty':
+                      item.hasStudentsWithHearingDifficulty,
+                  'studentsWithHearingDifficultySome':
+                      item.studentsWithHearingDifficultySome,
+                  'studentsWithHearingDifficultyLot':
+                      item.studentsWithHearingDifficultyLot,
+                  'studentsWithHearingDifficultyAll':
+                      item.studentsWithHearingDifficultyAll,
+                  'hasStudentsWithWalkingDifficulty':
+                      item.hasStudentsWithWalkingDifficulty,
+                  'studentsWithWalkingDifficultySome':
+                      item.studentsWithWalkingDifficultySome,
+                  'studentsWithWalkingDifficultyLot':
+                      item.studentsWithWalkingDifficultyLot,
+                  'studentsWithWalkingDifficultyAll':
+                      item.studentsWithWalkingDifficultyAll,
+                  'hasStudentsWithRememberingDifficulty':
+                      item.hasStudentsWithRememberingDifficulty,
+                  'studentsWithRememberingDifficultySome':
+                      item.studentsWithRememberingDifficultySome,
+                  'studentsWithRememberingDifficultyLot':
+                      item.studentsWithRememberingDifficultyLot,
+                  'studentsWithRememberingDifficultyAll':
+                      item.studentsWithRememberingDifficultyAll,
+                  'hasTeachersTrainedForSpecialChildren':
+                      item.hasTeachersTrainedForSpecialChildren,
+                  'receivedSpecialChildrenLearningMaterial':
+                      item.receivedSpecialChildrenLearningMaterial,
+                  'specialChildrenLearningMaterialSpecify':
+                      item.specialChildrenLearningMaterialSpecify,
+                  'studentsWithAgeThree': item.studentsWithAgeThree,
+                  'studentsWithAgeFour': item.studentsWithAgeFour,
+                  'studentsWithAgeFive': item.studentsWithAgeFive,
+                  'studentsWithAgeSix': item.studentsWithAgeSix,
+                  'studentsWithAgeSeven': item.studentsWithAgeSeven,
+                  'studentsWithAgeEight': item.studentsWithAgeEight,
+                  'studentsWithAgeNine': item.studentsWithAgeNine,
+                  'studentsWithAgeTen': item.studentsWithAgeTen,
+                  'studentsWithAgeEleven': item.studentsWithAgeEleven,
+                  'studentsWithAgeTwelve': item.studentsWithAgeTwelve,
+                  'studentsWithAgeThirteen': item.studentsWithAgeThirteen,
+                  'studentsWithAgeFourteen': item.studentsWithAgeFourteen,
+                  'studentsWithAgeFifteen': item.studentsWithAgeFifteen,
+                  'studentsWithAgeSixteen': item.studentsWithAgeSixteen
+                }),
+        _ascSectionEEntityUpdateAdapter = UpdateAdapter(
+            database,
+            'asc_section_e_entity',
+            ['id'],
+            (AscSectionEEntity item) => <String, Object?>{
+                  'id': item.id,
+                  'asc_id': item.ascId,
+                  'isMinorityStudentsEnrolled': item.isMinorityStudentsEnrolled,
+                  'minorityBoysEnrolled': item.minorityBoysEnrolled,
+                  'minorityGirlsEnrolled': item.minorityGirlsEnrolled,
+                  'hasStudentsWithRefugee': item.hasStudentsWithRefugee,
+                  'studentsWithRefugee': item.studentsWithRefugee,
+                  'hasStudentWithSeeingDifficulty':
+                      item.hasStudentWithSeeingDifficulty,
+                  'studentsWithSeeingDifficultySome':
+                      item.studentsWithSeeingDifficultySome,
+                  'studentsWithSeeingDifficultyLot':
+                      item.studentsWithSeeingDifficultyLot,
+                  'studentsWithSeeingDifficultyAll':
+                      item.studentsWithSeeingDifficultyAll,
+                  'hasStudentsWithHearingDifficulty':
+                      item.hasStudentsWithHearingDifficulty,
+                  'studentsWithHearingDifficultySome':
+                      item.studentsWithHearingDifficultySome,
+                  'studentsWithHearingDifficultyLot':
+                      item.studentsWithHearingDifficultyLot,
+                  'studentsWithHearingDifficultyAll':
+                      item.studentsWithHearingDifficultyAll,
+                  'hasStudentsWithWalkingDifficulty':
+                      item.hasStudentsWithWalkingDifficulty,
+                  'studentsWithWalkingDifficultySome':
+                      item.studentsWithWalkingDifficultySome,
+                  'studentsWithWalkingDifficultyLot':
+                      item.studentsWithWalkingDifficultyLot,
+                  'studentsWithWalkingDifficultyAll':
+                      item.studentsWithWalkingDifficultyAll,
+                  'hasStudentsWithRememberingDifficulty':
+                      item.hasStudentsWithRememberingDifficulty,
+                  'studentsWithRememberingDifficultySome':
+                      item.studentsWithRememberingDifficultySome,
+                  'studentsWithRememberingDifficultyLot':
+                      item.studentsWithRememberingDifficultyLot,
+                  'studentsWithRememberingDifficultyAll':
+                      item.studentsWithRememberingDifficultyAll,
+                  'hasTeachersTrainedForSpecialChildren':
+                      item.hasTeachersTrainedForSpecialChildren,
+                  'receivedSpecialChildrenLearningMaterial':
+                      item.receivedSpecialChildrenLearningMaterial,
+                  'specialChildrenLearningMaterialSpecify':
+                      item.specialChildrenLearningMaterialSpecify,
+                  'studentsWithAgeThree': item.studentsWithAgeThree,
+                  'studentsWithAgeFour': item.studentsWithAgeFour,
+                  'studentsWithAgeFive': item.studentsWithAgeFive,
+                  'studentsWithAgeSix': item.studentsWithAgeSix,
+                  'studentsWithAgeSeven': item.studentsWithAgeSeven,
+                  'studentsWithAgeEight': item.studentsWithAgeEight,
+                  'studentsWithAgeNine': item.studentsWithAgeNine,
+                  'studentsWithAgeTen': item.studentsWithAgeTen,
+                  'studentsWithAgeEleven': item.studentsWithAgeEleven,
+                  'studentsWithAgeTwelve': item.studentsWithAgeTwelve,
+                  'studentsWithAgeThirteen': item.studentsWithAgeThirteen,
+                  'studentsWithAgeFourteen': item.studentsWithAgeFourteen,
+                  'studentsWithAgeFifteen': item.studentsWithAgeFifteen,
+                  'studentsWithAgeSixteen': item.studentsWithAgeSixteen
+                });
+
+  final sqflite.DatabaseExecutor database;
+
+  final StreamController<String> changeListener;
+
+  final QueryAdapter _queryAdapter;
+
+  final InsertionAdapter<AscSectionEEntity> _ascSectionEEntityInsertionAdapter;
+
+  final UpdateAdapter<AscSectionEEntity> _ascSectionEEntityUpdateAdapter;
+
+  @override
+  Future<AscSectionEEntity?> findAscSectionEByASCId(int ascId) async {
+    return _queryAdapter.query(
+        'SELECT * FROM asc_section_e_entity WHERE asc_id = ?1',
+        mapper: (Map<String, Object?> row) => AscSectionEEntity(
+            ascId: row['asc_id'] as int?,
+            id: row['id'] as int?,
+            isMinorityStudentsEnrolled:
+                row['isMinorityStudentsEnrolled'] as String,
+            minorityBoysEnrolled: row['minorityBoysEnrolled'] as String,
+            minorityGirlsEnrolled: row['minorityGirlsEnrolled'] as String,
+            hasStudentsWithRefugee: row['hasStudentsWithRefugee'] as String,
+            studentsWithRefugee: row['studentsWithRefugee'] as String,
+            hasStudentWithSeeingDifficulty:
+                row['hasStudentWithSeeingDifficulty'] as String,
+            studentsWithSeeingDifficultySome:
+                row['studentsWithSeeingDifficultySome'] as String,
+            studentsWithSeeingDifficultyLot:
+                row['studentsWithSeeingDifficultyLot'] as String,
+            studentsWithSeeingDifficultyAll:
+                row['studentsWithSeeingDifficultyAll'] as String,
+            hasStudentsWithHearingDifficulty:
+                row['hasStudentsWithHearingDifficulty'] as String,
+            studentsWithHearingDifficultySome:
+                row['studentsWithHearingDifficultySome'] as String,
+            studentsWithHearingDifficultyLot:
+                row['studentsWithHearingDifficultyLot'] as String,
+            studentsWithHearingDifficultyAll:
+                row['studentsWithHearingDifficultyAll'] as String,
+            hasStudentsWithWalkingDifficulty:
+                row['hasStudentsWithWalkingDifficulty'] as String,
+            studentsWithWalkingDifficultySome:
+                row['studentsWithWalkingDifficultySome'] as String,
+            studentsWithWalkingDifficultyLot:
+                row['studentsWithWalkingDifficultyLot'] as String,
+            studentsWithWalkingDifficultyAll:
+                row['studentsWithWalkingDifficultyAll'] as String,
+            hasStudentsWithRememberingDifficulty:
+                row['hasStudentsWithRememberingDifficulty'] as String,
+            studentsWithRememberingDifficultySome:
+                row['studentsWithRememberingDifficultySome'] as String,
+            studentsWithRememberingDifficultyLot:
+                row['studentsWithRememberingDifficultyLot'] as String,
+            studentsWithRememberingDifficultyAll:
+                row['studentsWithRememberingDifficultyAll'] as String,
+            hasTeachersTrainedForSpecialChildren:
+                row['hasTeachersTrainedForSpecialChildren'] as String,
+            receivedSpecialChildrenLearningMaterial:
+                row['receivedSpecialChildrenLearningMaterial'] as String,
+            specialChildrenLearningMaterialSpecify:
+                row['specialChildrenLearningMaterialSpecify'] as String,
+            studentsWithAgeThree: row['studentsWithAgeThree'] as String,
+            studentsWithAgeFour: row['studentsWithAgeFour'] as String,
+            studentsWithAgeFive: row['studentsWithAgeFive'] as String,
+            studentsWithAgeSix: row['studentsWithAgeSix'] as String,
+            studentsWithAgeSeven: row['studentsWithAgeSeven'] as String,
+            studentsWithAgeEight: row['studentsWithAgeEight'] as String,
+            studentsWithAgeNine: row['studentsWithAgeNine'] as String,
+            studentsWithAgeTen: row['studentsWithAgeTen'] as String,
+            studentsWithAgeEleven: row['studentsWithAgeEleven'] as String,
+            studentsWithAgeTwelve: row['studentsWithAgeTwelve'] as String,
+            studentsWithAgeThirteen: row['studentsWithAgeThirteen'] as String,
+            studentsWithAgeFourteen: row['studentsWithAgeFourteen'] as String,
+            studentsWithAgeFifteen: row['studentsWithAgeFifteen'] as String,
+            studentsWithAgeSixteen: row['studentsWithAgeSixteen'] as String),
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<void> deleteAscSectionEByAscId(int ascId) async {
+    await _queryAdapter.queryNoReturn(
+        'DELETE FROM asc_section_e_entity WHERE asc_id = ?1',
+        arguments: [ascId]);
+  }
+
+  @override
+  Future<int> insertAscSectionE(AscSectionEEntity ascSectionD) {
+    return _ascSectionEEntityInsertionAdapter.insertAndReturnId(
+        ascSectionD, OnConflictStrategy.replace);
+  }
+
+  @override
+  Future<void> updateAscSectionE(AscSectionEEntity ascSectionD) async {
+    await _ascSectionEEntityUpdateAdapter.update(
+        ascSectionD, OnConflictStrategy.replace);
   }
 }
 

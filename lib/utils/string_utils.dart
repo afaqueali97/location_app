@@ -129,5 +129,5 @@ extension StringUtils on String {
   }
   String get toYesNo => this == '1' ? 'Yes' : this == '0' ? 'No' : this ;
   int get fromYesNo => this == 'Yes' ? 1 : 0 ;
-  bool get isYes => this == 'Yes' ? true : false ;
+  bool get isYes => this == 'Yes';
 }

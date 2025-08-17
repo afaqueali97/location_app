@@ -1,10 +1,10 @@
 import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_section_b_floor_service.dart';
-import 'package:rsu_mobile/local_db/services/school/image_floor_service.dart';
+import 'package:rsu_mobile/local_db/services/school/asc_section_d_floor_service.dart';
+import 'package:rsu_mobile/local_db/services/school/asc_section_e_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
-import 'package:rsu_mobile/models/image_model.dart';
 
 import '../../../models/asc_form/asc_section_g_model.dart';
 import '../../../models/asc_form/asc_section_h_model.dart';
@@ -34,7 +34,7 @@ class ASCFloorService {
       final loadedASCList = <ASCModel>[];
 
       for (final ascEntity in ascEntities) {
-        final ascObject = ASCModel.fromEntity(ascEntity);
+        ASCModel ascObject = ASCModel.fromEntity(ascEntity);
 
         //TODO: Load other related entities if needed
         // Load General Information (GI)
@@ -55,6 +55,12 @@ class ASCFloorService {
           Log.debug('Loaded AscSectionG for ASC ID ${ascEntity.id}\n ${ascObject.ascSectionG.victimOfAttack}', tag: 'ASCFloorService fetchAllASCList',);
         }
 
+
+        // Add the Section D to Model
+        ascObject.ascSectionDModel = await AscSectionDFloorService().getAscSectionDByASCId(ascId: ascEntity.id!);
+
+        // Add the Section E to Model
+        ascObject.ascSectionEModel = await AscSectionEFloorService().getAscSectionEByASCId(ascId: ascEntity.id!);
 
         // Load Section H
         final ascSectionHModel = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!,);
@@ -78,7 +84,7 @@ class ASCFloorService {
     }
   }
 
-  Future<String> clearDatabase() async {
+  Future<String> _clearDatabase() async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     try {
       await database.ascDao.clearAllData();
@@ -88,7 +94,7 @@ class ASCFloorService {
     }
   }
 
-  Future<int> saveASC({required ASCModel asc}) async {
+  Future<int> _saveASC({required ASCModel asc}) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
 
     //TODO First save all related entities
@@ -108,28 +114,28 @@ class ASCFloorService {
     if (ascEntity == null) {
       return ASCModel();
     }
+    ASCModel ascModel = ASCModel.fromEntity(ascEntity);
 
-    //TODO Load all related entities
+    ascModel.ascSectionDModel = await AscSectionDFloorService().getAscSectionDByASCId(ascId: ascId);
+    ascModel.ascSectionEModel = await AscSectionEFloorService().getAscSectionEByASCId(ascId: ascEntity.id!);
+
+
     final ascSectionA = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
     final ascSectionB = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
     final ascSectionG = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!);
     final ascSectionH = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
     final ascSectionI = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
 
-    //Todo add sections
-    ASCModel ascModel = ASCModel()
-      ..id = ascId
-      ..currentSectionId = ascEntity.currentSectionId
-      ..ascSectionA = ascSectionA ?? AscSectionAModel()
-      ..ascSectionG = ascSectionG ?? AscSectionGModel()
-      ..ascSectionB = ascSectionB ?? AscSectionBModel()
-      ..sectionHModel = ascSectionH ?? SectionHModel()
-      ..ascSectionI = ascSectionI ?? AscSectionIModel();
+    ascModel.ascSectionA = ascSectionA ?? AscSectionAModel();
+    ascModel.ascSectionB = ascSectionB ?? AscSectionBModel();
+    ascModel.ascSectionG = ascSectionG ?? AscSectionGModel();
+    ascModel.sectionHModel = ascSectionH ?? SectionHModel();
+    ascModel.ascSectionI = ascSectionI ?? AscSectionIModel();
 
    return ascModel;
   }
 
-  Future<List<ASCModel>> getAllASCList() async {
+  Future<List<ASCModel>> _getAllASCList() async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     final ascList = await database.ascDao.findAllASCList();
 
@@ -152,19 +158,13 @@ class ASCFloorService {
     if (ascModel.id == null) return;
     try {
       final database = await AppDBClient().initializeDB();
-      final ascEntity = ASCEntity(
-        ascModel.id,
-        ascModel.currentSectionId
-      );
-      await database.ascDao.updateASC(ascEntity);
-    } catch (e) {
-      Log.debug('---------------Failed to update survey: $e',tag: "inside survey floor service update record process");
-      rethrow;
-    }
+      await database.ascDao.updateASC(ascModel.toEntity());
+    } catch (_) {}
   }
 
   Future<void> deleteASCById(int ascId) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     await database.ascDao.deleteASCById(ascId);
+    await database.ascSectionDDao.deleteAscSectionDByAscId(ascId);
   }
 }
