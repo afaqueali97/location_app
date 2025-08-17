@@ -60,6 +60,7 @@ class AscSectionAEntity {
   final String semisMainCode;
   final String noOfMergeSchool;
   final String whoIsAdopted;
+  final String whoIsAdoptedOtherSpecify;
   final String adoptedName;
   final String adoptedPhone;
   final String adoptedDate;
@@ -110,6 +111,7 @@ class AscSectionAEntity {
     required this.semisMainCode,
     required this.noOfMergeSchool,
     required this.whoIsAdopted,
+    required this.whoIsAdoptedOtherSpecify,
     required this.adoptedName,
     required this.adoptedPhone,
     required this.adoptedDate,

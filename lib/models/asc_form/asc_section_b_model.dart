@@ -11,11 +11,13 @@ class AscSectionBModel{
   String sharedBuildingSemisId = '';
   String buildingAvailability = '';
   String buildingOwnership = '';
+  String buildingOwnershipOtherSpecify = '';
   String isSchoolSecurityType = '';
   String typeOfBuilding = '';
   String buildingCondition = '';
   String isSchoolMainGate = '';
   String ifHasSecurity = '';
+  String ifHasSecurityOtherSpecify = '';
   String hasRoomFacilities = '';
 
   AscSectionBModel();
@@ -31,11 +33,13 @@ class AscSectionBModel{
     this.sharedBuildingSemisId = '',
     this.buildingAvailability = '',
     this.buildingOwnership = '',
+    this.buildingOwnershipOtherSpecify = '',
     this.isSchoolSecurityType = '',
     this.typeOfBuilding = '',
     this.buildingCondition = '',
     this.isSchoolMainGate = '',
     this.ifHasSecurity = '',
+    this.ifHasSecurityOtherSpecify = '',
     this.hasRoomFacilities = '',
   });
 
@@ -67,11 +71,13 @@ class AscSectionBModel{
       'shared_building_semis_id': sharedBuildingSemisId,
       'building_availability': buildingAvailability,
       'building_ownership': buildingOwnership,
+      'building_ownership_other_specify': buildingOwnershipOtherSpecify,
       'is_school_security_type': isSchoolSecurityType,
       'type_of_building': typeOfBuilding,
       'building_condition': buildingCondition,
       'is_school_main_gate': isSchoolMainGate,
       'if_has_security': ifHasSecurity,
+      'if_has_security_other_specify': ifHasSecurityOtherSpecify,
       'has_room_facilities': hasRoomFacilities,
     };
   }
@@ -88,11 +94,13 @@ class AscSectionBModel{
       sharedBuildingSemisId: json['shared_building_semis_id'] ?? '',
       buildingAvailability: json['building_availability'] ?? '',
       buildingOwnership: json['building_ownership'] ?? '',
+      buildingOwnershipOtherSpecify: json['building_ownership_other_specify'] ?? '',
       isSchoolSecurityType: json['is_school_security_type'] ?? '',
       typeOfBuilding: json['type_of_building'] ?? '',
       buildingCondition: json['building_condition'] ?? '',
       isSchoolMainGate: json['is_school_main_gate'] ?? '',
       ifHasSecurity: json['if_has_security'] ?? '',
+      ifHasSecurityOtherSpecify: json['if_has_security_other_specify'] ?? '',
       hasRoomFacilities: json['has_room_facilities'] ?? '',
     );
   }
@@ -109,11 +117,13 @@ class AscSectionBModel{
       sharedBuildingSemisId: entity.sharedBuildingSemisId,
       buildingAvailability: entity.buildingAvailability,
       buildingOwnership: entity.buildingOwnership,
+      buildingOwnershipOtherSpecify: entity.buildingOwnershipOtherSpecify,
       isSchoolSecurityType: entity.isSchoolSecurityType,
       typeOfBuilding: entity.typeOfBuilding,
       buildingCondition: entity.buildingCondition,
       isSchoolMainGate: entity.isSchoolMainGate,
       ifHasSecurity: entity.ifHasSecurity,
+      ifHasSecurityOtherSpecify: entity.ifHasSecurityOtherSpecify,
       hasRoomFacilities: entity.hasRoomFacilities,
     );
   }
@@ -129,11 +139,13 @@ class AscSectionBModel{
       sharedBuildingSemisId: sharedBuildingSemisId,
       buildingAvailability: buildingAvailability,
       buildingOwnership: buildingOwnership,
+      buildingOwnershipOtherSpecify: buildingOwnershipOtherSpecify,
       isSchoolSecurityType: isSchoolSecurityType,
       typeOfBuilding: typeOfBuilding,
       buildingCondition: buildingCondition,
       isSchoolMainGate: isSchoolMainGate,
       ifHasSecurity: ifHasSecurity,
+      ifHasSecurityOtherSpecify: ifHasSecurityOtherSpecify,
       hasRoomFacilities: hasRoomFacilities,
     );
   }

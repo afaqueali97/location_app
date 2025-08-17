@@ -10,6 +10,7 @@ class AscSectionIModel{
   String email = '';
   String gender = '';
   String designation = '';
+  String designationOtherSpecify = '';
   String date = '';
   List<ImageModel> ascImage = [];
   String dataEnumerator = '';
@@ -31,6 +32,7 @@ class AscSectionIModel{
     this.email = '',
     this.gender = '',
     this.designation = '',
+    this.designationOtherSpecify = '',
     this.date = '',
     this.dataEnumerator = '',
     this.dataEnumName = '',
@@ -56,6 +58,7 @@ class AscSectionIModel{
       'email': email,
       'gender': gender,
       'designation': designation,
+      'designation_other_specify': designationOtherSpecify,
       'date': date,
       'dataEnumerator': dataEnumerator,
       'dataEnumName': dataEnumName,
@@ -76,6 +79,7 @@ class AscSectionIModel{
       email: json['email'] ?? '',
       gender: json['gender'] ?? '',
       designation: json['designation'] ?? '',
+      designationOtherSpecify: json['designation_other_specify'] ?? '',
       date: json['date'] ?? '',
       dataEnumerator: json['dataEnumerator'] ?? '',
       dataEnumName: json['dataEnumName'] ?? '',
@@ -96,6 +100,7 @@ class AscSectionIModel{
       email: entity.email,
       gender: entity.gender,
       designation: entity.designation,
+      designationOtherSpecify: entity.designationOtherSpecify,
       date: entity.date,
       dataEnumerator: entity.dataEnumerator,
       dataEnumName: entity.dataEnumName,
@@ -115,6 +120,7 @@ class AscSectionIModel{
       email: email,
       gender: gender,
       designation: designation,
+      designationOtherSpecify: designationOtherSpecify,
       date: date,
       dataEnumerator: dataEnumerator,
       dataEnumName: dataEnumName,

@@ -5,8 +5,8 @@ import '../../entities/school/image_entity.dart';
 
 @dao
 abstract class ImageDao {
-  @Query('SELECT * FROM ImageEntity WHERE createdBy = :userId')
-  Future<List<ImageEntity>> getAllImages(String userId);
+  @Query('SELECT * FROM ImageEntity')
+  Future<List<ImageEntity>> getAllImages();
 
   @Query('SELECT * FROM ImageEntity WHERE path = :path LIMIT 1')
   Future<ImageEntity?> getImageByPath(String path);

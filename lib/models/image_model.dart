@@ -157,7 +157,7 @@ class ImageModel {
    // Convert from an entity to a model
    ImageModel.fromEntity(ImageEntity entity)  {
      id= entity.imageId;
-     ascId = entity.surveyId;
+     ascId = entity.ascId;
      filePath=  entity.path;
      imageData= entity.imageData;
      createdBy=entity.createdBy;
@@ -171,7 +171,7 @@ class ImageModel {
    ImageEntity toEntity() {
      return ImageEntity(
        imageId: id,
-       surveyId: ascId,
+       ascId: ascId,
        path: filePath,
        imageData: imageData,
        createdBy: createdBy,

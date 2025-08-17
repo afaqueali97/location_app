@@ -1,7 +1,10 @@
 import 'package:rsu_mobile/local_db/entities/school/asc_entity.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_section_b_floor_service.dart';
+import 'package:rsu_mobile/local_db/services/school/image_floor_service.dart';
 import 'package:rsu_mobile/models/asc_form/asc_section_a_model.dart';
+import 'package:rsu_mobile/models/asc_form/asc_section_i_model.dart';
 import 'package:rsu_mobile/models/asc_model.dart';
+import 'package:rsu_mobile/models/image_model.dart';
 
 import '../../../models/asc_form/asc_section_g_model.dart';
 import '../../../models/asc_form/asc_section_h_model.dart';
@@ -33,39 +36,37 @@ class ASCFloorService {
       for (final ascEntity in ascEntities) {
         final ascObject = ASCModel.fromEntity(ascEntity);
 
-
         //TODO: Load other related entities if needed
         // Load General Information (GI)
-        final giEntity = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
-        if (giEntity != null) {
-          ascObject.ascSectionA = giEntity;
+        final ascSectionAModel = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
+        if (ascSectionAModel != null) {
+          ascObject.ascSectionA = ascSectionAModel;
         }
         // Add the ASCModel to the list
-        final ascSectionBEntity = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
-        if (ascSectionBEntity != null) {
-          ascObject.ascSectionB = ascSectionBEntity;
+        final ascSectionBModel = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
+        if (ascSectionBModel != null) {
+          ascObject.ascSectionB = ascSectionBModel;
         }
 
         // Load Section G
-        final sectionGEntity = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!,);
-        if (sectionGEntity != null) {
-          ascObject.ascSectionG = sectionGEntity;
+        final ascSectionGModel = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!,);
+        if (ascSectionGModel != null) {
+          ascObject.ascSectionG = ascSectionGModel;
           Log.debug('Loaded AscSectionG for ASC ID ${ascEntity.id}\n ${ascObject.ascSectionG.victimOfAttack}', tag: 'ASCFloorService fetchAllASCList',);
         }
 
 
         // Load Section H
-        final sectionHEntity = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!,);
-        if (sectionHEntity != null) {
-          ascObject.sectionHModel = sectionHEntity;
+        final ascSectionHModel = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!,);
+        if (ascSectionHModel != null) {
+          ascObject.sectionHModel = ascSectionHModel;
           Log.debug('Loaded Section H for ASC ID ${ascEntity.id}', tag: 'inside ASCFloorService fetchAllASCList',);
         }
 
         // Load Section I
-        final sectionIEntity = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
-        if (sectionIEntity != null) {
-          ascObject.ascSectionI = sectionIEntity;
-          Log.debug('Loaded Section I for ASC ID ${ascEntity.id}', tag: 'inside ASCFloorService fetchAllASCList',);
+        final ascSectionIModel = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
+        if (ascSectionIModel != null) {
+          ascObject.ascSectionI = ascSectionIModel;
         }
 
         loadedASCList.add(ascObject);
@@ -109,22 +110,23 @@ class ASCFloorService {
     }
 
     //TODO Load all related entities
-    final gi = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
+    final ascSectionA = await AscSectionAFloorService().getASCSectionAByASCId(ascId: ascEntity.id!);
     final ascSectionB = await AscSectionBFloorService().getAscSectionBByASCId(ascId: ascEntity.id!);
-    final sg = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!);
-    final sh = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
+    final ascSectionG = await AscSectionGFloorService().getAscSectionGByASCId(ascId: ascEntity.id!);
+    final ascSectionH = await SectionHFloorService().getSectionHByASCId(ascId: ascEntity.id!);
+    final ascSectionI = await AscSectionIFloorService().getAscSectionIByASCId(ascId: ascEntity.id!);
 
+    //Todo add sections
     ASCModel ascModel = ASCModel()
       ..id = ascId
       ..currentSectionId = ascEntity.currentSectionId
-      ..ascSectionA = gi ?? AscSectionAModel()
-      ..ascSectionG = sg ?? AscSectionGModel()
+      ..ascSectionA = ascSectionA ?? AscSectionAModel()
+      ..ascSectionG = ascSectionG ?? AscSectionGModel()
       ..ascSectionB = ascSectionB ?? AscSectionBModel()
-      ..sectionHModel = sh ?? SectionHModel();
+      ..sectionHModel = ascSectionH ?? SectionHModel()
+      ..ascSectionI = ascSectionI ?? AscSectionIModel();
 
-    Log.debug('On Submit: ${ascModel.toJson()}', tag: 'FLOOR');
-
-    return ascModel;
+   return ascModel;
   }
 
   Future<List<ASCModel>> getAllASCList() async {

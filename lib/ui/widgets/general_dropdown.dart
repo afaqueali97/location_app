@@ -161,7 +161,7 @@ class GeneralDropdown extends StatelessWidget {
                       const TextStyle(color: kRequiredRedColor, fontSize: 12),
                 ),
               )),
-          Obx(()=>controller.selectedItem.value.toString() == 'Others' ?
+          Obx(()=>controller.isOtherSpecifySelected ?
               Padding(
                 padding: const EdgeInsets.only(top: 8.0),
                 child: GeneralTextField(

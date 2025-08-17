@@ -49,7 +49,7 @@ class DropdownController {
     selectedItem.value = null;
   }
 
-  bool get isOtherSpecifySelected => selectedItem.value.toString() == 'Others';
+  bool get isOtherSpecifySelected => selectedItem.value.toString() == 'Other';
 
   // bool get isTitleUrdu => RegExp(r'[\u0600-\u06FF]').hasMatch(title);
 }

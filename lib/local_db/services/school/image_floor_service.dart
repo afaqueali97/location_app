@@ -34,9 +34,15 @@ class ImagesFloorService {
   }
 
   Future<List<ImageModel>> getImagesList({required String ascId}) async {
+    List<ImageModel> images = [];
     final RSUDatabase database = await AppDBClient().initializeDB();
-
-    return (await database.imageDao.getAllImages(ascId)).map((e) => ImageModel.fromEntity(e)).toList();
+    List<ImageEntity> imageEntities = await database.imageDao.getAllImages();
+    for (ImageEntity imageEntity in imageEntities) {
+      if (imageEntity.ascId.toString() == ascId) {
+        images.add(ImageModel.fromEntity(imageEntity));
+      }
+    }
+    return images;
   }
 
   Future<ImageModel?> getImageById(String imageId) async {

@@ -1,3 +1,7 @@
+import 'dart:convert';
+
+import 'package:rsu_mobile/models/asc_form/adjacent_school_model.dart';
+
 import '../../local_db/entities/school/asc_section_a_entity.dart';
 
 class AscSectionAModel {
@@ -38,6 +42,7 @@ class AscSectionAModel {
   String noOfMergeSchool = '';
   String isAdoptedSchool = '';
   String whoIsAdopted = '';
+  String whoIsAdoptedOtherSpecify = '';
   String adoptedName = '';
   String adoptedPhone = '';
   String adoptedDate = '';
@@ -45,7 +50,7 @@ class AscSectionAModel {
   String noOfFeederSchool = '';
   String nameOfCHT = '';
   String chtGazzetedOfficer = '';
-  List<String> adjacentSchools = [];
+  List<AdjacentSchoolModel> adjacentSchools = [];
   String noOfSEFSchool = '';
   String noOfPrivateSchool = '';
 
@@ -93,6 +98,7 @@ class AscSectionAModel {
     this.semisMainCode = '',
     this.noOfMergeSchool = '',
     this.whoIsAdopted = '',
+    this.whoIsAdoptedOtherSpecify = '',
     this.adoptedName = '',
     this.adoptedPhone = '',
     this.adoptedDate = '',
@@ -179,6 +185,7 @@ class AscSectionAModel {
       'semis_main_code': semisMainCode,
       'no_of_merge_school': noOfMergeSchool,
       'who_is_adopted': whoIsAdopted,
+      'who_is_adopted_other_specify': whoIsAdoptedOtherSpecify,
       'adopted_name': adoptedName,
       'adopted_phone': adoptedPhone,
       'adopted_date': adoptedDate,
@@ -223,7 +230,6 @@ class AscSectionAModel {
       isCampusSchool: json['is_campus_school'] ?? '',
       isAdoptedSchool: json['is_adopted_school'] ?? '',
       isClusterHubSchool: json['is_cluster_hub_school'] ?? '',
-      adjacentSchools: List<String>.from(json['adjacent_schools'] ?? []),
       noOfSEFSchool: json['no_of_sef_school'] ?? '',
       noOfPrivateSchool: json['no_of_private_school'] ?? '',
       schoolDuration: json['school_duration'] ?? '',
@@ -231,6 +237,7 @@ class AscSectionAModel {
       semisMainCode: json['semis_main_code'] ?? '',
       noOfMergeSchool: json['no_of_merge_school'] ?? '',
       whoIsAdopted: json['who_is_adopted'] ?? '',
+      whoIsAdoptedOtherSpecify: json['who_is_adopted_other_specify'] ?? '',
       adoptedName: json['adopted_name'] ?? '',
       adoptedPhone: json['adopted_phone'] ?? '',
       adoptedDate: json['adopted_date'] ?? '',
@@ -274,7 +281,7 @@ class AscSectionAModel {
       isCampusSchool: isCampusSchool,
       isAdoptedSchool: isAdoptedSchool,
       isClusterHubSchool: isClusterHubSchool,
-      adjacentSchools: adjacentSchools.join(','),
+      adjacentSchools: jsonEncode(adjacentSchools.map((e) => e.toJson()).toList()),
       noOfSEFSchool: noOfSEFSchool,
       noOfPrivateSchool: noOfPrivateSchool,
       schoolDuration: schoolDuration,
@@ -282,6 +289,7 @@ class AscSectionAModel {
       semisMainCode: semisMainCode,
       noOfMergeSchool: noOfMergeSchool,
       whoIsAdopted: whoIsAdopted,
+      whoIsAdoptedOtherSpecify: whoIsAdoptedOtherSpecify,
       adoptedName: adoptedName,
       adoptedPhone: adoptedPhone,
       adoptedDate: adoptedDate,
@@ -326,7 +334,11 @@ class AscSectionAModel {
       isCampusSchool: entity.isCampusSchool,
       isAdoptedSchool: entity.isAdoptedSchool,
       isClusterHubSchool: entity.isClusterHubSchool,
-      adjacentSchools: entity.adjacentSchools.split(',').where((e) => e.isNotEmpty).toList(),
+      adjacentSchools: (entity.adjacentSchools.isNotEmpty)
+          ? (jsonDecode(entity.adjacentSchools) as List)
+              .map((e) => AdjacentSchoolModel.fromJson(e))
+              .toList()
+          : [],
       noOfSEFSchool: entity.noOfSEFSchool,
       noOfPrivateSchool: entity.noOfPrivateSchool,
       schoolDuration: entity.schoolDuration,
@@ -334,6 +346,7 @@ class AscSectionAModel {
       semisMainCode: entity.semisMainCode,
       noOfMergeSchool: entity.noOfMergeSchool,
       whoIsAdopted: entity.whoIsAdopted,
+      whoIsAdoptedOtherSpecify: entity.whoIsAdoptedOtherSpecify,
       adoptedName: entity.adoptedName,
       adoptedPhone: entity.adoptedPhone,
       adoptedDate: entity.adoptedDate,

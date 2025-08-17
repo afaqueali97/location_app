@@ -64,11 +64,13 @@ class AscSectionBController {
         ..sharedBuildingSemisId = sharedBuildingSemisTFM.controller.text
         ..buildingAvailability = buildingAvailabilityDDC.selectedItem.value?.title ?? ''
         ..buildingOwnership = buildingOwnershipDDC.selectedItem.value?.title ?? ''
+        ..buildingOwnershipOtherSpecify = buildingOwnershipDDC.otherTFController.text
         ..typeOfBuilding = typeOfBuildingMSC.allSelectedItemTitles
         ..buildingCondition = buildingConditionMSC.allSelectedItemTitles
         ..isSchoolSecurityType = isSchoolSecurityTypeDDC.selectedItem.value?.title ?? ''
         ..isSchoolMainGate = isSchoolMainGateMSC.allSelectedItemTitles
         ..ifHasSecurity = ifHasSecurityMSC.allSelectedItemTitles
+        ..ifHasSecurityOtherSpecify = ifHasSecurityMSC.otherTFController.text
         ..hasRoomFacilities = hasRoomFacilitiesMSC.allSelectedItemTitles;
       Log.debug('populateSectionBData Added: ${infrastructureModel.toJson()}', tag: "ASC_SECTION_B_CONTROLLER");
       infrastructureModel.id = await saveToLocalDB(infrastructureModel);
@@ -109,6 +111,7 @@ class AscSectionBController {
       if(buildingOwnershipDDC.selectedItem.value?.id == "2") {
         sharedBuildingSemisTFM.controller.text = infrastructure.sharedBuildingSemisId;
       }
+      buildingOwnershipDDC.otherTFController.controller.text = infrastructure.buildingOwnershipOtherSpecify;
       typeOfBuildingMSC.selectItemsFromTitles(infrastructure.typeOfBuilding);
       buildingConditionMSC.selectItemsFromTitles(infrastructure.buildingCondition);
       isSchoolMainGateMSC.selectItemsFromTitles(infrastructure.isSchoolMainGate);
@@ -140,6 +143,8 @@ class AscSectionBController {
     postPrimaryTFM.removeFocus;
     totalsRoomsTFM.removeFocus;
     sharedBuildingSemisTFM.removeFocus;
+    buildingOwnershipDDC.otherTFController.removeFocus;
+    isSchoolSecurityTypeDDC.otherTFController.removeFocus;
   }
 }
 

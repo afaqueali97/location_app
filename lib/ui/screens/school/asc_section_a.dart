@@ -1,10 +1,18 @@
 import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/screens/school/asc_section_a_controller.dart';
+import 'package:rsu_mobile/controllers/widgets/text_field_manager.dart';
+import 'package:rsu_mobile/models/asc_form/adjacent_school_model.dart';
 import 'package:rsu_mobile/ui/widgets/custom_section_header.dart';
+import 'package:rsu_mobile/ui/widgets/dropdown_controller.dart';
+import 'package:rsu_mobile/ui/widgets/general_button.dart';
 import 'package:rsu_mobile/ui/widgets/general_date_picker_field.dart';
 import 'package:rsu_mobile/ui/widgets/multi_selection_checkbox.dart';
+import 'package:rsu_mobile/utils/dummy_data.dart';
 
+import '../../../utils/colors.dart';
+import '../../../utils/text_filter.dart';
 import '../../widgets/general_dropdown.dart';
 import '../../widgets/general_text_field.dart';
 
@@ -70,14 +78,13 @@ class ASCSectionA extends StatelessWidget {
               GeneralDropdown(controller: controller.schoolReasonCloseDDC),
             ],
           ),
-          GeneralDropdown(controller: controller.isBranchSchoolDDC, onItemChanged: controller.onBranchSchoolChanged),
+        CustomSectionHeader(title: 'Consolidation, Clustering, Surrounding Branch School and Adoption of School Information'),
+        GeneralDropdown(controller: controller.isBranchSchoolDDC, onItemChanged: controller.onBranchSchoolChanged),
         if(controller.isBranchSchoolDDC.selectedItem.value?.title.toString().toLowerCase() == "yes")
           GeneralTextField(tfManager: controller.semisMainGateTFM),
         GeneralDropdown(controller: controller.isCampusSchoolDDC, onItemChanged: controller.onCampusSchoolChanged),
         if(controller.isCampusSchoolDDC.selectedItem.value?.title.toString().toLowerCase() == "yes")
           GeneralTextField(tfManager: controller.noOfMergeSchoolTFM),
-        GeneralTextField(tfManager: controller.noOfSEFSchoolTFM),
-        GeneralTextField(tfManager: controller.noOfPrivateSchoolTFM),
         MultiSelectionCheckbox(controller: controller.isClusterHubSchoolMSC),
         if(controller.isClusterHubSchoolMSC.isYesSelected)
           Column(
@@ -87,6 +94,11 @@ class ASCSectionA extends StatelessWidget {
               MultiSelectionCheckbox(controller: controller.isCHTGazzetedOfficerMSC),
             ],
           ),
+        _adjacentTable(),
+        CustomSectionHeader(title: 'Total No. of surrounding Sindh Education Foundation (SEF) & Private schools within distance of 1.5 K.M'),
+        GeneralTextField(tfManager: controller.noOfSEFSchoolTFM),
+        GeneralTextField(tfManager: controller.noOfPrivateSchoolTFM),
+        CustomSectionHeader(title: 'School Adoption Detail'),
         MultiSelectionCheckbox(controller: controller.isAdoptedSchoolMSC),
         if(controller.isAdoptedSchoolMSC.isYesSelected)
           Column(
@@ -99,6 +111,100 @@ class ASCSectionA extends StatelessWidget {
           ),
 
       ]),
+    );
+  }
+
+  Widget _adjacentTable() {
+    return Column(
+      children: [
+        CustomSectionHeader(title: 'List of surrounding Government schools same premises OR Adjacent schools OR where distance within 500 meters (Half Kilometer)'),
+            Container(
+              padding: EdgeInsets.all(8),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(10),
+                boxShadow: [
+                  BoxShadow(
+                    color: kLightGreyColor,
+                    spreadRadius: 1,
+                    blurRadius: 5,
+                    offset: Offset(0, 3), // changes position of shadow
+                  ),
+                ],
+              ),
+              child: Obx(
+                  ()=> Column(
+                      children: [
+                        ...controller.adjacentSchools.asMap().entries.map((entry) {
+                          AdjacentSchoolModel row = entry.value;
+                          return Stack(
+                            clipBehavior: Clip.none,
+                            children: [
+                              Container(
+                                margin: EdgeInsets.symmetric(vertical: 4),
+                                padding: EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                  color: kWhiteColor,
+                                  borderRadius: BorderRadius.circular(10),
+                                  border: Border.all(color: kPrimaryAccentColor, width: 1),
+                                ),
+                                child: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Flexible(flex:2, child: GeneralTextField(tfManager: row.semisCodeTFM, onChange: (v)=> row.schoolName=v)),
+                                        Flexible(flex:3, child: GeneralTextField(tfManager: row.schoolNameTFM,onChange: (v)=> row.semisCode=v)),
+                                      ],
+                                    ),
+                                    Row(
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        Flexible(flex:2, child: GeneralDropdown(controller: row.typeDDC,onItemChanged: (v)=> row.type=v.title)),
+                                        Flexible(flex:1, child: GeneralTextField(readOnly:row.type=='Within 500 Meters', tfManager: row.distanceTFM,onChange: (v)=> row.distance=v)),
+                                      ],
+                                    )
+
+                                  ],
+                                ),
+                              ),
+                              Positioned(
+                                right: -20,
+                                top: -15,
+                                child: IconButton(
+                                  icon: Icon(Icons.cancel_rounded, color: kRequiredRedColor),
+                                  onPressed: () {
+                                    controller.adjacentSchools.removeAt(entry.key);
+                                  },
+                                ),
+                              ),
+                            ],
+                          );
+                        }),
+                      ],
+                    ),
+              ),
+            ),
+        GeneralButton(
+          text: "Add",
+          fontSize: 12,
+          color: kPrimaryColor,
+          radiusLeft: 10,
+          radiusRight: 10,
+          width: 100,
+          height: 40,
+          onPressed: () {
+            controller.adjacentSchools.add(AdjacentSchoolModel(
+              id: '',
+              semisCode: '',
+              schoolName: '',
+              type: '',
+              distance: '',
+            ));
+          },
+        )
+      ],
     );
   }
 

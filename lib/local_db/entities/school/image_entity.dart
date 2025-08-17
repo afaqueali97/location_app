@@ -19,7 +19,7 @@ class ImageEntity {
   final int? id;
 
   @ColumnInfo(name: 'asc_id')
-  int? surveyId;
+  int? ascId;
 
   final String imageId;
   final String path;
@@ -33,7 +33,7 @@ class ImageEntity {
 
   ImageEntity({
     this.id,
-    this.surveyId,
+    this.ascId,
     required this.imageId,
     required this.path,
     required this.imageData,

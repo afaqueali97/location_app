@@ -19,44 +19,32 @@ class AscSectionIFloorService {
 
     final RSUDatabase database = await AppDBClient().initializeDB();
     if(ascSectionI.id!=null){
-      Log.debug('SUpdating AscSectionI: ${ascSectionI.toJson()}', tag: "ASC_SECTION_B_SERVICE");
       for(var image in ascSectionI.ascImage){
         image.ascId= ascSectionI.id;
         await ImagesFloorService().updateImage(image);
-        Log.debug('Saving Image: ${image.toJson()}', tag: "ASC_SECTION_B_SERVICE");
-      }
+    }
       await database.ascSectionIDao.updateAscSectionI(ascSectionI.toEntity());
       return ascSectionI.id!;
     }
-    Log.debug('Saving AscSectionI: ${ascSectionI.toJson()}', tag: "ASC_SECTION_B_SERVICE");
     int id = await database.ascSectionIDao.insertAscSectionI(ascSectionI.toEntity());
     if(id > 0) {
-      ascSectionI.id = id;
       for(var image in ascSectionI.ascImage){
-        image.ascId= id;
-        await ImagesFloorService().updateImage(image);
+        image.id = DateTime.now().millisecondsSinceEpoch.toString(); // Generate a unique ID for the image
+        image.ascId= id; // Ensure unique ID for the image
+        await ImagesFloorService().saveImage(image);
       }
     }
     return id;
   }
 
-  Future<List<AscSectionIModel>> getAllAscSectionI() async {
-    final RSUDatabase database = await AppDBClient().initializeDB();
-    List<AscSectionIEntity> entities = await database.ascSectionIDao.findAllAscSectionIList();
-    return entities.map((e) => AscSectionIModel.fromEntity(e)).toList();
-  }
 
-  Future<AscSectionIModel?> getAscSectionIById({required int id}) async {
-    final RSUDatabase database = await AppDBClient().initializeDB();
-    AscSectionIEntity? entity = await database.ascSectionIDao.findAscSectionIByASCId(id);
-    return entity != null ? AscSectionIModel.fromEntity(entity) : null;
-  }
 
   Future<AscSectionIModel?> getAscSectionIByASCId({required int ascId}) async {
     final RSUDatabase database = await AppDBClient().initializeDB();
     AscSectionIEntity? entity = await database.ascSectionIDao.findAscSectionIByASCId(ascId);
     if(entity != null){
       AscSectionIModel ascSectionI =AscSectionIModel.fromEntity(entity);
+      ascSectionI.ascImage = await ImagesFloorService().getImagesList(ascId: ascSectionI.id!.toString());
       return ascSectionI;
     }
     return null;

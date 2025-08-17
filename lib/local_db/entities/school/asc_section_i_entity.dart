@@ -26,6 +26,7 @@ class AscSectionIEntity {
   final String email;
   final String gender;
   final String designation;
+  final String designationOtherSpecify;
   final String date;
   final String dataEnumerator;
   final String dataEnumName;
@@ -42,6 +43,7 @@ class AscSectionIEntity {
     required this.email,
     required this.gender,
     required this.designation,
+    this.designationOtherSpecify = '',
     required this.date,
     required this.dataEnumerator,
     required this.dataEnumName,

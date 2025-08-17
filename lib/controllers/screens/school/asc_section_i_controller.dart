@@ -31,11 +31,13 @@ class AscSectionIController {
   // MSC
   final MultiSelectionCheckboxController genderMSC = MultiSelectionCheckboxController(title: 'Gender', items: RxList(DummyData.getGenders), selectedItems: RxList(), maxSelection: 1, mandatory: false);
   final MultiSelectionCheckboxController designationMSC = MultiSelectionCheckboxController(title: 'Designation', items: RxList(DummyData.getDesignations), selectedItems: RxList(), maxSelection: 1, mandatory: false);
-  final DateTimeManager dateDTM = DateTimeManager("Date",mandatory: false);
-  final BrowseImageController ascImagesIMC = BrowseImageController(title: 'Images');
+  final MultiSelectionCheckboxController addDataEnumeratorMSC = MultiSelectionCheckboxController(title: 'Data Collector / Enumerator', items: RxList(DummyData.getAddDataEnumerator), selectedItems: RxList(), maxSelection: 1, mandatory: false);
 
   // DDC
   final DropdownController dataEnumeratorDDC = DropdownController(title: 'Religion', items: RxList(DummyData.getDataEnumerators), mandatory: false);
+
+  final DateTimeManager dateDTM = DateTimeManager("Date",mandatory: false);
+  final BrowseImageController ascImagesIMC = BrowseImageController(title: 'ASC Images', hint: 'Please attach at least 4 images');
 
   AscSectionIModel ascSectionIModel = AscSectionIModel();
   Rx<DataEnumeratorModel> dataEnumerator = DataEnumeratorModel().obs;
@@ -64,9 +66,10 @@ class AscSectionIController {
     cnicTFM.controller.text = ascSectionI.cnic;
     phoneTFM.controller.text = ascSectionI.phone;
     emailTFM.controller.text = ascSectionI.email;
-
+    ascImagesIMC.urls.value = ascSectionI.ascImage;
     genderMSC.selectItemsFromTitles(ascSectionI.gender);
     designationMSC.selectItemsFromTitles(ascSectionI.designation);
+    designationMSC.otherTFController.controller.text = ascSectionI.designationOtherSpecify;
     dateDTM.formattedDateTime.value = ascSectionI.date;
 
     DataEnumeratorModel dataEnumeratorModel = DummyData().getDataEnumeratorById(id: ascSectionI.dataEnumerator);
@@ -77,8 +80,6 @@ class AscSectionIController {
       dataEnumeratorDDC.selectedItem.value = null;
       onDataEnumeratorSelected(null);
     }
-
-    ascImagesIMC.urls.value =await ImagesFloorService().getImagesList(ascId:  ascSectionIModel.id.toString());
   }
 
   Future<AscSectionIModel> onSubmitPressed({required int ascId}) async {
@@ -92,6 +93,7 @@ class AscSectionIController {
         ..email = emailTFM.controller.text
         ..gender = genderMSC.allSelectedItemTitles
         ..designation = designationMSC.allSelectedItemTitles
+        ..designationOtherSpecify = designationMSC.otherTFController.controller.text
         ..date = dateDTM.dateTime.toString()
         ..dataEnumerator = dataEnumeratorDDC.selectedItem.value?.title ?? ''
         ..dataEnumName = dataEnumNameTFM.controller.text
@@ -121,6 +123,11 @@ class AscSectionIController {
       // isValid &= dataEnumPhoneTFM.validate();
       isValid &= remarksTFM.validate();
       isValid &= ascImagesIMC.validate();
+      if(dataEnumeratorDDC.selectedItem.value?.id == "0") {
+        isValid &= dataEnumNameTFM.validate();
+        isValid &= dataEnumCNICTFM.validate();
+        isValid &= dataEnumPhoneTFM.validate();
+      }
     return isValid;
   }
 
@@ -138,6 +145,7 @@ class AscSectionIController {
     dataEnumCNICTFM.removeFocus;
     dataEnumPhoneTFM.removeFocus;
     remarksTFM.removeFocus;
+    designationMSC.otherTFController.removeFocus;
   }
 
 }

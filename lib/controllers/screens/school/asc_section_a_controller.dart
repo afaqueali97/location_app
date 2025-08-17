@@ -1,6 +1,7 @@
 import 'package:get/get.dart';
 import 'package:rsu_mobile/controllers/widgets/multi_selection_checkbox_controller.dart';
 import 'package:rsu_mobile/local_db/services/school/asc_section_a_floor_service.dart';
+import 'package:rsu_mobile/models/asc_form/adjacent_school_model.dart';
 import 'package:rsu_mobile/models/school_model.dart';
 import 'package:rsu_mobile/ui/widgets/custom_progress_dialog.dart';
 import 'package:rsu_mobile/utils/date_time_manager.dart';
@@ -67,6 +68,8 @@ class ASCSectionAController {
   final MultiSelectionCheckboxController isAdoptedSchoolMSC = MultiSelectionCheckboxController(title: 'Is this an adopted School?', items: RxList(DummyData.getYesNoChoices), selectedItems: RxList(), maxSelection: 1);
   final MultiSelectionCheckboxController isCHTGazzetedOfficerMSC = MultiSelectionCheckboxController(title: 'Is Cluster Head teacher Gazzeted Officer', items: RxList(DummyData.getYesNoChoices), selectedItems: RxList(), maxSelection: 1);
   final MultiSelectionCheckboxController whoIsSchoolAdopterMSC = MultiSelectionCheckboxController(title: 'Who is the school adopter?', items: RxList(DummyData.getSchoolAdopter), selectedItems: RxList(), maxSelection: 1);
+
+  final List<AdjacentSchoolModel> adjacentSchools = <AdjacentSchoolModel>[].obs;
 
   AscSectionAModel generalInfoModel = AscSectionAModel();
   RxBool isSchoolNameShow = false.obs;
@@ -217,6 +220,7 @@ class ASCSectionAController {
         ..isClusterHubSchool = isClusterHubSchoolMSC.allSelectedItemTitles
         ..isAdoptedSchool = isAdoptedSchoolMSC.allSelectedItemTitles
         ..whoIsAdopted = whoIsSchoolAdopterMSC.allSelectedItemTitles
+        ..whoIsAdoptedOtherSpecify = whoIsSchoolAdopterMSC.otherTFController.controller.text
         ..noOfSEFSchool = noOfSEFSchoolTFM.controller.text
         ..noOfPrivateSchool = noOfPrivateSchoolTFM.controller.text
         ..noOfMergeSchool = noOfMergeSchoolTFM.controller.text
@@ -226,9 +230,10 @@ class ASCSectionAController {
         ..schoolDuration = schoolCLoseDurationDDC.selectedItem.value?.title ?? ''
         ..majorReason = schoolReasonCloseDDC.selectedItem.value?.title ?? ''
         ..adoptedDate = dateOfAdopterDTM.dateTime.toString()
-        ..chtGazzetedOfficer = whoIsSchoolAdopterMSC.selectedItem.title
+        ..chtGazzetedOfficer = isCHTGazzetedOfficerMSC.selectedItem.title
         ..noOfFeederSchool = noOfFeedersTFM.controller.text
-        ..nameOfCHT = nameOfCHTTFM.controller.text;
+        ..nameOfCHT = nameOfCHTTFM.controller.text
+        ..adjacentSchools = adjacentSchools;
 
       Log.debug('ASC Section A Data: ${generalInfoModel.toJson()}', tag: "ASC_SECTION_A_CONTROLLER");
 
@@ -267,6 +272,7 @@ class ASCSectionAController {
     isValid &= shiftMSC.validate();
     isValid &= noOfSEFSchoolTFM.validate();
     isValid &= noOfPrivateSchoolTFM.validate();
+    isValid &= validateAdjacentSchoolSection();
 
     isValid &= schoolStatusDetailDDC.validate();
     if (schoolStatusDetailDDC.selectedItem.value?.title == 'Closed') {
@@ -295,6 +301,18 @@ class ASCSectionAController {
       isValid &= numberOfAdopterTFM.validate();
     }
     Log.debug('ASC Section A Validation: $isValid', tag: "ASC_SECTION_A_CONTROLLER");
+    return isValid;
+  }
+
+  bool validateAdjacentSchoolSection() {
+    bool isValid = true;
+    for (var school in adjacentSchools) {
+      isValid &= school.semisCode.isNotEmpty;
+      isValid &= school.schoolName.isNotEmpty;
+      isValid &= school.type.isNotEmpty;
+      isValid &= school.distance.isNotEmpty;
+    }
+    Log.debug('ASC Section A Adjacent School Validation: $isValid', tag: "ASC_SECTION_A_CONTROLLER");
     return isValid;
   }
 
@@ -338,6 +356,7 @@ class ASCSectionAController {
     semisCodeDDC.selectedItem.value = semisCodeDDC.items.firstWhereOrNull((item) => item.title == ascSectionA.semisCode);
     schoolStatusDetailDDC.selectedItem.value = DummyData.getSchoolStatus.firstWhereOrNull((item) => item.title == ascSectionA.schoolDetail);
     isBranchSchoolDDC.selectedItem.value = DummyData.getYesNoChoices.firstWhereOrNull((item) => item.title == ascSectionA.isBranchSchool);
+    schoolCLoseDurationDDC.selectedItem.value = DummyData.getDurationClose.firstWhereOrNull((item) => item.title == ascSectionA.schoolDuration);
     isCampusSchoolDDC.selectedItem.value = DummyData.getYesNoChoices.firstWhereOrNull((item) => item.title == ascSectionA.isCampusSchool);
 
     // Populate multi-select checkboxes with existing data
@@ -351,6 +370,24 @@ class ASCSectionAController {
     isAdoptedSchoolMSC.selectItemsFromTitles(ascSectionA.isAdoptedSchool);
     isCHTGazzetedOfficerMSC.selectItemsFromTitles(ascSectionA.chtGazzetedOfficer);
     whoIsSchoolAdopterMSC.selectItemsFromTitles(ascSectionA.whoIsAdopted);
+    whoIsSchoolAdopterMSC.otherTFController.controller.text= ascSectionA.whoIsAdoptedOtherSpecify;
+
+    // Populate adjacent schools
+    adjacentSchools.clear();
+    for (var school in ascSectionA.adjacentSchools) {
+      AdjacentSchoolModel adjacentSchoolModel = AdjacentSchoolModel(
+        id: school.id,
+        semisCode: school.semisCode,
+        schoolName: school.schoolName,
+        type: school.type,
+        distance: school.distance,
+      );
+      adjacentSchoolModel.semisCodeTFM.controller.text = school.semisCode;
+      adjacentSchoolModel.schoolNameTFM.controller.text = school.schoolName;
+      adjacentSchoolModel.typeDDC.selectedItem.value = adjacentSchoolModel.typeDDC.items.firstWhereOrNull((item) => item.title == school.type);
+      adjacentSchoolModel.distanceTFM.controller.text = school.distance;
+      adjacentSchools.add(adjacentSchoolModel);
+    }
 
   }
 
@@ -380,6 +417,7 @@ class ASCSectionAController {
     nameOfCHTTFM.removeFocus;
     nameOfAdopterTFM.removeFocus;
     numberOfAdopterTFM.removeFocus;
+    whoIsSchoolAdopterMSC.otherTFController.removeFocus;
   }
 
 }

@@ -3,8 +3,6 @@ import 'package:get/get.dart';
 import 'package:rsu_mobile/ui/widgets/custom_browse_image_widget.dart';
 import 'package:rsu_mobile/ui/widgets/general_date_picker_field.dart';
 import 'package:rsu_mobile/ui/widgets/multi_selection_checkbox.dart';
-
-import '../../../controllers/screens/school/asc_section_b_controller.dart';
 import '../../../controllers/screens/school/asc_section_i_controller.dart';
 import '../../widgets/custom_section_header.dart';
 import '../../widgets/general_dropdown.dart';
@@ -27,21 +25,32 @@ class AscSectionI extends StatelessWidget {
         MultiSelectionCheckbox(controller: controller.genderMSC),
         MultiSelectionCheckbox(controller: controller.designationMSC),
         GeneralDatePickerField(dateManager: controller.dateDTM),
-        CustomSectionHeader(title: 'Data Collector / Enumerator'),
-        GeneralDropdown(controller: controller.dataEnumeratorDDC, onItemChanged: controller.onDataEnumeratorSelected),
+        MultiSelectionCheckbox(controller: controller.addDataEnumeratorMSC),
         Obx(
-            ()=> Visibility(
-              visible: controller.dataEnumerator.value.id.isNotEmpty,
-            child: Column(
+            ()=> controller.addDataEnumeratorMSC.selectedItem.id == "0"?
+            Column(
               children: [
-                GeneralTextField(tfManager: controller.dataEnumNameTFM , readOnly: true),
-                GeneralTextField(tfManager: controller.dataEnumCNICTFM , readOnly: true),
-                GeneralTextField(tfManager: controller.dataEnumPhoneTFM , readOnly: true),
+                GeneralTextField(tfManager: controller.dataEnumNameTFM),
+                GeneralTextField(tfManager: controller.dataEnumCNICTFM),
+                GeneralTextField(tfManager: controller.dataEnumPhoneTFM),
               ],
-            ),
+            ):
+          Column(
+            children: [
+              GeneralDropdown(controller: controller.dataEnumeratorDDC, onItemChanged: controller.onDataEnumeratorSelected),
+              Visibility(
+                  visible: controller.dataEnumerator.value.id.isNotEmpty,
+                  child: Column(
+                    children: [
+                      GeneralTextField(tfManager: controller.dataEnumNameTFM , readOnly: true),
+                      GeneralTextField(tfManager: controller.dataEnumCNICTFM , readOnly: true),
+                      GeneralTextField(tfManager: controller.dataEnumPhoneTFM , readOnly: true),
+                    ],
+                  ),
+                ),
+            ],
           ),
         ),
-        CustomSectionHeader(title: 'ASC Images(Please attach at least 4 images)'),
         CustomBrowseImageWidget(controller: controller.ascImagesIMC,withBrows: true),
         CustomSectionHeader(title: 'General Remarks'),
         GeneralTextField(tfManager: controller.remarksTFM, maxLines: 4),

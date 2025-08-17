@@ -116,11 +116,11 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `ASCEntity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `currentSectionId` INTEGER NOT NULL)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `asc_section_a_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `visitDate` TEXT NOT NULL, `year` TEXT NOT NULL, `longitude` TEXT NOT NULL, `latitude` TEXT NOT NULL, `semisCode` TEXT NOT NULL, `clusterCode` TEXT NOT NULL, `schoolNamePrefix` TEXT NOT NULL, `yearOfEstablishment` TEXT NOT NULL, `phone` TEXT NOT NULL, `presentAddress` TEXT NOT NULL, `district` TEXT NOT NULL, `taluka` TEXT NOT NULL, `uc` TEXT NOT NULL, `region` TEXT NOT NULL, `village` TEXT NOT NULL, `deh` TEXT NOT NULL, `tappa` TEXT NOT NULL, `nationalAssembly` TEXT NOT NULL, `provincialAssembly` TEXT NOT NULL, `visibleLocation` TEXT NOT NULL, `location` TEXT NOT NULL, `schoolLocation` TEXT NOT NULL, `level` TEXT NOT NULL, `gender` TEXT NOT NULL, `shift` TEXT NOT NULL, `schoolAdministration` TEXT NOT NULL, `schoolDetail` TEXT NOT NULL, `isBranchSchool` TEXT NOT NULL, `isCampusSchool` TEXT NOT NULL, `isAdoptedSchool` TEXT NOT NULL, `isClusterHubSchool` TEXT NOT NULL, `adjacentSchools` TEXT NOT NULL, `noOfSEFSchool` TEXT NOT NULL, `noOfPrivateSchool` TEXT NOT NULL, `schoolDuration` TEXT NOT NULL, `majorReason` TEXT NOT NULL, `semisMainCode` TEXT NOT NULL, `noOfMergeSchool` TEXT NOT NULL, `whoIsAdopted` TEXT NOT NULL, `adoptedName` TEXT NOT NULL, `adoptedPhone` TEXT NOT NULL, `adoptedDate` TEXT NOT NULL, `nameOfCHT` TEXT NOT NULL, `chtGazzetedOfficer` TEXT NOT NULL, `noOfFeederSchool` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+            'CREATE TABLE IF NOT EXISTS `asc_section_a_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `visitDate` TEXT NOT NULL, `year` TEXT NOT NULL, `longitude` TEXT NOT NULL, `latitude` TEXT NOT NULL, `semisCode` TEXT NOT NULL, `clusterCode` TEXT NOT NULL, `schoolNamePrefix` TEXT NOT NULL, `yearOfEstablishment` TEXT NOT NULL, `phone` TEXT NOT NULL, `presentAddress` TEXT NOT NULL, `district` TEXT NOT NULL, `taluka` TEXT NOT NULL, `uc` TEXT NOT NULL, `region` TEXT NOT NULL, `village` TEXT NOT NULL, `deh` TEXT NOT NULL, `tappa` TEXT NOT NULL, `nationalAssembly` TEXT NOT NULL, `provincialAssembly` TEXT NOT NULL, `visibleLocation` TEXT NOT NULL, `location` TEXT NOT NULL, `schoolLocation` TEXT NOT NULL, `level` TEXT NOT NULL, `gender` TEXT NOT NULL, `shift` TEXT NOT NULL, `schoolAdministration` TEXT NOT NULL, `schoolDetail` TEXT NOT NULL, `isBranchSchool` TEXT NOT NULL, `isCampusSchool` TEXT NOT NULL, `isAdoptedSchool` TEXT NOT NULL, `isClusterHubSchool` TEXT NOT NULL, `adjacentSchools` TEXT NOT NULL, `noOfSEFSchool` TEXT NOT NULL, `noOfPrivateSchool` TEXT NOT NULL, `schoolDuration` TEXT NOT NULL, `majorReason` TEXT NOT NULL, `semisMainCode` TEXT NOT NULL, `noOfMergeSchool` TEXT NOT NULL, `whoIsAdopted` TEXT NOT NULL, `whoIsAdoptedOtherSpecify` TEXT NOT NULL, `adoptedName` TEXT NOT NULL, `adoptedPhone` TEXT NOT NULL, `adoptedDate` TEXT NOT NULL, `nameOfCHT` TEXT NOT NULL, `chtGazzetedOfficer` TEXT NOT NULL, `noOfFeederSchool` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `asc_section_b_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `totalArea` TEXT NOT NULL, `totalRooms` TEXT NOT NULL, `totalClassRooms` TEXT NOT NULL, `primary` TEXT NOT NULL, `postPrimary` TEXT NOT NULL, `sharedBuildingSemisId` TEXT NOT NULL, `buildingAvailability` TEXT NOT NULL, `buildingOwnership` TEXT NOT NULL, `isSchoolSecurityType` TEXT NOT NULL, `typeOfBuilding` TEXT NOT NULL, `buildingCondition` TEXT NOT NULL, `isSchoolMainGate` TEXT NOT NULL, `ifHasSecurity` TEXT NOT NULL, `hasRoomFacilities` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+            'CREATE TABLE IF NOT EXISTS `asc_section_b_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `totalArea` TEXT NOT NULL, `totalRooms` TEXT NOT NULL, `totalClassRooms` TEXT NOT NULL, `primary` TEXT NOT NULL, `postPrimary` TEXT NOT NULL, `sharedBuildingSemisId` TEXT NOT NULL, `buildingAvailability` TEXT NOT NULL, `buildingOwnership` TEXT NOT NULL, `buildingOwnershipOtherSpecify` TEXT NOT NULL, `isSchoolSecurityType` TEXT NOT NULL, `typeOfBuilding` TEXT NOT NULL, `buildingCondition` TEXT NOT NULL, `isSchoolMainGate` TEXT NOT NULL, `ifHasSecurity` TEXT NOT NULL, `ifHasSecurityOtherSpecify` TEXT NOT NULL, `hasRoomFacilities` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `asc_section_i_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `name` TEXT NOT NULL, `cnic` TEXT NOT NULL, `phone` TEXT NOT NULL, `email` TEXT NOT NULL, `gender` TEXT NOT NULL, `designation` TEXT NOT NULL, `date` TEXT NOT NULL, `dataEnumerator` TEXT NOT NULL, `dataEnumName` TEXT NOT NULL, `dataEnumCnic` TEXT NOT NULL, `dataEnumPhone` TEXT NOT NULL, `remarks` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
+            'CREATE TABLE IF NOT EXISTS `asc_section_i_entity` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `asc_id` INTEGER, `name` TEXT NOT NULL, `cnic` TEXT NOT NULL, `phone` TEXT NOT NULL, `email` TEXT NOT NULL, `gender` TEXT NOT NULL, `designation` TEXT NOT NULL, `designationOtherSpecify` TEXT NOT NULL, `date` TEXT NOT NULL, `dataEnumerator` TEXT NOT NULL, `dataEnumName` TEXT NOT NULL, `dataEnumCnic` TEXT NOT NULL, `dataEnumPhone` TEXT NOT NULL, `remarks` TEXT NOT NULL, FOREIGN KEY (`asc_id`) REFERENCES `ASCEntity` (`id`) ON UPDATE NO ACTION ON DELETE CASCADE)');
         await database.execute(
             'CREATE TABLE IF NOT EXISTS `MetadataEntity` (`id` TEXT NOT NULL, `parentId` TEXT NOT NULL, `name` TEXT NOT NULL, `type` TEXT NOT NULL, PRIMARY KEY (`id`))');
         await database.execute(
@@ -136,9 +136,9 @@ class _$RSUDatabase extends RSUDatabase {
         await database.execute(
             'CREATE UNIQUE INDEX `index_asc_section_i_entity_asc_id` ON `asc_section_i_entity` (`asc_id`)');
         await database.execute(
-            'CREATE INDEX `index_ImageEntity_asc_id` ON `ImageEntity` (`asc_id`)');
-        await database.execute(
             'CREATE UNIQUE INDEX `index_AscSectionGEntity_asc_id` ON `AscSectionGEntity` (`asc_id`)');
+        await database.execute(
+            'CREATE INDEX `index_ImageEntity_asc_id` ON `ImageEntity` (`asc_id`)');
         await database.execute(
             'CREATE UNIQUE INDEX `index_SectionHEntity_asc_id` ON `SectionHEntity` (`asc_id`)');
 
@@ -182,14 +182,14 @@ class _$RSUDatabase extends RSUDatabase {
   }
 
   @override
-  ImageDao get imageDao {
-    return _imageDaoInstance ??= _$ImageDao(database, changeListener);
-  }
-
-  @override
   AscSectionGDao get ascSectionGDao {
     return _ascSectionGDaoInstance ??=
         _$AscSectionGDao(database, changeListener);
+  }
+
+  @override
+  ImageDao get imageDao {
+    return _imageDaoInstance ??= _$ImageDao(database, changeListener);
   }
 
   @override
@@ -373,6 +373,7 @@ class _$ASCSectionADao extends ASCSectionADao {
                   'semisMainCode': item.semisMainCode,
                   'noOfMergeSchool': item.noOfMergeSchool,
                   'whoIsAdopted': item.whoIsAdopted,
+                  'whoIsAdoptedOtherSpecify': item.whoIsAdoptedOtherSpecify,
                   'adoptedName': item.adoptedName,
                   'adoptedPhone': item.adoptedPhone,
                   'adoptedDate': item.adoptedDate,
@@ -426,6 +427,7 @@ class _$ASCSectionADao extends ASCSectionADao {
                   'semisMainCode': item.semisMainCode,
                   'noOfMergeSchool': item.noOfMergeSchool,
                   'whoIsAdopted': item.whoIsAdopted,
+                  'whoIsAdoptedOtherSpecify': item.whoIsAdoptedOtherSpecify,
                   'adoptedName': item.adoptedName,
                   'adoptedPhone': item.adoptedPhone,
                   'adoptedDate': item.adoptedDate,
@@ -479,6 +481,7 @@ class _$ASCSectionADao extends ASCSectionADao {
                   'semisMainCode': item.semisMainCode,
                   'noOfMergeSchool': item.noOfMergeSchool,
                   'whoIsAdopted': item.whoIsAdopted,
+                  'whoIsAdoptedOtherSpecify': item.whoIsAdoptedOtherSpecify,
                   'adoptedName': item.adoptedName,
                   'adoptedPhone': item.adoptedPhone,
                   'adoptedDate': item.adoptedDate,
@@ -544,6 +547,7 @@ class _$ASCSectionADao extends ASCSectionADao {
             semisMainCode: row['semisMainCode'] as String,
             noOfMergeSchool: row['noOfMergeSchool'] as String,
             whoIsAdopted: row['whoIsAdopted'] as String,
+            whoIsAdoptedOtherSpecify: row['whoIsAdoptedOtherSpecify'] as String,
             adoptedName: row['adoptedName'] as String,
             adoptedPhone: row['adoptedPhone'] as String,
             adoptedDate: row['adoptedDate'] as String,
@@ -598,6 +602,7 @@ class _$ASCSectionADao extends ASCSectionADao {
             semisMainCode: row['semisMainCode'] as String,
             noOfMergeSchool: row['noOfMergeSchool'] as String,
             whoIsAdopted: row['whoIsAdopted'] as String,
+            whoIsAdoptedOtherSpecify: row['whoIsAdoptedOtherSpecify'] as String,
             adoptedName: row['adoptedName'] as String,
             adoptedPhone: row['adoptedPhone'] as String,
             adoptedDate: row['adoptedDate'] as String,
@@ -653,6 +658,7 @@ class _$ASCSectionADao extends ASCSectionADao {
             semisMainCode: row['semisMainCode'] as String,
             noOfMergeSchool: row['noOfMergeSchool'] as String,
             whoIsAdopted: row['whoIsAdopted'] as String,
+            whoIsAdoptedOtherSpecify: row['whoIsAdoptedOtherSpecify'] as String,
             adoptedName: row['adoptedName'] as String,
             adoptedPhone: row['adoptedPhone'] as String,
             adoptedDate: row['adoptedDate'] as String,
@@ -706,11 +712,14 @@ class _$AscSectionBDao extends AscSectionBDao {
                   'sharedBuildingSemisId': item.sharedBuildingSemisId,
                   'buildingAvailability': item.buildingAvailability,
                   'buildingOwnership': item.buildingOwnership,
+                  'buildingOwnershipOtherSpecify':
+                      item.buildingOwnershipOtherSpecify,
                   'isSchoolSecurityType': item.isSchoolSecurityType,
                   'typeOfBuilding': item.typeOfBuilding,
                   'buildingCondition': item.buildingCondition,
                   'isSchoolMainGate': item.isSchoolMainGate,
                   'ifHasSecurity': item.ifHasSecurity,
+                  'ifHasSecurityOtherSpecify': item.ifHasSecurityOtherSpecify,
                   'hasRoomFacilities': item.hasRoomFacilities
                 }),
         _ascSectionBEntityUpdateAdapter = UpdateAdapter(
@@ -728,11 +737,14 @@ class _$AscSectionBDao extends AscSectionBDao {
                   'sharedBuildingSemisId': item.sharedBuildingSemisId,
                   'buildingAvailability': item.buildingAvailability,
                   'buildingOwnership': item.buildingOwnership,
+                  'buildingOwnershipOtherSpecify':
+                      item.buildingOwnershipOtherSpecify,
                   'isSchoolSecurityType': item.isSchoolSecurityType,
                   'typeOfBuilding': item.typeOfBuilding,
                   'buildingCondition': item.buildingCondition,
                   'isSchoolMainGate': item.isSchoolMainGate,
                   'ifHasSecurity': item.ifHasSecurity,
+                  'ifHasSecurityOtherSpecify': item.ifHasSecurityOtherSpecify,
                   'hasRoomFacilities': item.hasRoomFacilities
                 }),
         _ascSectionBEntityDeletionAdapter = DeletionAdapter(
@@ -750,11 +762,14 @@ class _$AscSectionBDao extends AscSectionBDao {
                   'sharedBuildingSemisId': item.sharedBuildingSemisId,
                   'buildingAvailability': item.buildingAvailability,
                   'buildingOwnership': item.buildingOwnership,
+                  'buildingOwnershipOtherSpecify':
+                      item.buildingOwnershipOtherSpecify,
                   'isSchoolSecurityType': item.isSchoolSecurityType,
                   'typeOfBuilding': item.typeOfBuilding,
                   'buildingCondition': item.buildingCondition,
                   'isSchoolMainGate': item.isSchoolMainGate,
                   'ifHasSecurity': item.ifHasSecurity,
+                  'ifHasSecurityOtherSpecify': item.ifHasSecurityOtherSpecify,
                   'hasRoomFacilities': item.hasRoomFacilities
                 });
 
@@ -784,11 +799,15 @@ class _$AscSectionBDao extends AscSectionBDao {
             sharedBuildingSemisId: row['sharedBuildingSemisId'] as String,
             buildingAvailability: row['buildingAvailability'] as String,
             buildingOwnership: row['buildingOwnership'] as String,
+            buildingOwnershipOtherSpecify:
+                row['buildingOwnershipOtherSpecify'] as String,
             isSchoolSecurityType: row['isSchoolSecurityType'] as String,
             typeOfBuilding: row['typeOfBuilding'] as String,
             buildingCondition: row['buildingCondition'] as String,
             isSchoolMainGate: row['isSchoolMainGate'] as String,
             ifHasSecurity: row['ifHasSecurity'] as String,
+            ifHasSecurityOtherSpecify:
+                row['ifHasSecurityOtherSpecify'] as String,
             hasRoomFacilities: row['hasRoomFacilities'] as String));
   }
 
@@ -807,11 +826,15 @@ class _$AscSectionBDao extends AscSectionBDao {
             sharedBuildingSemisId: row['sharedBuildingSemisId'] as String,
             buildingAvailability: row['buildingAvailability'] as String,
             buildingOwnership: row['buildingOwnership'] as String,
+            buildingOwnershipOtherSpecify:
+                row['buildingOwnershipOtherSpecify'] as String,
             isSchoolSecurityType: row['isSchoolSecurityType'] as String,
             typeOfBuilding: row['typeOfBuilding'] as String,
             buildingCondition: row['buildingCondition'] as String,
             isSchoolMainGate: row['isSchoolMainGate'] as String,
             ifHasSecurity: row['ifHasSecurity'] as String,
+            ifHasSecurityOtherSpecify:
+                row['ifHasSecurityOtherSpecify'] as String,
             hasRoomFacilities: row['hasRoomFacilities'] as String),
         arguments: [id]);
   }
@@ -831,11 +854,15 @@ class _$AscSectionBDao extends AscSectionBDao {
             sharedBuildingSemisId: row['sharedBuildingSemisId'] as String,
             buildingAvailability: row['buildingAvailability'] as String,
             buildingOwnership: row['buildingOwnership'] as String,
+            buildingOwnershipOtherSpecify:
+                row['buildingOwnershipOtherSpecify'] as String,
             isSchoolSecurityType: row['isSchoolSecurityType'] as String,
             typeOfBuilding: row['typeOfBuilding'] as String,
             buildingCondition: row['buildingCondition'] as String,
             isSchoolMainGate: row['isSchoolMainGate'] as String,
             ifHasSecurity: row['ifHasSecurity'] as String,
+            ifHasSecurityOtherSpecify:
+                row['ifHasSecurityOtherSpecify'] as String,
             hasRoomFacilities: row['hasRoomFacilities'] as String),
         arguments: [ascId]);
   }
@@ -882,6 +909,7 @@ class _$AscSectionIDao extends AscSectionIDao {
                   'email': item.email,
                   'gender': item.gender,
                   'designation': item.designation,
+                  'designationOtherSpecify': item.designationOtherSpecify,
                   'date': item.date,
                   'dataEnumerator': item.dataEnumerator,
                   'dataEnumName': item.dataEnumName,
@@ -902,6 +930,7 @@ class _$AscSectionIDao extends AscSectionIDao {
                   'email': item.email,
                   'gender': item.gender,
                   'designation': item.designation,
+                  'designationOtherSpecify': item.designationOtherSpecify,
                   'date': item.date,
                   'dataEnumerator': item.dataEnumerator,
                   'dataEnumName': item.dataEnumName,
@@ -922,6 +951,7 @@ class _$AscSectionIDao extends AscSectionIDao {
                   'email': item.email,
                   'gender': item.gender,
                   'designation': item.designation,
+                  'designationOtherSpecify': item.designationOtherSpecify,
                   'date': item.date,
                   'dataEnumerator': item.dataEnumerator,
                   'dataEnumName': item.dataEnumName,
@@ -954,6 +984,7 @@ class _$AscSectionIDao extends AscSectionIDao {
             email: row['email'] as String,
             gender: row['gender'] as String,
             designation: row['designation'] as String,
+            designationOtherSpecify: row['designationOtherSpecify'] as String,
             date: row['date'] as String,
             dataEnumerator: row['dataEnumerator'] as String,
             dataEnumName: row['dataEnumName'] as String,
@@ -975,6 +1006,7 @@ class _$AscSectionIDao extends AscSectionIDao {
             email: row['email'] as String,
             gender: row['gender'] as String,
             designation: row['designation'] as String,
+            designationOtherSpecify: row['designationOtherSpecify'] as String,
             date: row['date'] as String,
             dataEnumerator: row['dataEnumerator'] as String,
             dataEnumName: row['dataEnumName'] as String,
@@ -997,6 +1029,7 @@ class _$AscSectionIDao extends AscSectionIDao {
             email: row['email'] as String,
             gender: row['gender'] as String,
             designation: row['designation'] as String,
+            designationOtherSpecify: row['designationOtherSpecify'] as String,
             date: row['date'] as String,
             dataEnumerator: row['dataEnumerator'] as String,
             dataEnumName: row['dataEnumName'] as String,
@@ -1292,7 +1325,7 @@ class _$ImageDao extends ImageDao {
             'ImageEntity',
             (ImageEntity item) => <String, Object?>{
                   'id': item.id,
-                  'asc_id': item.surveyId,
+                  'asc_id': item.ascId,
                   'imageId': item.imageId,
                   'path': item.path,
                   'imageData': item.imageData,
@@ -1307,7 +1340,7 @@ class _$ImageDao extends ImageDao {
             ['id'],
             (ImageEntity item) => <String, Object?>{
                   'id': item.id,
-                  'asc_id': item.surveyId,
+                  'asc_id': item.ascId,
                   'imageId': item.imageId,
                   'path': item.path,
                   'imageData': item.imageData,
@@ -1322,7 +1355,7 @@ class _$ImageDao extends ImageDao {
             ['id'],
             (ImageEntity item) => <String, Object?>{
                   'id': item.id,
-                  'asc_id': item.surveyId,
+                  'asc_id': item.ascId,
                   'imageId': item.imageId,
                   'path': item.path,
                   'imageData': item.imageData,
@@ -1345,20 +1378,18 @@ class _$ImageDao extends ImageDao {
   final DeletionAdapter<ImageEntity> _imageEntityDeletionAdapter;
 
   @override
-  Future<List<ImageEntity>> getAllImages(String userId) async {
-    return _queryAdapter.queryList(
-        'SELECT * FROM ImageEntity WHERE createdBy = ?1',
+  Future<List<ImageEntity>> getAllImages() async {
+    return _queryAdapter.queryList('SELECT * FROM ImageEntity',
         mapper: (Map<String, Object?> row) => ImageEntity(
             id: row['id'] as int?,
-            surveyId: row['asc_id'] as int?,
+            ascId: row['asc_id'] as int?,
             imageId: row['imageId'] as String,
             path: row['path'] as String,
             imageData: row['imageData'] as String,
             createdBy: row['createdBy'] as String,
             name: row['name'] as String,
             mediaType: row['mediaType'] as String,
-            createdAt: row['createdAt'] as String),
-        arguments: [userId]);
+            createdAt: row['createdAt'] as String));
   }
 
   @override
@@ -1367,7 +1398,7 @@ class _$ImageDao extends ImageDao {
         'SELECT * FROM ImageEntity WHERE path = ?1 LIMIT 1',
         mapper: (Map<String, Object?> row) => ImageEntity(
             id: row['id'] as int?,
-            surveyId: row['asc_id'] as int?,
+            ascId: row['asc_id'] as int?,
             imageId: row['imageId'] as String,
             path: row['path'] as String,
             imageData: row['imageData'] as String,
@@ -1384,7 +1415,7 @@ class _$ImageDao extends ImageDao {
         'SELECT * FROM ImageEntity WHERE imageId = ?1 LIMIT 1',
         mapper: (Map<String, Object?> row) => ImageEntity(
             id: row['id'] as int?,
-            surveyId: row['asc_id'] as int?,
+            ascId: row['asc_id'] as int?,
             imageId: row['imageId'] as String,
             path: row['path'] as String,
             imageData: row['imageData'] as String,

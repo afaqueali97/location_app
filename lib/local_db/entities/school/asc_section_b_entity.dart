@@ -28,11 +28,13 @@ class AscSectionBEntity {
   final String sharedBuildingSemisId;
   final String buildingAvailability;
   final String buildingOwnership;
+  final String buildingOwnershipOtherSpecify;
   final String isSchoolSecurityType;
   final String typeOfBuilding;
   final String buildingCondition;
   final String isSchoolMainGate;
   final String ifHasSecurity;
+  final String ifHasSecurityOtherSpecify;
   final String hasRoomFacilities;
 
   AscSectionBEntity({
@@ -46,11 +48,13 @@ class AscSectionBEntity {
     required this.sharedBuildingSemisId,
     required this.buildingAvailability,
     required this.buildingOwnership,
+    required this.buildingOwnershipOtherSpecify,
     required this.isSchoolSecurityType,
     required this.typeOfBuilding,
     required this.buildingCondition,
     required this.isSchoolMainGate,
     required this.ifHasSecurity,
+    required this.ifHasSecurityOtherSpecify,
     required this.hasRoomFacilities,
   });
 }

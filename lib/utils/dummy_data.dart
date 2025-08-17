@@ -171,26 +171,6 @@ class DummyData {
     ItemModel('2','Hard Area'),
   ];
 
-  /// Information of Data Provider IDP_________________________________________________________________________________________________________________________
-
-  static List<ItemModel> get getGenders => [
-    ItemModel("1", "Male"),
-    ItemModel("2", "Female"),
-  ];
-
-  static List<ItemModel> get getDesignations => [
-    ItemModel("1", "Principal /HM"),
-    ItemModel("2", "In-charge"),
-    ItemModel("3", "Teacher"),
-    ItemModel("4", "Other"),
-  ];
-
-  static List<ItemModel> get getDataEnumerators => [
-    ItemModel("DE-10751117", "Rashid Latif"),
-    ItemModel("DE-13812591", "Osama Ashraf Khan Tester")
-  ];
-
-
   static List<ItemModel> get getShift => [
     ItemModel("1", "Morning"),
     ItemModel("2", "Afternoon"),
@@ -274,6 +254,37 @@ class DummyData {
     ItemModel('02', 'Personnel'),
     ItemModel('03', 'Student'),
   ];
+
+  /// Information of Data Provider IDP_________________________________________________________________________________________________________________________
+
+  static List<ItemModel> get getGenders => [
+    ItemModel("1", "Male"),
+    ItemModel("2", "Female"),
+  ];
+
+  static List<ItemModel> get getAdjacentSchoolType => [
+    ItemModel("1", "Same Premises"),
+    ItemModel("2", "Adjacent"),
+    ItemModel("3", "Within 500 meters"),
+  ];
+
+  static List<ItemModel> get getDesignations => [
+    ItemModel("1", "Principal /HM"),
+    ItemModel("2", "In-charge"),
+    ItemModel("3", "Teacher"),
+    ItemModel("4", "Other"),
+  ];
+
+  static List<ItemModel> get getDataEnumerators => [
+    ItemModel("DE-10751117", "Rashid Latif"),
+    ItemModel("DE-13812591", "Osama Ashraf Khan Tester")
+  ];
+
+  static List<ItemModel> get getAddDataEnumerator => [
+    ItemModel("0", "Add New"),
+    ItemModel("1", "Select existing"),
+  ];
+
 
   ///District, Taluka, UC, Deh and Village dummy values
 
