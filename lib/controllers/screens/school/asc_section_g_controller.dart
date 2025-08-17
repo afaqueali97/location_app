@@ -44,10 +44,13 @@ class AscSectionGController {
   bool validateAscSectionG() {
     bool isValid = true;
     isValid &= schoolAttackedDuringYearMSC.validate();
+    if(schoolAttackedDuringYearMSC.selectedItem.title.isYes){
+      isValid &= noOfAttacksTFM.validate();
+      isValid &= victimOfAttackDDC.validate();
+    }
     isValid &= incidentRegisteredWithPoliceMSC.validate();
     isValid &= anyIncidenceOfCorporalPunishmentMSC.validate();
     isValid &= corporalPunishmentReportedMSC.validate();
-    schoolAttackedDuringYearMSC.allSelectedItemTitles.isYes ? (noOfAttacksTFM.validate() & victimOfAttackDDC.validate()) : true;
     return isValid;
   }
 

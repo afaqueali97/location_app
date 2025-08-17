@@ -37,7 +37,7 @@ class ASCSectionAController {
   final TextFieldManager nameOfCHTTFM = TextFieldManager('Write name of Cluster Head Teacher', filter: TextFilter.name);
   final TextFieldManager nameOfAdopterTFM = TextFieldManager('Adopter Name', filter: TextFilter.name);
   final TextFieldManager numberOfAdopterTFM = TextFieldManager('Adopter Contact', filter: TextFilter.mobile);
-  final DateTimeManager dateOfAdopterDTM = DateTimeManager("Date of Adoption");
+  final DateTimeManager dateOfAdopterDTM = DateTimeManager("Date of Adoption",firstDate: DateTime(1900),lastDate: DateTime.now());
 
 
   // Dropdown Controllers for General Info Section

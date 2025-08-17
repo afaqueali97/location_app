@@ -36,7 +36,7 @@ class AscSectionIController {
   // DDC
   final DropdownController dataEnumeratorDDC = DropdownController(title: 'Religion', items: RxList(DummyData.getDataEnumerators), mandatory: false);
 
-  final DateTimeManager dateDTM = DateTimeManager("Date",mandatory: false);
+  final DateTimeManager dateDTM = DateTimeManager("Date",mandatory: false,firstDate: DateTime(1900),lastDate: DateTime.now());
   final BrowseImageController ascImagesIMC = BrowseImageController(title: 'ASC Images', hint: 'Please attach at least 4 images');
 
   AscSectionIModel ascSectionIModel = AscSectionIModel();

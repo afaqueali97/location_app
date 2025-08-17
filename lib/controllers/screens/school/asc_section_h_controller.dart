@@ -88,10 +88,8 @@ class AscSectionHController {
     isValid &= govtFemaleTeacher.validate();
     isValid &= nonGovtMaleTeacher.validate();
     isValid &= nonGovtFemaleTeacher.validate();
-    isValid &= totalTeachers.validate();
     isValid &= nonTeachingMaleStaff.validate();
     isValid &= nonTeachingFemaleStaff.validate();
-    isValid &= totalNonTeachingStaff.validate();
 
     return isValid;
   }
