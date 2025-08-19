@@ -1,4 +1,4 @@
-# rsu_mobile
+# location_app
 
 A new Flutter project.
 
